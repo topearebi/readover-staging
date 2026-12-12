@@ -1,7 +1,7 @@
 # 0022 External services are allowed where they improve the app
 
 2026-12-12 · Tope · Card: none (Tope, in conversation)
-Replaces: none · Replaced by: none
+Replaces: none · Replaced by: 0023
 
 ## Context
 The architecture spec ruled out services that had to be run or paid for (P2, D12) and a hosted backend (§1.4). Tope said those rules were mostly about cost and about the app being built entirely on GitHub.
