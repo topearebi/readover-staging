@@ -1,7 +1,7 @@
 # 0018 Readover is for research and referencing, not managing a library
 
 2026-12-12 · Tope · Card: none (Tope, in conversation)
-Replaces: none · Replaced by: none
+Replaces: none · Replaced by: 0019
 
 ## Context
 A book collection can run to thousands of files.
