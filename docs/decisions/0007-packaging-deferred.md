@@ -1,7 +1,7 @@
 # 0007 Native app packaging is not decided
 
 2026-12-12 · Tope · Card: RO-04 (deferred)
-Replaces: none · Replaced by: none
+Replaces: none · Replaced by: 0021
 
 ## Context
 Readover could stay a web app or also ship as native apps.
