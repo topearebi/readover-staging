@@ -13,6 +13,8 @@ In this order.
 - Capture (RO-25), note lineage (RO-22), authoring (RO-23), writing beside a source (RO-138).
 - Rereading highlights and notes (RO-21).
 - Measurement: RO-15, RO-137, and the spikes (RO-16).
+- Move to Cloudflare, after v4.1.0 (RO-145).
+- Landing page and email sign-up (RO-154).
 
 ## Later
 - When use or measurement shows the need: merge (RO-18), sync engine (RO-19), search (RO-20).
