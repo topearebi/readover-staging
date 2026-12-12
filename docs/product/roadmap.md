@@ -18,3 +18,4 @@ In this order.
 - When use or measurement shows the need: merge (RO-18), sync engine (RO-19), search (RO-20).
 - Onboarding (RO-26), maps (RO-24), distribution (RO-27).
 - Earlier versions of a note (RO-140).
+- Removing a highlight (RO-30).
