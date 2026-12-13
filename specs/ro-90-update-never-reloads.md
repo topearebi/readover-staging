@@ -55,3 +55,19 @@ High risk: data loss.
 ## Known limit, not fixed here
 Until an old tab is reloaded, a module it loads late may come from the new version, because app files are fetched from
 the network first. If that shows up, it needs its own card.
+
+## Review fixes (2026-12-13, approved by Tope)
+
+These replace step 5's "not hidden or inert". For each, write the test first and see it fail.
+
+1. **A closed writer must not block the update.** A title typed and then discarded leaves "Update now" refusing for
+   ever. In `hasUnsavedWriting`, ignore the writer title when it or any ancestor is `hidden`
+   (`title.closest('[hidden]')`), as for textareas.
+2. **Text behind another layer is still unsaved.** Skip only `hidden` fields, not `inert` ones: an overlay over the
+   writer makes it `inert` while its text is still unsaved. A closed writer is already `hidden`.
+3. **The banner stays tappable over full-screen overlays.** In `pushOverlay` (`src/ui/overlay.js`), do not make
+   `#sw-update-banner` inert. Modal dialogs still block it; leave that. No change to the banner's look.
+
+Tests: open an overlay with `pushOverlay` and check the banner is not inert; with writing in an `inert`, not hidden,
+writer, "Update now" shows the message and sends nothing; with a title and body left in a `hidden` writer, "Update now"
+proceeds. Use the writer's real structure: `hidden` and `inert` sit on the container, not on the field.
