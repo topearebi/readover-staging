@@ -610,8 +610,10 @@ One line: *All changes saved · Syncing · Saved on this device, will sync when 
 ## 13. Security and privacy
 
 * Tokens are plaintext in `localStorage` **[V]**. Browser-only apps cannot protect against code running in the
-  page; the defences are (a) **sanitised rendering** **[V]**, (b) a **Content-Security-Policy** (inline
-  scripts/styles audit required; **[P]**), (c) least-privilege scopes (§5.4), (d) never logging tokens.
+  page; the defences are (a) **sanitised rendering** **[V]**, (b) a **Content-Security-Policy** **[V]**
+  (`index.html` meta; inline boot code lives in `src/boot.js`; book iframes additionally receive
+  `script-src 'none'` and have scripts/handlers stripped by `src/viewers/book-security.js`, RO-96),
+  (c) least-privilege scopes (§5.4), (d) never logging tokens.
 * **GitHub sign-in:** no browser-only sign-in is available (§5.5); any relay/function added later must hold no
   token state, forward only fixed GitHub URLs, restrict requests to the app's origin, and never log tokens.
 * No telemetry. Diagnostics/support exports redact credentials.
@@ -814,8 +816,9 @@ An update runs inside every user's origin with their tokens; the publishing path
   recovery codes stored offline.
 * GitHub: branch protection on the default branch, required pull requests even for a sole owner, signed commits
   and tags, no write-scoped tokens in CI, Actions disabled unless needed.
-* No third-party scripts at runtime **[V]**; add a Content-Security-Policy (§13); vendored libraries pinned by
-  version in folder names **[V]**; a manual/automated advisory check of vendored libraries each release.
+* No third-party scripts at runtime **[V]**; Content-Security-Policy in `index.html` (§13) **[V]**; vendored
+  libraries pinned by version in folder names **[V]**; a manual/automated advisory check of vendored libraries
+  each release.
 * Registrar lock, DNSSEC and CAA records for the domain; certificates managed by the host.
 * **Bus factor:** a GitHub *organisation* owner plus a second trusted owner/recovery contact; documented
   procedure to publish a revert release within minutes.

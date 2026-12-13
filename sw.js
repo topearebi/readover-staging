@@ -18,6 +18,7 @@ const SHELL = [
   './manifest.json',
   './icons/icon.svg',
   './src/style.css',
+  './src/boot.js',
   './src/app.js',
   './src/sw-update.js',
   './src/version.js',
@@ -73,6 +74,7 @@ const SHELL = [
   './src/ui/appearance.js',
   './src/ui/observatory.js',
   './src/viewers/book.js',
+  './src/viewers/book-security.js',
   './src/viewers/pdf.js',
 ];
 const VENDOR = [

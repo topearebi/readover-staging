@@ -11,4 +11,5 @@ Keep them in the browser, with safeguards: a strict content policy, tests that h
 
 ## Consequences
 - Any script that runs inside the app could read the tokens, so the safeguards matter.
-- Cards: RO-96 (content policy), RO-45 (tests), RO-98 (`SECURITY.md`), RO-46 (wipe). None is built yet.
+- Cards: RO-96 (content policy — built; verification in `docs/ro-96-verification.md`), RO-45 (tests), RO-98
+  (`SECURITY.md`), RO-46 (wipe). The other cards are not built yet.
