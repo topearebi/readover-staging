@@ -573,20 +573,22 @@ the tests. The whole-page bookmarklet inside `ui/clip.js` is **not** the one in 
 
 ## 9. PWA & Service Worker (`sw.js`) — ✅ Active
 
-* **Caches:** `readover-shell-v4.0.0` (58 listed shell files + `./`) and
+* **Caches:** `readover-shell-v4.0.0` (59 listed shell files + `./`) and
   `readover-vendor-v2` (precaches only `marked`, `dompurify`, Literata Latin). Other vendored
   libraries (PDF.js, foliate-js, fonts) are cached **on first use**, cache-first
   (`/vendor/` paths). Old `readover-*` caches are deleted on activate.
 * **Shell strategy:** **network-first** with `cache: 'no-cache'` revalidation; if the network
   doesn't answer within `NETWORK_TIMEOUT` the cached copy is used, and the SW stays in a
   cached-first "slow" mode for `SLOW_BACKOFF`. It is not stale-while-revalidate.
-* **Updates:** `install` calls `skipWaiting()` unconditionally, `activate` runs
-  `clients.claim()`, and `app.js` reloads the page on `controllerchange`. The update banner
-  (`#sw-update-banner`) and its `SKIP_WAITING` message are therefore effectively moot — a new
-  version activates and reloads without waiting for the user, **including mid-reading**
-  (this contradicts the claim in `docs/REVIEW.md` that the forced reload was removed).
-  The version string is `src/version.js`, which must be bumped by hand together with the
-  `SHELL_CACHE` name.
+* **Updates:** `install` does **not** call `skipWaiting()`, so a new worker installs but waits;
+  `activate` still runs `clients.claim()`. The update flow lives in `src/sw-update.js` (wired
+  from `app.js`): a waiting or newly installed worker shows the banner (`#sw-update-banner`),
+  and only a tab where the user taps **Update now** sends `SKIP_WAITING` and reloads on the
+  following `controllerchange`. Every other tab keeps running, even though the worker changed.
+  Before sending `SKIP_WAITING`, `Update now` checks for unsaved writing (an open textarea or
+  `contenteditable` with text, or a writer title with text) and, if there is any, shows a
+  `toast` and does nothing else. A first visit does not reload itself. The version string is
+  `src/version.js`, which must be bumped by hand together with the `SHELL_CACHE` name.
 * **Layout:** `100dvh`, `env(safe-area-inset-*)` throughout, a
   `@media (display-mode: window-controls-overlay)` block, `display_override`
   `["window-controls-overlay","standalone"]`, maskable PNG icons, `.nojekyll` for Pages.

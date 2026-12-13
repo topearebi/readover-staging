@@ -16,6 +16,7 @@ import { initSettings } from './ui/settings.js';
 import { initCompose } from './ui/compose.js';
 import { openSheet, toast, haptic, el, hasOverlay, closeTop, closeAll } from './ui/overlay.js';
 import { VERSION } from './version.js';
+import { initSwUpdate } from './sw-update.js';
 import * as dataSync from './sync.js';
 import * as outbox from './outbox.js';
 import { initStatus } from './ui/status.js';
@@ -1799,73 +1800,12 @@ async function boot() {
 }
 
 
-function setupServiceWorkerUpdates(registration) {
-  function showUpdatePrompt() {
-    const banner = document.getElementById('sw-update-banner');
-    if (!banner) return;
-    const updateVerEl = document.getElementById('sw-update-version');
-    if (updateVerEl) {
-      updateVerEl.textContent = `v${VERSION}`;
-    }
-    const updateTextEl = banner.querySelector('.sw-update-text');
-    if (updateTextEl && !updateVerEl) {
-      updateTextEl.textContent = `An update to Readover v${VERSION} is ready`;
-    }
-    banner.hidden = false;
-    banner.classList.add('is-visible');
-
-    const updateBtn = document.getElementById('sw-update-btn');
-    if (updateBtn) {
-      updateBtn.onclick = () => {
-        if (registration.waiting) {
-          registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-        } else {
-          window.location.reload();
-        }
-      };
-    }
-
-    const dismissBtn = document.getElementById('sw-dismiss-btn');
-    if (dismissBtn) {
-      dismissBtn.onclick = () => {
-        banner.classList.remove('is-visible');
-        setTimeout(() => { banner.hidden = true; }, 250);
-      };
-    }
-  }
-
-  // If a worker is already waiting in background
-  if (registration.waiting) {
-    showUpdatePrompt();
-  }
-
-  registration.addEventListener('updatefound', () => {
-    const newWorker = registration.installing;
-    if (!newWorker) return;
-    newWorker.addEventListener('statechange', () => {
-      if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-        showUpdatePrompt();
-      }
-    });
-  });
-}
-
-let swRefreshing = false;
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (swRefreshing) return;
-    swRefreshing = true;
-    window.location.reload();
-  });
-}
-
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // updateViaCache 'none': always check sw.js itself against the server.
+  // A new worker waits; only a tab where the user taps "Update now" reloads.
   navigator.serviceWorker
     .register('./sw.js', { updateViaCache: 'none' })
-    .then((reg) => {
-      setupServiceWorkerUpdates(reg);
-    })
+    .then((reg) => initSwUpdate({ registration: reg, toast }))
     .catch((err) => console.warn('Service worker not registered', err));
 }
 
