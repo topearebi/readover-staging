@@ -1,5 +1,7 @@
 # Readover agent rules
 
+These rules are for the agent building a spec. An agent writing or reviewing specs follows the ops hub rules.
+
 A static web app: plain ES modules, no build step, hosted on GitHub Pages. People keep their notes in it, so losing or
 overwriting their text is the worst failure.
 
