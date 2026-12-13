@@ -71,3 +71,14 @@ These replace step 5's "not hidden or inert". For each, write the test first and
 Tests: open an overlay with `pushOverlay` and check the banner is not inert; with writing in an `inert`, not hidden,
 writer, "Update now" shows the message and sends nothing; with a title and body left in a `hidden` writer, "Update now"
 proceeds. Use the writer's real structure: `hidden` and `inert` sit on the container, not on the field.
+
+## Review fixes, second round (2026-12-13, approved by Tope)
+
+4. **The message must be visible over the writer.** `#toast` has `z-index: 60` and `.writer-canvas` has `100`, so "Save
+   or discard your writing before updating." is hidden. Put the toast above every full-screen overlay.
+5. **The banner must fit a narrow screen.** At 390px and below it is wider than the screen and the dismiss button is off
+   screen. At 320px and up, both buttons must be fully on screen; the text may wrap. Keep its colours, shape and place.
+   This is the one change allowed to the banner's look.
+
+Tests: add them to `test-sw-update.js`, reading `src/style.css`: the toast's `z-index` is above the writer's, and the
+banner has a width rule that keeps it inside the viewport.
