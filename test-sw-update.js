@@ -360,5 +360,38 @@ test('review fix 3: an overlay does not make the update banner inert', () => {
   assert.ok(!banner.inert, 'the banner must stay tappable over a full-screen overlay');
 });
 
+/* =========================================================================
+   Review fixes, second round (2026-12-13): toast above writer, narrow banner.
+   ========================================================================= */
+console.log('\n--- Review fixes, second round: toast above writer, narrow banner ---');
+
+const styleSrc = fs.readFileSync('./src/style.css', 'utf8');
+
+test('review fix 4: toast z-index is above the writer canvas', () => {
+  const toastMatch = styleSrc.match(/\.toast\s*\{[^}]*z-index:\s*(\d+)/);
+  const writerMatch = styleSrc.match(/\.writer-canvas\s*\{[^}]*z-index:\s*(\d+)/);
+  assert.ok(toastMatch, 'src/style.css must define z-index on .toast');
+  assert.ok(writerMatch, 'src/style.css must define z-index on .writer-canvas');
+  assert.ok(
+    Number(toastMatch[1]) > Number(writerMatch[1]),
+    `toast z-index (${toastMatch[1]}) must be above writer-canvas z-index (${writerMatch[1]})`,
+  );
+});
+
+test('review fix 5: update banner has a width rule that keeps it inside the viewport', () => {
+  const bannerMatch = styleSrc.match(/\.sw-update-banner\s*\{([^}]*)\}/);
+  assert.ok(bannerMatch, 'src/style.css must define .sw-update-banner');
+  assert.ok(
+    /max-width\s*:\s*calc\(100(?:vw|%)\s*-/.test(bannerMatch[1]),
+    '.sw-update-banner must cap its width inside the viewport',
+  );
+  const contentMatch = styleSrc.match(/\.sw-update-content\s*\{([^}]*)\}/);
+  assert.ok(contentMatch, 'src/style.css must define .sw-update-content');
+  assert.ok(
+    !/white-space\s*:\s*nowrap/.test(contentMatch[1]),
+    '.sw-update-content must allow text to wrap on narrow screens',
+  );
+});
+
 console.log(`\n${passedTests}/${totalTests} service worker update checks passed.`);
 process.exit(process.exitCode || 0);

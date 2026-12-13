@@ -2491,7 +2491,7 @@ body.has-writer {
 }
 .toast {
   position: fixed;
-  z-index: 60;
+  z-index: 100000;
   left: 50%;
   bottom: calc(22px + var(--bottom));
   transform: translate(-50%, 20px);
@@ -5231,6 +5231,8 @@ textarea.drag-active {
   left: 50%;
   transform: translateX(-50%) translateY(120%);
   z-index: 99999;
+  width: max-content;
+  max-width: calc(100vw - 24px);
   background: var(--card, #ffffff);
   border: 1px solid var(--border, #cfd3ca);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
@@ -5252,19 +5254,22 @@ textarea.drag-active {
   font-size: 0.82rem;
   font-family: inherit;
   color: var(--ink, #141816);
-  white-space: nowrap;
 }
 .sw-update-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--primary, #2b6b55);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary, #2b6b55) 20%, transparent);
 }
 .sw-update-text {
   font-weight: 500;
+  min-width: 0;
 }
 .sw-update-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   background: var(--primary, #2b6b55);
   color: #ffffff;
   border: none;
@@ -5279,6 +5284,7 @@ textarea.drag-active {
   opacity: 0.9;
 }
 .sw-update-dismiss {
+  flex-shrink: 0;
   background: transparent;
   border: none;
   color: var(--muted, #5c6158);
