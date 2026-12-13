@@ -12,19 +12,21 @@ const BANNER_ID = 'sw-update-banner';
 
 /**
  * True when the user has writing on screen that a reload would lose.
- * An open (not hidden or inert) textarea or contenteditable with text in it,
- * or a writer title with text in it.
+ * A textarea or contenteditable with text in it, or a writer title with text in
+ * it, that is not hidden (itself or via an ancestor).
+ *
+ * Only `hidden` is skipped, not `inert`: an overlay over the writer makes it
+ * inert while its text is still unsaved. A closed writer is `hidden`.
  */
 export function hasUnsavedWriting(doc = document) {
   const nodes = doc.querySelectorAll('textarea, [contenteditable]');
   for (const node of nodes) {
-    if (node.hidden || node.inert) continue;
-    if (node.closest?.('[hidden], [inert]')) continue;
+    if (node.hidden || node.closest?.('[hidden]')) continue;
     const text = node.tagName === 'TEXTAREA' ? node.value : node.textContent;
     if (text && text.trim()) return true;
   }
   const title = doc.getElementById('writer-title');
-  if (title && !title.hidden && !title.inert && title.value && title.value.trim()) return true;
+  if (title && !title.closest?.('[hidden]') && title.value && title.value.trim()) return true;
   return false;
 }
 

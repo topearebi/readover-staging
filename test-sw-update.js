@@ -30,7 +30,11 @@ function test(name, fn) {
 
 const swSrc = fs.readFileSync('./sw.js', 'utf8');
 
-/** A document with the update banner, a writer title and a sheet textarea. */
+/**
+ * A document with the update banner, the writer's real structure (a container
+ * that carries `hidden`/`inert`, with the title and body inside) and a sheet
+ * textarea.
+ */
 function makeDoc() {
   const dom = new JSDOM(`<!DOCTYPE html><html><body>
     <aside id="sw-update-banner" hidden>
@@ -38,7 +42,10 @@ function makeDoc() {
       <button type="button" id="sw-update-btn">Update now</button>
       <button type="button" id="sw-dismiss-btn">✕</button>
     </aside>
-    <input id="writer-title" />
+    <div id="writer-canvas">
+      <input id="writer-title" />
+      <textarea id="writer-body"></textarea>
+    </div>
     <textarea id="sheet-text"></textarea>
   </body></html>`);
   return dom.window.document;
@@ -91,6 +98,15 @@ function makeWorker(state) {
 }
 
 const { initSwUpdate, hasUnsavedWriting } = await import('./src/sw-update.js');
+
+// overlay.js reads window/document at module load, so give it a jsdom global
+// before importing it. The tests above pass their own document explicitly.
+const overlayDom = new JSDOM('<!DOCTYPE html><html><body></body></html>', { url: 'https://example.com/' });
+globalThis.window = overlayDom.window;
+globalThis.document = overlayDom.window.document;
+globalThis.history = overlayDom.window.history;
+globalThis.CSS = overlayDom.window.CSS;
+const { pushOverlay } = await import('./src/ui/overlay.js');
 
 /* =========================================================================
    Criterion 2: a new version is installed, the open page is not reloaded.
@@ -280,6 +296,68 @@ test('a second tab does not reload when the first one updates', () => {
   assert.strictEqual(reloadsA, 1, 'the tab that asked must reload');
   assert.strictEqual(reloadsB, 0, 'the other tab must keep running');
   assert.strictEqual(docB.getElementById('sw-update-banner').hidden, false, 'the other tab keeps its banner');
+});
+
+/* =========================================================================
+   Review fixes (2026-12-13): closed writer, inert writer, banner over overlays.
+   ========================================================================= */
+console.log('\n--- Review fixes: closed writer, inert writer, banner over overlays ---');
+
+test('review fix 1: a hidden writer with a title and body does not block Update now', () => {
+  const doc = makeDoc();
+  const sw = makeSW();
+  const messages = [];
+  let reloads = 0;
+  let toasts = 0;
+  initSwUpdate({
+    registration: makeRegistration({ waiting: { postMessage: (m) => messages.push(m) } }),
+    navigator: { serviceWorker: sw },
+    document: doc,
+    reload: () => reloads++,
+    toast: () => toasts++,
+  });
+  const canvas = doc.getElementById('writer-canvas');
+  canvas.hidden = true; // the writer was closed; its text was discarded
+  doc.getElementById('writer-title').value = 'A discarded title';
+  doc.getElementById('writer-body').value = 'Discarded body';
+  doc.getElementById('sw-update-btn').click();
+  assert.deepStrictEqual(messages, [{ type: 'SKIP_WAITING' }], 'a closed writer must not block the update');
+  assert.strictEqual(toasts, 0, 'must not warn about discarded writing');
+});
+
+test('review fix 2: writing in an inert (not hidden) writer blocks Update now', () => {
+  const doc = makeDoc();
+  const sw = makeSW();
+  const messages = [];
+  let reloads = 0;
+  let toasts = 0;
+  initSwUpdate({
+    registration: makeRegistration({ waiting: { postMessage: (m) => messages.push(m) } }),
+    navigator: { serviceWorker: sw },
+    document: doc,
+    reload: () => reloads++,
+    toast: () => toasts++,
+  });
+  const canvas = doc.getElementById('writer-canvas');
+  // An overlay sits over the writer, making the container inert (a real browser
+  // reflects `el.inert = true` to the attribute); the text is still unsaved.
+  canvas.setAttribute('inert', '');
+  doc.getElementById('writer-body').value = 'Some body text';
+  doc.getElementById('sw-update-btn').click();
+  assert.strictEqual(messages.length, 0, 'must not send SKIP_WAITING with unsaved writing behind an overlay');
+  assert.strictEqual(reloads, 0, 'must not reload');
+  assert.strictEqual(toasts, 1, 'must tell the user to save or discard');
+});
+
+test('review fix 3: an overlay does not make the update banner inert', () => {
+  const doc = globalThis.document;
+  doc.body.innerHTML = `
+    <aside id="sw-update-banner" hidden></aside>
+    <div id="overlay"></div>`;
+  const overlayEl = doc.getElementById('overlay');
+  pushOverlay(() => {}, { element: overlayEl });
+  const banner = doc.getElementById('sw-update-banner');
+  assert.ok(!banner.inert, 'the banner must stay tappable over a full-screen overlay');
 });
 
 console.log(`\n${passedTests}/${totalTests} service worker update checks passed.`);
