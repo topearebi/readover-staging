@@ -469,8 +469,11 @@ assert.ok(html.includes('id="compose-image-input"'), 'index.html must include #c
 assert.ok(html.includes('id="edit-source-sheet"'), 'index.html must include #edit-source-sheet modal for editing storage providers');
 assert.ok(html.includes('id="edit-source-form"'), 'index.html must include #edit-source-form');
 assert.ok(html.includes('id="i-eye"'), 'index.html must include #i-eye SVG symbol for credential visibility toggle');
-assert.ok(html.includes('/ResizeObserver loop/i'), 'index.html must include ResizeObserver loop error filter in global error trap');
-assert.ok(html.includes('__readoverDetachBootError'), 'index.html must expose __readoverDetachBootError hook for clean post-boot detachment');
+const bootScript = fs.readFileSync('./src/boot.js', 'utf8');
+assert.ok(bootScript.includes('/ResizeObserver loop/i'), 'src/boot.js must include the ResizeObserver loop error filter in the global error trap');
+assert.ok(bootScript.includes('__readoverDetachBootError'), 'src/boot.js must expose __readoverDetachBootError for clean post-boot detachment');
+assert.ok(html.includes('<script src="./src/boot.js"></script>'), 'index.html must load the boot error trap as an external script (RO-96)');
+assert.ok(!/\son[a-z0-9_:-]+\s*=/i.test(html), 'index.html must contain no inline event handlers (RO-96)');
 
 console.log('✅ DOM entry points, viewport meta, ARIA labels, and noscript fallbacks verified.');
 

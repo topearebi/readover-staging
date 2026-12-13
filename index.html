@@ -2,15 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <script>
-    // Keep the staging copy out of search engines. Production has its own domain, so this does nothing there.
-    if (location.hostname.endsWith('.github.io')) {
-      const m = document.createElement('meta');
-      m.name = 'robots';
-      m.content = 'noindex, nofollow';
-      document.head.append(m);
-    }
-  </script>
+  <!-- RO-96: tokens live in localStorage, so scripts must only ever come from Readover's own files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' blob: data: https:; font-src 'self' blob: data:; media-src 'self' blob: data:; frame-src 'self' blob:; worker-src 'self' blob:; connect-src *" />
+  <script src="./src/boot.js"></script>
   <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>Readover</title>
@@ -28,43 +22,6 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="preload" href="./vendor/literata-5.2.5/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./src/style.css" />
-  <script>
-    // Apply theme before first paint to avoid a flash.
-    try {
-      const t = (JSON.parse(localStorage.getItem('readover.prefs') || '{}').theme) || 'system';
-      if (t !== 'system') document.documentElement.dataset.theme = t;
-    } catch {}
-
-    // Boot-time error trap: If an unhandled syntax or module error occurs during load,
-    // display a clean recovery card instead of leaving a blank unresponsive screen.
-    function handleBootError(e) {
-      var msg = (e && (e.message || (e.error && e.error.message) || (e.reason && (e.reason.message || e.reason)))) || (e ? String(e) : '');
-      var isBenign = !msg ||
-        /ResizeObserver loop/i.test(msg) ||
-        /ResizeObserver loop completed with undelivered notifications/i.test(msg) ||
-        /ResizeObserver loop limit exceeded/i.test(msg);
-      if (isBenign) {
-        // Benign browser layout timing notification, ignore and let execution continue
-        return;
-      }
-      var errBox = document.getElementById('boot-error-boundary');
-      if (errBox) {
-        errBox.style.display = 'flex';
-        var msgEl = document.getElementById('boot-error-msg');
-        if (msgEl) msgEl.textContent = msg || 'Module loading failed';
-      }
-    }
-    window.__readoverBootErrorHandler = handleBootError;
-    window.__readoverDetachBootError = function () {
-      if (window.__readoverBootErrorHandler) {
-        window.removeEventListener('error', window.__readoverBootErrorHandler);
-        window.removeEventListener('unhandledrejection', window.__readoverBootErrorHandler);
-        window.__readoverBootErrorHandler = null;
-      }
-    };
-    window.addEventListener('error', handleBootError);
-    window.addEventListener('unhandledrejection', handleBootError);
-  </script>
 </head>
 <body>
   <noscript>
@@ -78,8 +35,8 @@
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--muted,#5c6158);line-height:1.4;">The app encountered a script error while loading. This commonly happens if an older version was cached by your browser.</p>
       <div id="boot-error-msg" style="margin:0 0 16px 0;padding:8px 12px;background:var(--bg,#f4f5f1);border-radius:6px;font-family:monospace;font-size:12px;color:#c2410c;word-break:break-all;"></div>
       <div style="display:flex;gap:8px;">
-        <button type="button" onclick="navigator.serviceWorker && navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).then(function(){return caches.keys();}).then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).then(function(){location.reload(true);});" style="background:#2b6b55;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-weight:500;font-size:14px;cursor:pointer;">Clear cache &amp; reload</button>
-        <button type="button" onclick="location.reload();" style="background:transparent;border:1px solid var(--border,#cfd3ca);border-radius:6px;padding:10px 16px;font-size:14px;cursor:pointer;">Reload</button>
+        <button type="button" id="boot-clear-cache" style="background:#2b6b55;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-weight:500;font-size:14px;cursor:pointer;">Clear cache &amp; reload</button>
+        <button type="button" id="boot-reload" style="background:transparent;border:1px solid var(--border,#cfd3ca);border-radius:6px;padding:10px 16px;font-size:14px;cursor:pointer;">Reload</button>
       </div>
     </div>
   </div>
