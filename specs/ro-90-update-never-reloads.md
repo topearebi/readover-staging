@@ -1,6 +1,6 @@
 # RO-90: An update never reloads the app while you are working
 
-Status: waiting for Tope's approval. Do not build until this line says approved.
+Status: approved by Tope, 2026-12-13.
 High risk: data loss.
 
 ## The card
@@ -13,18 +13,11 @@ High risk: data loss.
 3. Given a new version is waiting, then the update banner appears.
 4. Given "Update now" is tapped, then the app reloads on the new version.
 5. Given the banner is dismissed, then the current page keeps running.
-6. Given unsaved writing, when "Update now" is tapped, then it is saved before the reload.
+6. Given unsaved writing, when "Update now" is tapped, then the app does not reload, the writing stays on screen, and a
+   message says to save or discard it first.
 7. Given a first visit, then the page does not reload itself.
 
 **Out of scope:** changing what the update banner looks like. Writer safety and new autosave (RO-09).
-
-## Proposed change to criterion 6 (needs Tope)
-
-Only some new notes are autosaved as drafts. Edits to existing notes, notes started from a source, and thoughts typed
-in sheets are not saved anywhere. Saving them would mean writing unfinished text into the library, or building RO-09.
-
-Proposed wording: **Given unsaved writing, when "Update now" is tapped, then the app does not reload, the writing stays
-on screen, and a message says to save or discard it first.**
 
 ## How it happens now
 - `sw.js`: `install` ends with `self.skipWaiting()`, so a new worker takes over at once.
