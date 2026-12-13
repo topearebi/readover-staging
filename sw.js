@@ -19,6 +19,7 @@ const SHELL = [
   './icons/icon.svg',
   './src/style.css',
   './src/app.js',
+  './src/sw-update.js',
   './src/version.js',
   './src/store.js',
   './src/library.js',
@@ -89,11 +90,14 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('install', (event) => {
+  // No skipWaiting() here: a new worker installs but waits, so it never takes
+  // over a page the user is working in. The page asks it to take over only when
+  // the user taps "Update now" (see src/sw-update.js).
   event.waitUntil(
     Promise.all([
       caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'no-cache' })))),
       caches.open(VENDOR_CACHE).then((c) => c.addAll(VENDOR)),
-    ]).then(() => self.skipWaiting())
+    ])
   );
 });
 
