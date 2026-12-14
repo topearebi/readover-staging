@@ -528,16 +528,39 @@ export async function moveNotesBetweenSources(fromSourceId, toSourceId, { noteKe
     notesToMove = candidateNotes.filter((n) => /\.(md|markdown|txt)$/i.test(n.path));
   }
 
-  if (!notesToMove.length) return 0;
+  if (!notesToMove.length) return { moved: 0, failed: [] };
 
   const destExisting = new Set((await items.byIndex('sourceId', destSrc.id)).map((i) => i.path));
   const destRoot = String(destSrc.root || '').replace(/^\/+|\/+$/g, '');
   const cleanTargetFolder = String(targetFolder || '').replace(/^\/+|\/+$/g, '');
   const prefix = [destRoot, cleanTargetFolder].filter(Boolean).join('/');
 
-  // Prepare migration plan
+  async function readCurrentTextForMove(n) {
+    const cached = await content.get(n.key);
+    if (fromSrc.type === 'device') {
+      if (cached && typeof cached.text === 'string') return cached.text;
+      throw new Error('Note text is unavailable on this device.');
+    }
+    if (cached && cached.sha === n.sha && typeof cached.text === 'string') {
+      return cached.text;
+    }
+    const text = await adapter(fromSrc).readText(fromSrc, n);
+    if (typeof text !== 'string') throw new Error('Note text could not be read.');
+    await content.put({ key: n.key, sourceId: n.sourceId, sha: n.sha, text });
+    return text;
+  }
+
+  // Prepare migration plan; never substitute empty or stale text when a note cannot be read
   const plan = [];
+  const failed = [];
   for (const n of notesToMove) {
+    let noteText;
+    try {
+      noteText = await readCurrentTextForMove(n);
+    } catch (err) {
+      failed.push({ key: n.key, path: n.path, title: n.title || n.path, error: err?.message || String(err) });
+      continue;
+    }
     let destPath = prefix ? `${prefix}/${n.path}` : n.path;
     if (destRoot && destPath.startsWith(`${destRoot}/${destRoot}/`)) {
       destPath = destPath.slice(destRoot.length + 1);
@@ -546,9 +569,10 @@ export async function moveNotesBetweenSources(fromSourceId, toSourceId, { noteKe
       destPath = destPath.replace(/(\.[^.]+)$/, ` (from ${displayName(fromSrc)})$1`);
     }
     destExisting.add(destPath);
-    const noteText = (await content.get(n.key))?.text ?? (await readText(n).catch(() => ''));
-    plan.push({ from: n, destPath, text: noteText || '' });
+    plan.push({ from: n, destPath, text: noteText });
   }
+
+  if (!plan.length) return { moved: 0, failed };
 
   onProgress(`Saving ${plan.length} ${plan.length === 1 ? 'note' : 'notes'} to ${displayName(destSrc)}…`);
 
@@ -665,13 +689,26 @@ export async function moveNotesBetweenSources(fromSourceId, toSourceId, { noteKe
   notesChanged();
   window.dispatchEvent(new CustomEvent('readover:sources-changed'));
 
-  return plan.length;
+  return { moved: plan.length, failed };
 }
 
 export async function moveDeviceNotes(dest, folder = '', onProgress = () => {}) {
   const dev = deviceSource(false);
-  if (!dev) return 0;
+  if (!dev) return { moved: 0, failed: [] };
   return moveNotesBetweenSources(dev.id, dest.id, { targetFolder: folder, onProgress });
+}
+
+export function formatMoveSummary({ moved = 0, failed = [] } = {}) {
+  const f = failed.length;
+  const movedLabel = `${moved} ${moved === 1 ? 'note' : 'notes'}`;
+  const failedLabel = `${f} ${f === 1 ? 'note' : 'notes'}`;
+  if (f > 0 && moved === 0) {
+    return `${failedLabel} could not be read and ${f === 1 ? 'was' : 'were'} not moved.`;
+  }
+  if (f > 0) {
+    return `Moved ${movedLabel}; ${failedLabel} could not be read and ${f === 1 ? 'was' : 'were'} not moved.`;
+  }
+  return `Moved ${movedLabel}`;
 }
 
 /* ---------------- Deleting, renaming, moving ---------------- */
