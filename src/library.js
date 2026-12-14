@@ -546,7 +546,7 @@ export async function moveNotesBetweenSources(fromSourceId, toSourceId, { noteKe
     }
     const text = await adapter(fromSrc).readText(fromSrc, n);
     if (typeof text !== 'string') throw new Error('Note text could not be read.');
-    await content.put({ key: n.key, sourceId: n.sourceId, sha: n.sha, text });
+    await content.put({ key: n.key, sourceId: n.sourceId, sha: n.sha, text }).catch(() => {});
     return text;
   }
 
@@ -703,7 +703,7 @@ export function formatMoveSummary({ moved = 0, failed = [] } = {}) {
   const movedLabel = `${moved} ${moved === 1 ? 'note' : 'notes'}`;
   const failedLabel = `${f} ${f === 1 ? 'note' : 'notes'}`;
   if (f > 0 && moved === 0) {
-    return `${failedLabel} could not be read and ${f === 1 ? 'was' : 'were'} not moved.`;
+    return `${failedLabel} could not be read and ${f === 1 ? 'was' : 'were'} not moved; ${f === 1 ? 'the original was' : 'the originals were'} kept.`;
   }
   if (f > 0) {
     return `Moved ${movedLabel}; ${failedLabel} could not be read and ${f === 1 ? 'was' : 'were'} not moved.`;

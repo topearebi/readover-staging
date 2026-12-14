@@ -290,7 +290,7 @@ await runTest('Stale cache while offline: does not move stale copy and keeps ori
 // Criterion 4: User-facing summary reports when notes were not moved
 await runTest('User-facing summary reports unreadable notes as not moved', async () => {
   const allFailedMsg = library.formatMoveSummary({ moved: 0, failed: [{ path: 'a.md' }] });
-  assert.match(allFailedMsg, /1 note could not be read and was not moved/i);
+  assert.match(allFailedMsg, /1 note could not be read and was not moved; the original was kept/i);
 
   const partialMsg = library.formatMoveSummary({ moved: 2, failed: [{ path: 'a.md' }, { path: 'b.md' }] });
   assert.match(partialMsg, /Moved 2 notes/i);
@@ -298,6 +298,21 @@ await runTest('User-facing summary reports unreadable notes as not moved', async
 
   const okMsg = library.formatMoveSummary({ moved: 1, failed: [] });
   assert.equal(okMsg, 'Moved 1 note');
+});
+
+// Review fix: Device source missing content does not move or delete original
+await runTest('Device source with missing content: moveDeviceNotes skips and keeps original', async () => {
+  const dev = { id: library.DEVICE_ID, type: 'device', root: '', name: 'This device' };
+  store.saveSource(dev);
+  const gh = makeGhSource('gh_dest');
+  await seedNote(dev, 'orphan.md', 'dev:123', null);
+
+  const result = await library.moveDeviceNotes(gh);
+  assert.equal(result.moved, 0);
+  assert.equal(result.failed.length, 1);
+  assert.equal(result.failed[0].path, 'orphan.md');
+  assert.equal((await items.byIndex('sourceId', library.DEVICE_ID)).length, 1);
+  assert.equal((await items.byIndex('sourceId', gh.id)).length, 0);
 });
 
 console.log(`\nRO-109 move-notes tests: ${passed} passed, ${failed} failed`);
