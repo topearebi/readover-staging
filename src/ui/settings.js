@@ -202,11 +202,11 @@ export function initSettings(app) {
       const targetFolder = folderInput.value.trim();
       toast('Moving notes…');
       try {
-        const count = await library.moveNotesBetweenSources(src.id, targetId, {
+        const result = await library.moveNotesBetweenSources(src.id, targetId, {
           targetFolder,
           onProgress: (m) => toast(m),
         });
-        toast(`Moved ${count} ${count === 1 ? 'note' : 'notes'} successfully`);
+        toast(library.formatMoveSummary(result));
         app.sourcesChanged();
         renderSources();
         renderHighlightHome();
