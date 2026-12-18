@@ -1302,6 +1302,16 @@ details.field[open] summary {
   margin: 0 2px;
 }
 
+/* Reader action pill dark theme (system dark and explicit dark); light theme keeps #fcfbf9 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .reader-dock {
+    background: color-mix(in srgb, var(--card) 94%, transparent) !important;
+  }
+}
+:root[data-theme='dark'] .reader-dock {
+  background: color-mix(in srgb, var(--card) 94%, transparent) !important;
+}
+
 /* ---------- Transient Chrome for Book & Document Readers ---------- */
 .reader.reader-doc {
   background: var(--paper);
