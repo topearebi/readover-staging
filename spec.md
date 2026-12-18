@@ -54,7 +54,7 @@ exist. They are listed once here so they are not re-introduced by mistake:
 | Claim | Reality |
 |---|---|
 | OPDS / external catalog browsing | ⛔ No OPDS code exists. `readover.catalogs` is a declared key in `store.js` (`LS.catalogs`) that nothing reads or writes. Text mentioning OPDS in `ui/diagnostics.js` (header comment) and `index.html:623` is stale. |
-| JSZip vendored | ⛔ Not present. Zip export uses `src/lib/zip.js`, a ~65-line "stored" (uncompressed) zip writer. |
+| JSZip vendored | ⛔ Not present. Zip export uses `src/lib/zip.js`, a small "stored" (uncompressed) zip writer supporting UTF-8 text and raw binary (`Uint8Array`) entries, used by `exportLocalDataZip()` (RO-73) and note exports. |
 | `readover://clip?…` iOS URL scheme | ⛔ Not implemented. No `protocol_handlers` in the manifest and no handler. The settings card text says `readover://clip…`, but its **Copy** button copies an `https://…/#clip?text={text}&url={url}` link, which is what actually works (§9.2). |
 | "Paste a quote" button in the writer | 🗑️ `#compose-paste` is rendered `hidden` with inline `display:none` and nothing un-hides it. The handler in `app.js` is unreachable from the UI. |
 | Article saving ("Save an article") | 🗑️ See §9.3. |
