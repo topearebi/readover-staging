@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:30:00Z",
+  "title": "Design System: Readover",
+  "extensions": {
+    "colorMeta": {
+      "forest-action": {
+        "role": "primary",
+        "displayName": "Forest Action",
+        "canonical": "#2e5b4f",
+        "tonalRamp": ["#11231e", "#1b362f", "#24483f", "#2e5b4f", "#45786b", "#6b9c8f", "#a3c6bc", "#e2efeb"]
+      },
+      "vellum-on-action": {
+        "role": "primary",
+        "displayName": "Vellum on Action",
+        "canonical": "#f7f8f3",
+        "tonalRamp": ["#1d201c", "#373c36", "#585f56", "#7c847a", "#a3aba0", "#c8cfc5", "#e4e8e1", "#f7f8f3"]
+      },
+      "highlighter-yellow": {
+        "role": "secondary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#f3d54a",
+        "tonalRamp": ["#332a07", "#5c4d0f", "#8a7417", "#b89c22", "#dfb92e", "#f3d54a", "#f8e585", "#fcf5cc"]
+      },
+      "bookmark-gold": {
+        "role": "secondary",
+        "displayName": "Bookmark Gold",
+        "canonical": "#c9971b",
+        "tonalRamp": ["#2d2005", "#513a0a", "#78570f", "#a17615", "#c9971b", "#dfb54a", "#eed389", "#f9efd1"]
+      },
+      "sage-paper": {
+        "role": "neutral",
+        "displayName": "Sage Paper",
+        "canonical": "#e8ebe3",
+        "tonalRamp": ["#1c201b", "#343b32", "#525c4f", "#737f70", "#97a393", "#bac4b6", "#d7ddd2", "#e8ebe3"]
+      },
+      "warm-vellum": {
+        "role": "neutral",
+        "displayName": "Warm Vellum",
+        "canonical": "#f7f8f3",
+        "tonalRamp": ["#1d201c", "#373c36", "#585f56", "#7c847a", "#a3aba0", "#c8cfc5", "#e4e8e1", "#f7f8f3"]
+      },
+      "pine-ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#1d2320",
+        "tonalRamp": ["#141816", "#1d2320", "#333d38", "#4d5a53", "#6d7b74", "#92a099", "#bcc6c1", "#e5eae7"]
+      },
+      "moss-muted": {
+        "role": "neutral",
+        "displayName": "Moss Muted",
+        "canonical": "#4b5650",
+        "tonalRamp": ["#191e1b", "#2d3531", "#4b5650", "#64726b", "#83918a", "#a6b2ac", "#cbd3cf", "#eaeeec"]
+      },
+      "slate-faint": {
+        "role": "neutral",
+        "displayName": "Slate Faint",
+        "canonical": "#5f6a62",
+        "tonalRamp": ["#1c201d", "#333a35", "#4b554e", "#5f6a62", "#7d8980", "#a1aca4", "#c7cfc9", "#e9edea"]
+      },
+      "hairline-sage": {
+        "role": "neutral",
+        "displayName": "Hairline Sage",
+        "canonical": "#d3d8cf",
+        "tonalRamp": ["#1d201b", "#373c34", "#555d51", "#778172", "#9aa395", "#bcc3b7", "#d3d8cf", "#edf0ea"]
+      },
+      "scrim-overlay": {
+        "role": "neutral",
+        "displayName": "Scrim Overlay",
+        "canonical": "rgba(20, 24, 22, 0.42)",
+        "tonalRamp": ["#0d100e", "#141816", "#2a312d", "#444e48", "#65706a", "#8b9690", "#b8c0bc", "#e6eae8"]
+      },
+      "garden-healthy": {
+        "role": "semantic",
+        "displayName": "Garden Healthy",
+        "canonical": "#3f8f5a",
+        "tonalRamp": ["#132b1b", "#1e472c", "#2d6b42", "#3f8f5a", "#5ea977", "#84c298", "#b4dcc0", "#e3f3e8"]
+      },
+      "garden-thirsty": {
+        "role": "semantic",
+        "displayName": "Garden Thirsty",
+        "canonical": "#b87a12",
+        "tonalRamp": ["#2c1c04", "#513508", "#7d520c", "#b87a12", "#d49831", "#e5b663", "#f1d49c", "#faf0db"]
+      },
+      "garden-wilting": {
+        "role": "semantic",
+        "displayName": "Garden Wilting",
+        "canonical": "#8b7b68",
+        "tonalRamp": ["#241f1a", "#3f372e", "#5e5346", "#7a6c5b", "#8b7b68", "#a89a89", "#c9bfb3", "#ebe7e2"]
+      },
+      "garden-wilting-ink": {
+        "role": "semantic",
+        "displayName": "Wilting Ink",
+        "canonical": "#665a4c",
+        "tonalRamp": ["#1e1a16", "#373028", "#50463b", "#665a4c", "#847768", "#a59a8d", "#c9c1b8", "#ebe8e4"]
+      },
+      "terracotta-danger": {
+        "role": "semantic",
+        "displayName": "Terracotta Danger",
+        "canonical": "#a33a2c",
+        "tonalRamp": ["#2e100c", "#541d16", "#7c2c21", "#a33a2c", "#c35c4e", "#d9867b", "#ebb6af", "#f8e4e1"]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#141816",
+        "tonalRamp": ["#0b0e0c", "#141816", "#262d2a", "#3f4944", "#5e6a64", "#84908a", "#b3bdb8", "#e4e8e6"]
+      },
+      "night-vellum": {
+        "role": "neutral",
+        "displayName": "Night Vellum",
+        "canonical": "#1c221f",
+        "tonalRamp": ["#101412", "#1c221f", "#303934", "#49554f", "#68766f", "#8d9b94", "#b9c3be", "#e6eae8"]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#e3e7df",
+        "tonalRamp": ["#1c201a", "#353b32", "#525b4e", "#737e6e", "#97a192", "#bac2b6", "#d5dbd1", "#e3e7df"]
+      },
+      "night-action": {
+        "role": "primary",
+        "displayName": "Night Action",
+        "canonical": "#8dbfaa",
+        "tonalRamp": ["#14241d", "#243f34", "#386050", "#518571", "#6ea590", "#8dbfaa", "#b6d8c9", "#e2f1ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Opening titles and feature empty-state headings." },
+      "headline": { "displayName": "Headline", "purpose": "Brand wordmark, sheet headers, and view-level headings." },
+      "title": { "displayName": "Title", "purpose": "Note titles, Shelf book titles, and Observatory section headers." },
+      "body-editorial": { "displayName": "Editorial Body", "purpose": "Feed excerpts, Reader prose, and Writer authoring canvas." },
+      "body-ui": { "displayName": "UI Body", "purpose": "Buttons, form inputs, and list rows." },
+      "label": { "displayName": "Label", "purpose": "Field labels, scope chips, and secondary controls." },
+      "caption": { "displayName": "Caption", "purpose": "Bottom tab bar labels, timestamps, and tabular metrics." }
+    },
+    "shadows": [
+      { "name": "subtle-rest", "value": "0 1px 3px rgba(0, 0, 0, 0.08)", "purpose": "Tactile lift for small floating controls and cover cards." },
+      { "name": "popover-dock", "value": "0 10px 32px rgba(28, 25, 23, 0.16)", "purpose": "Reader appearance popover, floating action dock, and autocomplete menus." },
+      { "name": "bottom-sheet", "value": "0 -10px 40px rgba(0, 0, 0, 0.18)", "purpose": "Native bottom sheet dialog rising over scrim overlay." },
+      { "name": "research-drawer", "value": "-8px 0 32px rgba(28, 25, 23, 0.08)", "purpose": "Side-docked Writer Research Drawer." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "0.15s ease", "purpose": "Hover, border, and background color transitions on interactive controls." },
+      { "name": "ease-out-sheet", "value": "0.22s ease-out", "purpose": "Sheet dialog and Writer canvas entrance." },
+      { "name": "ease-spring-drawer", "value": "0.28s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Drawer, popover, and staging banner slide-in." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "359px" },
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "640px" },
+      { "name": "reading", "value": "760px" },
+      { "name": "lg", "value": "900px" },
+      { "name": "xl", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary pill CTA in Forest Action reserved for the single main action in a flow.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Save note</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #2e5b4f; background: #2e5b4f; color: #f7f8f3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: filter 0.15s ease, transform 0.1s ease; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Warm vellum pill button with hairline sage border for secondary actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Export archive</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #d3d8cf; background: #f7f8f3; color: #1d2320; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease; } .ds-btn-secondary:hover { border-color: #5f6a62; } .ds-btn-secondary:active { background: #e8ebe3; } .ds-btn-secondary:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Scope Chip",
+      "kind": "chip",
+      "refersTo": "chip-scope",
+      "description": "44px pill chip in the topbar showing active feed scope with ellipsis truncation.",
+      "html": "<button type=\"button\" class=\"ds-scope-chip\"><span>All notes</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></button>",
+      "css": ".ds-scope-chip { display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 6px 12px 6px 14px; border-radius: 999px; border: 1px solid #d3d8cf; background: #f7f8f3; color: #4b5650; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-scope-chip:hover { border-color: #5f6a62; color: #1d2320; } .ds-scope-chip:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Paper-recessed text input with hairline sage border and 1rem font size.",
+      "html": "<label class=\"ds-field\"><span>Folder path</span><input type=\"text\" class=\"ds-input\" value=\"attachments\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.875rem; color: #4b5650; } .ds-input { width: 100%; border: 1px solid #d3d8cf; background: #e8ebe3; border-radius: 8px; padding: 10px 12px; font-size: 1rem; color: #1d2320; } .ds-input:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Elevated vellum card container with 12px radius and hairline sage border.",
+      "html": "<div class=\"ds-card\"><h4 class=\"ds-card-title\">Media &amp; Diagram Vault</h4><p class=\"ds-card-body\">Images save alongside notes in /attachments/.</p></div>",
+      "css": ".ds-card { background: #f7f8f3; border: 1px solid #d3d8cf; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #1d2320; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-card-title { margin: 0; font-size: 0.95rem; font-weight: 600; } .ds-card-body { margin: 0; font-size: 0.875rem; color: #4b5650; line-height: 1.5; }"
+    },
+    {
+      "name": "Bottom Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabbar-item",
+      "description": "Translucent fixed bottom navigation bar with 44px minimum touch targets.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Primary\"><button type=\"button\" class=\"ds-tab ds-tab-active\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/></svg><span>Feed</span></button><button type=\"button\" class=\"ds-tab\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16\"/></svg><span>Shelf</span></button></nav>",
+      "css": ".ds-tabbar { display: flex; justify-content: space-around; gap: 8px; padding: 6px 12px; background: rgba(232, 235, 227, 0.88); border-top: 1px solid #d3d8cf; } .ds-tab { flex: 0 1 140px; min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: #5f6a62; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; } .ds-tab-active { color: #1d2320; } .ds-tab:hover { color: #1d2320; } .ds-tab:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tactile Book Cover",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Signature 2:3 trade-ratio book object with spine-weighted asymmetric radius.",
+      "html": "<button type=\"button\" class=\"ds-book-cover\" aria-label=\"Open book\"><span class=\"ds-book-title\">The Timeless Way of Building</span></button>",
+      "css": ".ds-book-cover { width: 96px; aspect-ratio: 2 / 3; border: 1px solid #d3d8cf; border-radius: 3px 7px 7px 3px; background: #2e5b4f; color: #f7f8f3; padding: 12px 10px; display: flex; align-items: flex-end; text-align: left; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); cursor: pointer; transition: transform 0.15s ease; } .ds-book-cover:hover { transform: translateY(-2px); } .ds-book-cover:focus-visible { outline: 2px solid #2e5b4f; outline-offset: 2px; } .ds-book-title { font-family: 'Literata', Georgia, serif; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reading Lamp Sanctuary",
+    "overview": "Readover is a calm, contemplative editorial reading and personal-synthesis sanctuary—a reading lamp for your own notes, books, and digital garden. Its visual world is built from warm sage-tinted paper (#e8ebe3), elevated vellum cards (#f7f8f3), deep pine ink (#1d2320), and bundled variable Literata serif typography, punctuated by a single tactile swipe of highlighter yellow (#f3d54a). Every surface prioritizes comprehension, humane pacing, and tactile physicality: finite daily sessions over infinite-scroll traps, cloth-bound 2:3 book objects over generic thumbnails, and generous reading measures (34rem on Feed, 68ch in Reader and Writer) where chrome recedes so thought can lead.\n\nBecause Readover is an Operate-mode personal knowledge PWA where losing or overwriting user text is the worst possible failure, visual calm is inseparable from data safety and predictability. Controls must never surprise, silently reshuffle, or drop state; destructive actions always use Readover's own paper-and-ink confirmation sheets rather than jarring browser dialogs; and every interactive element honors WCAG 2.2 AA contrast and touch ergonomics across mobile, tablet, and desktop PWA viewports.",
+    "keyCharacteristics": [
+      "Warm sage-paper ground paired with lifted vellum surfaces and deep pine ink (with calibrated dark and four-mode Reader themes).",
+      "Editorial Literata serif for prose, titles, and quotes; system sans-serif for crisp, restrained UI chrome; tabular numerals for quiet metrics.",
+      "Botanical digital-gardening metaphor (Seed, Sprout, Sapling, Tree; Water, Graft, Prune) kept consistent and humane across all surfaces.",
+      "Flat tonal layering with hairline sage borders and restrained ambient shadows—zero neon glows or heavy drop shadows.",
+      "Zero-trust-loss Operate discipline: universal draft autosave, layered Escape dismissal, and native-free <dialog> sheets."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Source Token Rule",
+        "body": "Every surface, border, and text color must reference canonical :root custom properties (--paper, --card, --ink, --muted, --faint, --line, --action, --action-ink, --healthy, --danger). Never reference undefined aliases (--bg, --surface, --accent, --border, --bg-hover, --mark) or hardcode light-only hex values with !important.",
+        "section": "colors"
+      },
+      {
+        "name": "The Highlighter Restraint Rule",
+        "body": "Highlighter Yellow (#f3d54a) is sacred to user-highlighted text and bookmark emphasis—never use it for generic marketing badges, promo banners, or decorative fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Theme Contrast Rule",
+        "body": "Every interactive label, status pill, and primary CTA must achieve >=4.5:1 WCAG AA contrast in both Light and Dark themes (and all four Reader themes). Primary save buttons always use var(--action) with var(--action-ink), never white text on --healthy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Editorial Measure Rule",
+        "body": "Long-form prose is always constrained to a comfortable reading measure (--measure: 34rem on Feed cards; 68ch in Reader and Writer) and centered symmetrically on desktop viewports (>=760px).",
+        "section": "typography"
+      },
+      {
+        "name": "The Semantic Heading Rule",
+        "body": "Every top-level view (#feed, #shelf, #notes) and every <dialog> sheet must expose a proper <h1> or <h2> heading linked via aria-labelledby—never use <b> for section headings or nest interactive buttons inside <h4>.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Toolbar Rule",
+        "body": "Never stack more than one contextual control bar beneath .topbar. Hide Feed-only controls (#scope-btn, #search-btn) when Shelf or Notes is active, and route / keyboard search to the currently visible surface.",
+        "section": "layout"
+      },
+      {
+        "name": "The Bottom-Inset Rule",
+        "body": "Bottom-docked bars (.tabbar, .reader-dock, .writer-accessory-bar) must only apply env(safe-area-inset-bottom)—never env(safe-area-inset-top). Always pad scrollable content beneath floating docks (padding-bottom: max(96px, calc(env(safe-area-inset-bottom, 16px) + 80px))).",
+        "section": "layout"
+      },
+      {
+        "name": "The 44px Touch Floor",
+        "body": "Every interactive target—buttons, tabs, chips, nav arrows, breadcrumb pills, and book-cover menu buttons—must meet a minimum 44x44px hit area (48x48px preferred on primary cards).",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-Not-Neon Rule",
+        "body": "Shadows are always warm, low-opacity ambient lifts or structural hairline rings—never zero-offset colored glows (0 0 14px ...) that break the tactile paper aesthetic.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use only canonical :root tokens (--paper, --card, --ink, --muted, --faint, --line, --action, --action-ink, --healthy, --healthy-ink, --danger, --serif, --sans, --mono) and verify >=4.5:1 WCAG AA contrast in Light, Dark, and all four Reader themes.",
+      "Do enforce a 44x44px minimum touch target on every interactive control (buttons, tabs, chips, breadcrumbs, cover menus, and popover steppers).",
+      "Do protect user text above all else: run debounced local draft autosave on every editing surface, guard dirty state on Escape/Back/popstate, lock saves against re-entrancy (isSaving), and pair destructive actions with themed confirmation sheets and Undo.",
+      "Do use semantic HTML and complete ARIA: one persistent <main>, native <button type=\"button\"> for actions, aria-labelledby on every <dialog>, aria-live=\"polite\" for status announcements, aria-hidden=\"true\" on decorative icons, and inert on off-screen drawers or hidden bars.",
+      "Do layer Escape dismissal cleanly from innermost to outermost (autocomplete -> popover/drawer -> sheet -> overlay) and restore focus to the triggering control.",
+      "Do keep Readover's voice calm, editorial, and botanical—use plain human language and a single consistent growth-stage taxonomy across Feed, Notes, Writer, Settings, and Observatory.",
+      "Do give <dialog class=\"sheet\"> generous top inset padding and wrap mobile toolbars and .field-pair grids cleanly at <=600px."
+    ],
+    "donts": [
+      "Don't reference undefined CSS tokens (--bg, --surface, --accent, --border, --bg-hover, --mark) or hardcode light-only hex colors with !important.",
+      "Don't apply env(safe-area-inset-top) to bottom-docked bars (.tabbar, .reader-dock, .writer-accessory-bar)—only use env(safe-area-inset-bottom).",
+      "Don't use browser-native window.confirm() or alert()—always use Readover's themed sheet() component.",
+      "Don't suppress focus outlines (outline: none) without providing a visible :focus-visible ring (2px solid var(--action)).",
+      "Don't nest interactive elements (<input> inside <button>, <button> inside [role=\"button\"]) or attach click handlers to non-focusable <div>, <h2>, or <p> elements.",
+      "Don't use zero-offset colored box-shadow glows, transition: all, or inline style=\"...\" attributes (which violate CSP discipline).",
+      "Don't let global single-key shortcuts fire while focus is inside text inputs, .topbar, or .tabbar, and don't leak URL.createObjectURL() blobs or window listeners on close."
+    ]
+  }
+}

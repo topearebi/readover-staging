@@ -1,0 +1,672 @@
+---
+name: Readover
+description: "A reading lamp and herbarium for your own notes — a local-first PWA built for calm rereading, highlighting, and tending personal knowledge."
+colors:
+  # Primary — Spruce Action
+  spruce-action: "#2e5b4f"
+  spruce-action-hover: "#244a40"
+  spruce-action-ink: "#f7f8f3"
+  spruce-action-tint: "#dde6e1"
+  sage-action-dark: "#8dbfaa"
+  sage-action-hover-dark: "#a2cfbc"
+  sage-action-ink-dark: "#141816"
+  sage-action-tint-dark: "#202e28"
+
+  # Secondary — Highlighter & Favourite (The One Loud Thing)
+  highlighter-marker: "#f3d54a"
+  highlighter-marker-ink: "#1d2320"
+  highlighter-marker-dark: "#e8c547"
+  highlighter-marker-ink-dark: "#141816"
+  amber-star: "#b58512"
+  amber-star-dark: "#e8c547"
+
+  # Tertiary — Botanical Lifecycle & Status Triplets (Light)
+  healthy-bg: "#e2f0e6"
+  healthy-ink: "#1e5c35"
+  healthy-border: "#a9d1b6"
+  thirsty-bg: "#f7edd4"
+  thirsty-ink: "#7d5108"
+  thirsty-border: "#dec284"
+  wilting-bg: "#ede7df"
+  wilting-ink: "#5c5042"
+  wilting-border: "#cfc3b4"
+  danger-bg: "#f8e4e0"
+  danger-ink: "#8f2d20"
+  danger-border: "#e2b0a6"
+  danger-fill: "#a33a2c"
+
+  # Tertiary — Botanical Lifecycle & Status Triplets (Dark)
+  healthy-bg-dark: "#1b2f23"
+  healthy-ink-dark: "#84d49e"
+  healthy-border-dark: "#2f573e"
+  thirsty-bg-dark: "#2f2616"
+  thirsty-ink-dark: "#ebb85c"
+  thirsty-border-dark: "#5c4924"
+  wilting-bg-dark: "#27221c"
+  wilting-ink-dark: "#c2b09a"
+  wilting-border-dark: "#473e34"
+  danger-bg-dark: "#331d1a"
+  danger-ink-dark: "#f09b8e"
+  danger-border-dark: "#63332c"
+  danger-fill-dark: "#e08a7c"
+
+  # Neutrals — Layer 1: Operate Shell (Sage Paper / Evening Pine)
+  sage-shell: "#e8ebe3"
+  linen-surface: "#f7f8f3"
+  sage-sunken: "#dfe3d9"
+  forest-ink: "#1d2320"
+  lichen-muted: "#4b5650"
+  moss-faint: "#5b665e"
+  sage-border: "#d3d8cf"
+  sage-border-strong: "#aeb6aa"
+  scrim-overlay: "rgba(20, 24, 22, 0.44)"
+
+  pine-shell-dark: "#141816"
+  slate-surface-dark: "#1c221f"
+  pine-sunken-dark: "#101412"
+  chalk-ink-dark: "#e3e7df"
+  mist-muted-dark: "#aab4ad"
+  pewter-faint-dark: "#8d9890"
+  evergreen-border-dark: "#2c3430"
+  evergreen-border-strong-dark: "#46524c"
+  scrim-overlay-dark: "rgba(0, 0, 0, 0.58)"
+
+  # Neutrals — Layer 2: Read & Write Sheet (Warm Archival Paper + Reader Themes)
+  archival-sheet: "#fbf9f5"
+  archival-ink: "#1c1917"
+  archival-muted: "#57524c"
+  archival-border: "#e2ded6"
+  archival-marker: "#fef08a"
+
+  sepia-sheet: "#f4ecd8"
+  sepia-chrome: "#ede3cc"
+  sepia-ink: "#433422"
+  sepia-muted: "#695640"
+  sepia-border: "#d8cdb4"
+  sepia-link: "#7a4715"
+  sepia-marker: "#e6c888"
+
+  charcoal-sheet: "#1e1e1d"
+  charcoal-chrome: "#181716"
+  charcoal-surface: "#242220"
+  charcoal-ink: "#e7e5e4"
+  charcoal-muted: "#a8a29e"
+  charcoal-border: "#36332f"
+  charcoal-link: "#8dbfaa"
+  charcoal-marker: "#3e4c3a"
+
+  night-sheet: "#000000"
+  night-surface: "#111111"
+  night-ink: "#cccccc"
+  night-muted: "#999999"
+  night-border: "#242424"
+  night-link: "#7ab38e"
+  night-marker: "#2a3328"
+
+  # Cloth-Bound Fallback Book Cover Tones
+  cover-pine: "#2e5b4f"
+  cover-umber: "#5a4632"
+  cover-indigo: "#3b4a63"
+  cover-oxblood: "#6b3b3b"
+  cover-olive: "#4a5530"
+  cover-plum: "#40384f"
+  cover-cloth-ink: "#f5f3ea"
+
+typography:
+  # Fixed rem scale for Operate chrome (~1.15–1.2 step ratio)
+  ui-xs:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "0.01em"
+  ui-sm:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  ui-base:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  ui-control:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "0em"
+  ui-tabular:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "0em"
+    fontFeature: "'tnum'"
+
+  # Editorial & Reading voice (Self-hosted Literata variable serif)
+  title-brand:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  title-section:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
+  title-view:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.5rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
+  title-document:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "2rem"
+    fontWeight: 600
+    lineHeight: 1.18
+    letterSpacing: "-0.02em"
+  prose-body:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "0em"
+  writer-body:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: "0em"
+  quote-display:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.75rem"
+    fontWeight: 450
+    lineHeight: 1.4
+    letterSpacing: "-0.015em"
+  quote-long:
+    fontFamily: "'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "1.375rem"
+    fontWeight: 450
+    lineHeight: 1.5
+    letterSpacing: "-0.01em"
+  mono-code:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+
+rounded:
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+  pill: "999px"
+  book-spine: "3px 7px 7px 3px"
+  circle: "50%"
+
+spacing:
+  2xs: "4px"
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "20px"
+  xl: "24px"
+  2xl: "32px"
+  3xl: "40px"
+  4xl: "48px"
+  topbar-height: "52px"
+  tabbar-height: "56px"
+  touch-min: "44px"
+  measure-feed: "62ch"
+  measure-read: "68ch"
+
+components:
+  button-primary:
+    backgroundColor: "{colors.spruce-action}"
+    textColor: "{colors.spruce-action-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 16px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.spruce-action-hover}"
+    textColor: "{colors.spruce-action-ink}"
+  button-secondary:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 16px"
+    height: "44px"
+  button-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.lichen-muted}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 12px"
+    height: "44px"
+  button-danger:
+    backgroundColor: "{colors.danger-fill}"
+    textColor: "{colors.spruce-action-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 16px"
+    height: "44px"
+  button-icon:
+    backgroundColor: "transparent"
+    textColor: "{colors.lichen-muted}"
+    rounded: "{rounded.md}"
+    width: "44px"
+    height: "44px"
+  button-icon-hover:
+    backgroundColor: "{colors.sage-sunken}"
+    textColor: "{colors.forest-ink}"
+  input-field:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    typography: "{typography.ui-base}"
+    rounded: "{rounded.md}"
+    padding: "10px 12px"
+    height: "44px"
+  search-bar:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    typography: "{typography.ui-base}"
+    rounded: "{rounded.md}"
+    padding: "10px 14px"
+    height: "44px"
+  tab-segment:
+    backgroundColor: "transparent"
+    textColor: "{colors.lichen-muted}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 14px"
+    height: "44px"
+  tab-segment-active:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+  growth-pill:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.lichen-muted}"
+    typography: "{typography.ui-sm}"
+    rounded: "{rounded.pill}"
+    padding: "4px 10px 4px 8px"
+  filter-pill:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+    height: "44px"
+  card-surface:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+  citation-callout:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.archival-ink}"
+    rounded: "{rounded.lg}"
+    padding: "16px 20px"
+  floating-action-bar:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    rounded: "{rounded.lg}"
+    padding: "6px 8px"
+  selection-bar:
+    backgroundColor: "{colors.forest-ink}"
+    textColor: "{colors.sage-shell}"
+    rounded: "{rounded.lg}"
+    padding: "6px 8px"
+  selection-mark-btn:
+    backgroundColor: "{colors.highlighter-marker}"
+    textColor: "{colors.highlighter-marker-ink}"
+    typography: "{typography.ui-control}"
+    rounded: "{rounded.md}"
+    padding: "10px 14px"
+    height: "44px"
+  drawer-panel:
+    backgroundColor: "{colors.linen-surface}"
+    textColor: "{colors.forest-ink}"
+    width: "440px"
+  toast-banner:
+    backgroundColor: "{colors.forest-ink}"
+    textColor: "{colors.sage-shell}"
+    typography: "{typography.ui-sm}"
+    rounded: "{rounded.md}"
+    padding: "12px 16px"
+---
+
+# Design System: Readover
+
+## Overview
+
+**Creative North Star: "The Reading Lamp & Herbarium"**
+
+Readover is an offline-first, zero-build personal knowledge PWA whose sole purpose is ensuring that notes are never lost, that they are reread and reused as sources, and that stored knowledge is tended like a living herbarium rather than left to rot (`docs/decisions/0019-purpose.md`). Visually and structurally, Readover is a quiet study desk meeting a botanical archive: **Operate** surfaces (Feed triage, Shelf, Notes index, Knowledge Observatory, Settings) sit on a calm, cool-sage shell (`#e8ebe3`) with crisp, standard platform controls, while **Read & Write** surfaces (Note Reader, EPUB/PDF viewers, Authoring Canvas) step deliberately onto warm archival paper (`#fbf9f5`) so opening a text feels like pulling a real sheet under a lamp.
+
+Across every surface, the visual world lends **four things and only four things**: type, palette, density, and a two-part signature move—the **painted yellow highlighter swipe** on captured passages and the **botanical growth pill** (`Seed → Sprout → Sapling → Tree`, plus `Done` and `Pruned`). The world never supplies the navigation model or invents exotic controls. Because losing or silently overwriting user text is Readover's worst possible failure (`AGENTS.md`), earned familiarity, semantic clarity, and reversible interactions always outrank novelty.
+
+This specification supersedes ad-hoc legacy patterns in `src/style.css` and reconciles all seven surface critiques (`docs/design-critiques/*.md`) against first-principles product craft:
+- **No social-feed costumes**: retires the TikTok/Reels-style icon-only `.rail` in favor of labeled inline card actions, keeping Readover's finite reading sessions and humane pacing without ambiguous icons or accidental queue wipes.
+- **No modal-as-first-thought**: promotes multi-tab **Settings** and **Knowledge Observatory** out of cramped `<dialog>` modals to full views or wide side drawers, reserving `<dialog>` strictly for confirmations, pickers, and quick capture.
+- **No craft-floor anti-patterns**: bans uppercase kickers/eyebrows above headings, one-sided colored bars on rounded boxes, zero-offset neon glows, decorative `backdrop-filter: blur()` on static chrome, nested cards, hero-metric SaaS grids, and Unicode/emoji standing in for icons.
+- **No cold bibliometric or developer chrome**: speaks in plain botanical and editorial language everywhere, never surfacing raw graph-theory jargon (*Network Density*, *Downstream Citation Yield*), fake test buttons, or browser-native `window.confirm()` alerts.
+
+**Key Characteristics:**
+- **Intentional two-layer palette**: Sage Paper (`#e8ebe3` / `#141816`) for Operate chrome transitioning cleanly to Warm Archival Paper (`#fbf9f5` / `#1e1e1d`) for long-form reading and writing.
+- **Role-based semantic token schema**: Explicit surface tiers, interactive states, and WCAG AA-verified status triplets (`-bg`, `-ink`, `-border`) across every theme—eliminating undefined CSS variables and dark-mode collapses.
+- **Extensible World Pack architecture (Tier 2 ceiling)**: **Reading Lamp & Herbarium** (`data-world="reading-lamp"`) is the default world of an extensible CSS token & frame-slot system (`src/themes/`) supporting future curated worlds (such as *Tended Commonplace Book* or *Quiet Study*) via semantic palettes, unified control-feel tokens, and outer canvas framing—never structural layout skins.
+- **Crisp editorial geometry**: Unified `8px` radius across every button, input, and tab; `12px` containers; `999px` pills reserved exclusively for botanical growth tags and filter chips; `3px 7px 7px 3px` spine-bound `2:3` book covers.
+- **Fixed UI scale + bookish reading voice**: A 1.15–1.2 fixed `rem` scale in native `system-ui` for Operate chrome paired with self-hosted `Literata` variable serif (`62–68ch` measure) for human thought.
+- **Zero-data-loss Operate discipline**: Complete 7-state components, `≥44×44px` touch targets, skeleton loaders, layered single-step `Escape`, and local-first draft preservation on every edit path.
+
+---
+
+## Colors
+
+Readover's palette separates **workspace chrome** from **reading paper** through a deliberate temperature shift—cool botanical sage for organizing and tending, warm archival cream for reading and composing—anchored by deep forest spruce for actions and a single sunlit yellow highlighter stroke.
+
+### Primary
+- **Spruce Action** (`#2e5b4f` light / `#8dbfaa` dark, `--action`) and **Spruce Action Hover** (`#244a40` light / `#a2cfbc` dark, `--action-hover`): Primary buttons, links, wikilinks, active selection indicators, progress fills, and keyboard `:focus-visible` rings (`7.22:1` light / `7.83:1` dark on surface).
+- **Spruce Action Ink** (`#f7f8f3` light / `#141816` dark, `--action-ink`): Foreground text and icons inside primary filled controls (`7.22:1` light, `8.67:1` dark; `9.24:1` / `10.40:1` on hover).
+- **Spruce Action Tint** (`#dde6e1` light / `#202e28` dark, `--action-tint`): Soft background tint for selected multi-select rows, active filter toggles, and provenance links.
+
+### Secondary
+- **Highlighter Marker** (`#f3d54a` light / `#e8c547` dark, `--marker`) and **Marker Ink** (`#1d2320` light / `#141816` dark, `--marker-ink`, `10.98:1` / `10.67:1`): The sole vibrant hue in Readover. Reserved strictly for `.hl-quote .swipe`, `<mark>` prose highlights, primary `.btn-mark` selection triggers, blockquote accent rules, memory-line swatches, and toast undo actions.
+- **Amber Star** (`#b58512` light / `#e8c547` dark, `--star`): Active favourite star icon fill (`[aria-pressed='true']`). Always paired with its star glyph, never used as standalone light-mode text.
+
+### Tertiary (Botanical Lifecycle & Status Triplets)
+Every semantic status ships as an explicit **triplet** (`--status-*-bg`, `--status-*-ink`, `--status-*-border`) so badges, banners, and botanical tags pass WCAG AA (`≥5.9:1` light, `≥7.3:1` dark) without hardcoded hexes or `!important` overrides:
+- **Healthy (Tended)**: Light `#e2f0e6` bg / `#1e5c35` ink (`6.76:1`) / `#a9d1b6` border · Dark `#1b2f23` bg / `#84d49e` ink (`8.05:1`) / `#2f573e` border.
+- **Thirsty (Due for tending)**: Light `#f7edd4` bg / `#7d5108` ink (`5.90:1`) / `#dec284` border · Dark `#2f2616` bg / `#ebb85c` ink (`8.19:1`) / `#5c4924` border.
+- **Wilting (Neglected)**: Light `#ede7df` bg / `#5c5042` ink (`6.38:1`) / `#cfc3b4` border · Dark `#27221c` bg / `#c2b09a` ink (`7.49:1`) / `#473e34` border.
+- **Danger (Error / Destructive)**: Light `#f8e4e0` bg / `#8f2d20` ink (`6.69:1`) / `#e2b0a6` border · Dark `#331d1a` bg / `#f09b8e` ink (`7.35:1`) / `#63332c` border. Filled destructive button uses `--status-danger-fill` (`#a33a2c` light with `#f7f8f3` ink [`6.15:1`]; `#e08a7c` dark with `#141816` ink [`6.91:1`]).
+- **Cloth-Bound Book Cover Fallbacks** (deterministic hash by title in `card.js` & `shelf.js`, paired with `#f5f3ea` cloth ink): **Cover Pine** (`#2e5b4f`), **Cover Umber** (`#5a4632`), **Cover Indigo** (`#3b4a63`), **Cover Oxblood** (`#6b3b3b`), **Cover Olive** (`#4a5530`), **Cover Plum** (`#40384f`).
+
+### Neutral (Two-Layer Surface System)
+**Layer 1 — Operate Shell** (Feed, Shelf, Notes, Observatory, Settings):
+- **Shell Ground** (`#e8ebe3` light / `#141816` dark, `--bg-shell`): Root canvas and navigation chrome (`manifest.json` and `theme-color`).
+- **Surface** (`#f7f8f3` light / `#1c221f` dark, `--bg-surface`): Primary cards, inputs, drawers, popovers, and modal dialogs.
+- **Sunken Surface** (`#dfe3d9` light / `#101412` dark, `--bg-sunken`): Segmented tracks, code blocks, hover fills on transparent controls, and subtle table/meta wells.
+- **Ink Ramp**: Primary `--ink` (`#1d2320` / `#e3e7df`, `13.26:1–14.98:1`), Secondary `--ink-muted` (`#4b5650` / `#aab4ad`, `6.34:1–8.40:1`), Tertiary `--ink-faint` (`#5b665e` / `#8d9890`, `4.97:1–5.61:1`).
+- **Borders & Scrim**: `--border` (`#d3d8cf` / `#2c3430`), `--border-strong` (`#aeb6aa` / `#46524c` for control hover/active edges), and `--scrim` (`rgba(20, 24, 22, 0.44)` / `rgba(0, 0, 0, 0.58)`).
+
+**Layer 2 — Read & Write Sheet** (Note Reader, Authoring Canvas, EPUB & PDF Viewers):
+- **Paper (Default Light)** (`--bg-sheet: #fbf9f5`, `--ink: #1c1917` [`16.63:1`], `--ink-muted: #57524c` [`7.35:1`], `--border: #e2ded6`, selection `#fef08a`): Warm cotton sheet that turns reading and drafting into a distinct contemplative room.
+- **Sepia** (`#f4ecd8` sheet, `#ede3cc` chrome, `#433422` ink [`10.18:1`], `#695640` muted [`5.48:1`], `#7a4715` link [`6.51:1`], `#e6c888` marker; PDF filter `sepia(0.4) contrast(0.95) brightness(0.96)`).
+- **Dark (Default Dark)** (`#1e1e1d` sheet, `#181716` chrome, `#242220` popover surface, `#e7e5e4` ink [`13.29:1`], `#a8a29e` muted, `#8dbfaa` link, `#3e4c3a` marker; PDF filter `invert(0.88) hue-rotate(180deg) contrast(0.92) brightness(0.95)`).
+- **Night (OLED)** (`#000000` sheet, `#111111` popover surface, `#cccccc` ink [`13.08:1`], `#999999` muted [`6.63:1`], `#7ab38e` link [`8.67:1`], `#2a3328` marker; PDF filter `invert(1) hue-rotate(180deg) contrast(0.95)`).
+
+### Canonical CSS Schema & Legacy Migration Map
+To eliminate the 8 undefined variables (`--bg`, `--surface`, `--accent`, `--border`, `--primary`, `--mark`, `--bg-hover`, `--mono`) and dark-mode contrast collapses found across the 7 critiques, every CSS rule migrates onto this single semantic schema. Reader themes (`[data-reader-theme="paper|sepia|dark|night"]`) override `--bg-sheet`, `--bg-surface`, `--bg-sunken`, `--ink`, `--ink-muted`, `--border`, and `--action` directly on `.reader` so nested popovers, steppers, and docks always inherit matching contrast (`Reader F12/F13`):
+
+| Legacy / Undefined Token | Target Canonical Token |
+|---|---|
+| `--paper`, `--bg` (app shell) | `--bg-shell` |
+| `--card`, `--surface` | `--bg-surface` |
+| `--bg` (writer / reader) | `--bg-sheet` |
+| `--bg-hover`, `rgba(0,0,0,0.03)` wells | `--bg-sunken` |
+| `--ink`, `--text` | `--ink` |
+| `--muted`, `--text-muted` | `--ink-muted` |
+| `--faint` | `--ink-faint` |
+| `--line`, `--border` | `--border` / `--border-strong` |
+| `--action`, `--accent`, `--primary` | `--action` / `--action-hover` / `--action-ink` / `--action-tint` |
+| `--marker`, `--mark` | `--marker` / `--marker-ink` |
+| `--healthy`, `#15803d`, `#1e7a44` | `--status-healthy-bg` / `--status-healthy-ink` / `--status-healthy-border` |
+| `--thirsty`, `#a16207` | `--status-thirsty-bg` / `--status-thirsty-ink` / `--status-thirsty-border` |
+| `--wilting`, `--wilting-ink` | `--status-wilting-bg` / `--status-wilting-ink` / `--status-wilting-border` |
+| `--danger`, `#a82020`, `#ef4444` | `--status-danger-bg` / `--status-danger-ink` / `--status-danger-border` / `--status-danger-fill` |
+| `--serif`, `--sans`, `--mono` | `--font-serif`, `--font-sans`, `--font-mono` |
+
+### Extensible World Pack Contract (Tier 2 Ceiling)
+Readover supports adding new curated visual worlds over time (*Reading Lamp & Herbarium*, *Tended Commonplace Book*, *Quiet Study*, etc.) without multiplying component code or breaking accessibility:
+- **Two Orthogonal Axes**: `data-world="<id>"` (visual identity) × `data-theme="system|light|dark"` (polarity), with Reader sheet override `readerTheme` (`match-world | paper | sepia | dark | night`). Every world MUST compose **both Light and Dark** semantic token blocks explicitly—never mechanically inverting light values.
+- **Zero-Build Declarative Registry (`src/themes/`)**: Only the default world (`reading-lamp`) precaches in `SHELL` (`sw.js`). Additional worlds live in `src/themes/<id>/theme.css` (with optional self-hosted frame artwork) registered in `src/themes/registry.js` (`{ id, name, summary, css, fonts, assets, swatches, readerDefault }`), synced via a single `world` string in `SYNCED_PREFS` with graceful fallback to `reading-lamp`.
+- **Lazy Offline Caching (`readover-themes-v1`)**: Choosing a world injects its stylesheet and caches its CSS and frame assets into a dedicated Service Worker cache (`readover-themes-v1`) so unused worlds never slow cold boot or bloat offline storage.
+- **Mandatory CI Gate (`npm test`)**: Every registered world MUST pass an automated check verifying: (1) 100% of required semantic color and control tokens are defined in both Light and Dark modes, (2) every text/surface pair clears `≥4.5:1` WCAG AA (UI/large `≥3:1`), (3) zero external `http(s)://` URLs (CSP `'self'` compliance), (4) zero `!important` color overrides, and (5) optional frame assets stay within `≤100 KB` total per world.
+
+### Browser Surfaces
+Theme native browser chrome from the same semantic tokens rather than shipping browser defaults: `::selection { background: var(--marker); color: var(--marker-ink); }`, `caret-color: var(--action)`, `accent-color: var(--action)`, `scrollbar-color: var(--border-strong) transparent`, `text-underline-offset: 0.18em`, and `:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }`.
+
+### Named Rules
+**The Two-Layer Paper Rule.** Operate chrome always sits on `--bg-shell` / `--bg-surface` (cool sage); entering a Note Reader, Book/PDF Viewer, or Authoring Canvas always steps onto `--bg-sheet` (warm archival paper, or the user's chosen reader theme). Never leak warm-paper hexes into Operate modals or leak sage-shell ink into dark reader popovers.
+
+**The One Loud Thing Rule.** Highlighter yellow (`--marker`) is the only high-chroma hue permitted in the interface. All primary actions use quiet Spruce (`--action`), and status pills use muted botanical tints (`--status-*-bg`) paired with dark/light calibrated ink (`--status-*-ink`). Never put `#ffffff` text on green fills.
+
+---
+
+## Typography
+
+**Reading & Authored Content Font:** `'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif` (`--font-serif`). Self-hosted variable WOFF2 (`vendor/literata-5.2.5`, weights `200–900`, normal + italic, preloaded, `font-display: swap`, zero CDN). Used exclusively for human thought: note titles, document headings, prose, blockquotes, highlights, and book covers.
+
+**Operate Chrome Font:** `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` (`--font-sans`). Used for every button, tab, input, breadcrumb, list metadata row, badge, and telemetry label.
+
+**Code & Path Font:** `ui-monospace, SFMono-Regular, Menlo, monospace` (`--font-mono`). Used strictly for code blocks, inline code, file/folder paths, wikilink disambiguation paths, and diagnostic details—never as decorative technical styling.
+
+### Hierarchy
+Readover uses a **fixed `rem` scale** (~`1.15–1.2` step ratio) instead of ad-hoc `clamp()` headings on product UI, ensuring predictable hierarchy across compact and expanded breakpoints:
+- **Document Title (`title-document`)** (`600`, `2rem` / `32px`, `1.18` line-height, `-0.02em` tracking, `text-wrap: balance`): Active note title in Note Reader and `#writer-title` in Authoring Canvas (`1.75rem` on `<640px` compact viewports via structural breakpoint, not fluid scaling).
+- **Highlight Quote (`quote-display` / `quote-long`)** (`450`, `1.75rem` / `1.4` for short quotes; `1.375rem` / `1.5` for long quotes, `-0.015em` tracking, `text-wrap: pretty`): Highlight cards in Feed.
+- **View Title (`title-view`)** (`600`, `1.5rem` / `24px`, `1.2` line-height, `-0.015em` tracking): Feed card titles, Shelf / Notes / Observatory / Settings primary view `<h1>` headings.
+- **Section & Sheet Title (`title-section`)** (`600`, `1.25rem` / `20px`, `1.25` line-height, `-0.01em` tracking): Shelf section headings, dialog `<h2>` titles, and Observatory/Settings section headers.
+- **Brand Wordmark (`title-brand`)** (`600`, `1.125rem` / `18px`, `1.2` line-height, `-0.01em` tracking): `Readover` serif wordmark.
+- **Reading Prose (`prose-body` / `writer-body`)** (`400`, `1.125rem` / `1.65` in Feed & Reader; `1.0625rem` / `1.7` in Authoring Canvas): Long-form user prose. Internal Markdown headings scale clearly (`h1: 1.45em`, `h2: 1.25em`, `h3/h4: 1.05em`, weight `600`, more vertical margin above [`1.6em`] than below [`0.5em`]).
+- **UI Body (`ui-base`)** (`400`, `1rem` / `16px`, `1.5` line-height): Form inputs (prevents iOS focus-zoom), action menu rows, setup copy, and empty-state guidance.
+- **UI Control & Secondary (`ui-control` / `ui-sm`)** (`600` for controls / `500` for metadata, `0.875rem` / `14px`, `1.25`–`1.4` line-height): Buttons, tabs, labels, growth pills, breadcrumbs, hints, and toasts.
+- **UI Compact (`ui-xs`)** (`500`, `0.75rem` / `12px`, `1.35` line-height): Bottom navigation labels, timestamps, and secondary counts.
+- **Tabular Numerals (`ui-tabular`)** (`font-variant-numeric: tabular-nums`): Mandatory on all counts, reading percentages, file sizes, queue counters (`3 / 42`), and Observatory figures.
+
+### Named Rules
+**The Zero-Kicker Rule.** Never place an uppercase kicker or eyebrow label above a heading (deleting legacy `.citation-card-label`, `.staging-banner-provenance`, `.appearance-label`, `.stat-label`, and `.pick-heading` kickers). Let the heading, section spacing, or a plain sentence-case label carry the hierarchy on its own.
+
+**The Two-Voice Measure Rule.** Set every reading and writing column between `62ch` (Feed card) and `68ch` (Note Reader, EPUB, Authoring Canvas) in `--font-serif` with `hanging-punctuation: allow-end last`, `widows: 2`, and `overflow-wrap: anywhere`. Keep Operate UI strictly in `--font-sans` on the fixed 7-step `rem` scale.
+
+---
+
+## Layout
+
+Readover uses a **structural Operate shell** with **three clean breakpoints** (retiring the 11 ad-hoc legacy media queries), strict landmark hygiene, and non-colliding viewport slots.
+
+### Structural Breakpoints
+| Tier | Width | Structural Adaptation |
+|---|---|---|
+| **Compact** | `< 640px` | Single-column flow; top bar + fixed bottom navigation (`56px + safe-area-inset-bottom`); 2-column Shelf grid; stacked `.field-pair` / `.field-trio` forms; stacked Observatory list/book rows; bottom-anchored Research Drawer (`54dvh`); full-bleed (`100dvh`) confirmation/picker sheets for virtual-keyboard stability. |
+| **Medium** | `640px – 1023px` | Centered `560px` dialogs with `12px` radius; auto-fill `148px+` Shelf cover grid; 2-column paired form fields; full horizontal inline action bars on Feed cards; `440px` slide-over drawers for Observatory and Settings. |
+| **Expanded** | `≥ 1024px` | Full workstation layout: centered `62ch` Feed / `68ch` Reader & Writer columns; docked `420px` right-hand Research Drawer beside the Authoring Canvas; wide `880px` workspace view or persistent side-drawer for Observatory and Settings; optional desktop Window Controls Overlay (`display-mode: window-controls-overlay`) binding `.topbar` to `env(titlebar-area-*)`. |
+
+Additional capability queries: `@media (prefers-reduced-motion: reduce)` (disables animations and smooth scroll), `@media (pointer: coarse)` (hides desktop keyboard-shortcut cheat sheet), and `@media print` (strips all chrome, renders `#111111` on `#ffffff` at `11pt / 1.65`, `break-inside: avoid` on citations, and appends external link URLs).
+
+### Surface & Navigation Architecture (Target State)
+- **Single `<main>` Landmark, Active `<h1>`, & View Focus**: Wrap `#feed`, `#shelf`, and `#notes` inside one persistent `<main>` element, with each active view owning a single visible or `.sr` `<h1>` (`Feed F12`, `Shelf F11`, `Notes F15`). Switching views transfers focus to the active view landmark (`Shelf F13`) and routes `/` to that view's search/filter (`Notes F3`, `Shelf F10`).
+- **Context-Pure Top Bar (`.topbar`, `52px + env(safe-area-inset-top)`)**: Solid `--bg-shell` background with a crisp `1px solid var(--border)` bottom rule (zero decorative blur). Shows only controls belonging to the active surface:
+  - *Feed*: `Readover` wordmark (tap scrolls smoothly to top; never wipes queue—`Feed F1`), `#sync-dot` (peripheral sync state), `#scope-btn` filter pill, explicit **Shuffle** button, **New note**, and **Settings**.
+  - *Shelf*: Hides `#scope-btn` and Notes `#search-btn`; places lightweight Shelf filter/sort (`/` shortcut, `Shelf F4/F10`), **Add book**, and **Observatory** cleanly in one wrappable view header (hiding redundant header triggers when the Shelf is empty—`Shelf F7`).
+  - *Notes*: Hides Feed's `#scope-btn` and modal `#search-btn` so Notes never stacks 3 competing toolbars above the first note (`Notes F3`); `/` focuses Notes' inline search directly, and `.notes-bar` wraps cleanly at `390px` without overflowing `.folder-name` (`Notes F18`).
+- **Feed Surface (Replaces Reels-Style Rail)**: Keeps Readover's finite-session pacing (break prompts, daily end-of-session card, subtle `3 / 42` queue counter) and centered `62ch` card focus, but **replaces the floating right-hand icon-only `.rail` with a clean, labeled inline card action bar** anchored cleanly beneath each card (`Favourite`, `Add thought` / `Turn into insight`, `Hide`, `More`). Cards use native `<button>` title triggers so keyboard and screen-reader users can open every short or long note (`Feed F5/F6/F7/F9`).
+- **Settings & Knowledge Observatory (Promoted Out of Modals)**: Because both are multi-tab workbenches (not brief interruptions), they render as **dedicated full views (on Compact) or wide side-drawers / workspaces (on Medium & Expanded)** rather than `<dialog>` modals. `<dialog>` modals are reserved strictly for confirmations (`confirmSheet()`), quick pickers (Graft / Scope), and short single-step forms (`askNote`, Edit Library).
+- **Non-Colliding Viewport Slots**: Every fixed overlay owns one exclusive slot—never piling five bars onto `bottom: 20px; left: 50%`:
+  - *Top slot*: `.topbar` (app views) or transient `.reader-bar` (readers, with `inert` when hidden—`Reader F9`) + optional inline `.staging-banner` directly beneath it.
+  - *Bottom-center slot (mutually exclusive)*: `.tabbar` (app views only; hidden in Readers/Writer) OR `.reader-dock` (Note Reader default) OR `.selection-bar` (active text selection; hides `.reader-dock`).
+  - *Bottom-inline / corner slot*: `.toast` docks cleanly above `.tabbar` (or bottom-right at `≥1024px`), while `.sw-update-banner` renders as an inline top-bar notice or non-overlapping top pill—never covering the action dock or selection bar.
+
+### Spacing & Safe-Area Invariants
+- **Spacing Rhythm**: Strict `4px` base cadence (`4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48px`). Always give headings more space above than below (e.g., `24px` top / `8px` bottom for section headings).
+- **Safe-Area Contract**: Apply `env(safe-area-inset-top)` ONLY to top-anchored headers; apply `max(8px, env(safe-area-inset-bottom, 8px))` ONLY to bottom-anchored bars. Never put `padding-top: env(safe-area-inset-top)` on bottom docks or toolbars (`Notes F5`, `Reader F6`, `Writer F8`).
+- **Touch Target Floor**: Every interactive element—buttons, tabs, icon triggers, shelf overflow triggers, breadcrumbs, carousel arrows, popover controls, and chips—enforces `min-width: 44px; min-height: 44px` (`--touch-min`).
+
+### Named Rules
+**The Modal Earning Rule.** Never reach for `<dialog>` when an inline disclosure, dedicated view, or side drawer serves the workflow better. A modal is earned only when the user must make a protected choice (destructive confirmation, unsaved-draft decision, targeted note/source picker).
+
+**The Single-Context Chrome Rule.** Each view shows only its own controls and navigation. Never leave Feed controls visible on Shelf or Notes, never stack more than two horizontal bars above primary content, and always hide global navigation when entering a Reading or Writing sheet.
+
+---
+
+## Elevation & Depth
+
+Readover is **tonally layered first and physically lifted only for real objects and transient overlays**. Static Operate UI (top bars, bottom tabs, cards, form sections, lists) carries **zero shadows and zero glass blur**—hierarchy comes from stepping between `--bg-shell`, `--bg-surface`, and `--bg-sunken` separated by `1px solid var(--border)`. Soft offset shadows are reserved exclusively for tactile `2:3` book covers, floating action/selection bars, popovers, side drawers, and modal dialogs.
+
+### Shadow Vocabulary
+| Level | CSS `box-shadow` Value | Usage |
+|---|---|---|
+| **Level 0 — Tonal Flat** | `none` (`1px solid var(--border)`) | Topbar, tabbar, Feed cards, Notes rows, Settings sections, Observatory sections, citation callouts, buttons, inputs. |
+| **Level 1 — Object Lift (Book)** | `0 10px 24px -10px rgba(20, 24, 22, 0.32), 0 2px 6px -2px rgba(20, 24, 22, 0.14)` | `2:3` book covers (`.cover`, `.shelf-cover`) resting on the desk. |
+| **Level 2 — Floating Bar / Popover** | `0 8px 24px -4px rgba(20, 24, 22, 0.16), 0 2px 6px -1px rgba(20, 24, 22, 0.08)` | `.reader-dock`, `.selection-bar`, `.appearance-popover`, `.wiki-autocomplete-menu`, `.toast`. |
+| **Level 3 — Drawer & Modal Sheet** | `-8px 0 32px rgba(20, 24, 22, 0.14)` (side drawer) / `0 16px 40px -8px rgba(20, 24, 22, 0.24)` (centered dialog) | `#research-drawer`, Settings/Observatory desktop drawers, confirmation/picker `<dialog>` sheets. |
+
+Explicit depth bans:
+- **Zero decorative `backdrop-filter: blur()`** on static chrome (`.topbar`, `.tabbar`, `.writer-header`, `.staging-banner`, book cover badges). Allow translucent blur ONLY where a compact floating pill (`.reader-dock`, `.selection-bar`) hovers directly over scrolling prose.
+- **Zero-offset colored halos are banned** (`box-shadow: 0 0 14px ...` removed from `.grow.healthy`, `.seed-label::before`, and `.sw-update-dot`). Use crisp borders or filled status dots instead.
+
+### Stacking Context (`z-index`) & Layered Dismissal
+Every overlay registers on one shared history stack (`pushOverlay()` in `src/ui/overlay.js`) with background inerting, `canClose()` dirty-draft checks, and opener focus restoration:
+- `10`: Sticky section headers inside scroll containers (`.notes-top`, `.sheet-head`).
+- `20`: Persistent/transient chrome bars (`.topbar`, `.reader-bar`, `.writer-header`, `.writer-accessory-bar`).
+- `40`: Fixed bottom navigation (`.tabbar`) and side drawers (`#research-drawer`, desktop Settings/Observatory drawers—always `inert` when closed).
+- `50`: Full-screen Read & Write sheets (`.reader`, `#writer-canvas`).
+- `60`: Floating Note Reader action bar (`.reader-dock`).
+- `70`: Active text `.selection-bar` (mutually exclusive with `.reader-dock`).
+- `80`: Popovers (`.appearance-popover`, `.wiki-autocomplete-menu`).
+- `Top Layer (<dialog>)`: Confirmation and picker modals (`showModal()`).
+- `100`: Non-blocking `.toast` notifications (never inerted).
+
+### Motion Grammar
+- **Fast state transitions (`150–200ms`)**: Color, border, background, and press feedback (`scale(0.98)`), declaring explicit properties—never `transition: all`.
+- **Structural reveals (`200–240ms`, `cubic-bezier(0.16, 1, 0.3, 1)`)**: Drawers, popovers, transient `.reader-bar`, and sheet entrances.
+- **One authored reading moment**: Jump-to-passage highlight flash (`1.8s ease-out` fading from `--marker` tint) and subtle favourite star scale (`0.25s ease`). No page-load choreography, no idle pulsing, and full `prefers-reduced-motion: reduce` compliance.
+
+### Named Rules
+**The Layered Escape Rule.** A single `Escape` press dismisses exactly **one** active layer in strict inner-to-outer order: `[[` autocomplete → `Aa` popover or `#research-drawer` → active `<dialog>` → single reader/writer layer (invoking `canClose()` when dirty). Never call `closeAll()` on single `Escape` (`Reader F2`, `Writer F1/F13`); reserve `Shift+Escape` or hold-Back (`>300ms`) for unwinding deep note chains.
+
+**The Physical Lift Rule.** If an element does not physically float over scrolling content or represent a physical book object, it gets `box-shadow: none` and `backdrop-filter: none`.
+
+---
+
+## Shapes
+
+Readover replaces its legacy 13-radius sprawl with **four disciplined radii plus one signature book spine**, giving every Operate screen unmistakable consistency.
+
+### Corner Radius System
+- **`4px` (`--radius-sm`)**: Micro elements—progress rails, inline `<code>`, format/folder micro-tags, and image frames.
+- **`8px` (`--radius-md`)**: **Universal control radius**—every button (`.btn-primary`, `.btn`, `.btn-quiet`, `.btn-danger`, `.icon-btn`, `.writer-done-btn`, `.writer-bar-btn`, `.btn-mark`), every text input/select/search bar, every segmented tab item, action rows, toasts, and autocomplete menus.
+- **`12px` (`--radius-lg`)**: Content containers—cards, citation callouts, floating action/selection bars, popovers, drawers (top corners on mobile bottom sheets: `12px 12px 0 0`), and centered dialogs (`0` radius on full-viewport `<640px` views).
+- **`999px` (`--radius-pill`)**: **Reserved exclusively for botanical growth pills (`.grow`) and active filter/tag pills (`.scope-chip`, `.type-check`, `.tag-chip`)**—visually separating passive/filterable metadata from rectangular `8px` action buttons.
+- **`3px 7px 7px 3px` (`--radius-spine`)**: Signature trade-book silhouette on all `2:3` book covers (tight bound spine left, soft fore-edge right).
+- **`50%` (`--radius-circle`)**: Status dots (`#sync-dot`, health legend dots) and reader theme color swatches (`28×28px`).
+
+### World-Tokenized Control Feel
+Future World Packs may customize button and control character **globally across the entire world** through bounded CSS custom properties—never via per-theme JS branching or inconsistent shapes on the same screen:
+- **Tokenized control dials**: `--radius-control` (default `8px`; e.g., `4px` archival-sharp in *Commonplace Book*, `999px` soft pill in a botanical pack), `--radius-container` (default `12px`), `--border-width` (`1px` or `1.5px`), `--btn-font-weight` (`500`–`600`), `--btn-tracking` (`0em`–`0.02em`), and `--input-style` (boxed surface vs. bottom-ruled document title).
+- **Hard ergonomic invariants (never overridable by any world)**: Intra-world shape consistency (every primary/Save button uses `--radius-control`), `min-width: 44px; min-height: 44px`, full 7-state coverage, visible `2px` `:focus-visible` ring, fixed `rem` UI type scale, and `≥4.5:1` contrast.
+
+### Borders, Dividers & Iconography
+- **Full Borders Over Accent Bars**: Use `1px solid var(--border)` (or `var(--status-*-border)` for tinted callouts) around all four sides of rounded boxes. **Never draw a thick colored bar down one side of a rounded card** (retiring `.observatory-diagnosis-card { border-left: 4px solid ... }`). Plain unrounded prose `<blockquote>` elements retain a crisp `3px solid var(--marker)` left rule.
+- **Hairline Sections Over Nested Cards**: Inside Settings and Observatory, separate groups with `1px solid var(--border)` dividers and generous vertical spacing (`24px`–`32px`) instead of boxing cards inside cards.
+- **Unified SVG Icon System**: All UI icons come from the single `24×24` SVG sprite (`stroke: currentColor`, `stroke-width: 1.75`, `stroke-linecap: round`, `stroke-linejoin: round`, `fill: none`, `aspect-ratio: 1 / 1`) at `20px` (standard) or `16px` (inline/compact). Botanical lifecycle glyphs (`seed`, `sprout`, `sapling`, `tree`, `pruned`, `drop`, `graft`, `cultivate`) live on a `16×16` grid. **Zero Unicode characters or emoji standing in for icons** (replace `☁`, `▶`, `📋`, `···`, `✕`, `↔`, `“`, `#` with real SVG glyphs). Every decorative SVG carries `aria-hidden="true"`.
+
+---
+
+## Components
+
+Every interactive component in Readover must implement **all seven states** (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `error`), obey the `44×44px` minimum hit target, and use native semantic HTML.
+
+### 1. Buttons (Unified `8px` Family)
+*One consistent button shape across every screen—if Save looks different in two places, one is wrong.*
+- **Variants**:
+  - **Primary (`.btn-primary`)**: `--action` fill, `--action-ink` text, `8px` radius, `padding: 10px 16px`, `min-height: 44px`, `ui-control` (`0.875rem / 600`). Used for the single primary action per view (including Writer **Save** and Staging **Save to library**—retiring `#ffffff` on `--healthy`).
+  - **Secondary (`.btn`)**: `--bg-surface` fill, `1px solid var(--border)`, `--ink` text. Hover shifts border to `--border-strong` and fill to `--bg-sunken`.
+  - **Quiet (`.btn-quiet`)**: Transparent fill/border, `--ink-muted` text. Hover shifts to `--ink` on `--bg-sunken`.
+  - **Danger (`.btn-danger`)**: `--status-danger-fill` background, high-contrast ink (`#f7f8f3` light / `#141816` dark). Used exclusively inside explicit confirmation dialogs.
+  - **Icon Button (`.icon-btn`)**: `44×44px`, `8px` radius, transparent fill → `--bg-sunken` on hover, explicit `aria-label`.
+- **Complete States**: Hover (`--action-hover` or `--bg-sunken`), `:focus-visible` (`2px solid var(--action)` with `2px` offset), Active (`scale(0.98)`), Disabled (`opacity: 0.48; cursor: not-allowed`—never `cursor: progress`), Loading (`aria-busy="true"` + inline label change like `Saving…`, disabling re-entry), Error (inline `role="alert"` message beside the trigger). Every non-submit `<button>` declares `type="button"`.
+
+### 2. Navigation, Tabs & Scoped Filters
+*Standard platform navigation with complete keyboard semantics and zero cross-view bleed.*
+- **Top Bar & Bottom Nav**: Solid `--bg-shell` + `1px solid var(--border)`. Bottom nav (`Feed`, `Shelf`, `Notes`) uses `44px+` targets, `ui-xs` (`12px`) labels, `20px` SVG icons (`aria-hidden="true"`), `--ink-faint` inactive → `--ink` + `--action` active indicator on `[aria-current='page']`.
+- **Segmented Controls & Tablists (`.tabs`, `.seg`)**: Recessed `--bg-sunken` track (`8px` radius, `4px` padding) with `--bg-surface` active tab (`8px` radius, `min-height: 44px`, `--ink` `600`, `1px solid var(--border)`). Must implement full WAI-ARIA Tabs (`<div role="tablist">`, `role="tab"`, `aria-selected`, `aria-controls`, roving `tabindex`, `ArrowLeft`/`ArrowRight`/`Home`/`End`, paired `role="tabpanel"` without `aria-live` on the whole panel). On `<640px`, labels stay concise (`Sources`, `Garden`, `Reading`, `App`) or show an explicit edge fade cue (`Settings F13`, `Observatory F8`).
+- **Filter & Scope Pills (`.filter-pill`, `.type-check`, `.tag-chip`)**: `999px` pill, `min-height: 44px`, `--bg-surface` + `1px solid var(--border)`. Checked/active state fills `--action-tint` with `--action` border and `--ink` text (or inverted `--ink`/`--bg-surface` in multi-select checklists). Scope/filter panels tuck secondary dimensions (`Library`, `Folder`, `Growth`, `Types`) inside a collapsible `<details>` (auto-open when any is active) and always include a one-tap **Reset** control (`Feed F4`, `Notes F9`).
+
+### 3. Feed Cards, Notes Index & Inline Action Bar
+*Calm, readable editorial cards without Reels-style ambiguity, paired with a clean keyboard-safe Notes list.*
+- **Feed Card Structure**: Centered `62ch` column (`padding: 24px 20px`) holding:
+  1. Optional botanical `.grow` pill + memory line (`14×4px` `--marker` bar + *"From 3 years ago"*).
+  2. Breadcrumb path (`ui-sm`, `--ink-muted`).
+  3. Native clickable heading: `<h2><button type="button" class="card-title-btn">…</button></h2>` (`title-view` Literata, `44px` minimum height, crisp `:focus-visible`, plus a subtle `Open note` cue on unclipped short notes—`Feed F5/F9`).
+  4. Content body: clipped `.prose` with fade + `44px` `Read more` button; horizontal `.slides` with `44×44px` SVG arrows (`Feed F13`); `.hl-quote` with `.swipe` yellow marker highlight; `2:3` book card with semantic `<progress>` (`Feed F14`); or Connection/Hub backlinks.
+  5. **Labeled Inline Action Bar** (replaces icon-only `.rail`): Horizontal hairline-separated strip beneath the card with clear `44px`-tall `8px` buttons: **Favourite** (star icon), **Add thought** (on notes, persisting in-progress thought drafts in `sessionStorage` with dirty-dismiss guard—`Feed F3`) / **Turn into insight** (on export seeds, resolving overloaded *Water* verb—`Feed F7`), **Hide**, and **More** (SVG ellipsis). Book cards omit duplicate `Open` buttons (`Feed F5`).
+- **Feed Pacing, Sync, Shortcuts & Errors**: Preserves all active filters (`growth`, `types`, `folder`, `scope`) across background sync (`Feed F2`), shows a discreet `tabular-nums` queue counter (`3 / 42`), and announces filter/shuffle results via `aria-live="polite"` (`Feed F6/F12`). Uses skeleton lines during hydration (never centered spinners) and isolates load errors into an inline retry card with plain-language copy (`Try again`). Global single-key shortcuts (`S`, `W`, `X`, `R`, `N`, `/`, `O`, `E`, `←/→`, `?` shortcut overlay) ignore focused buttons/links (`Feed F8/F11`) and stay documented in Settings.
+- **Notes Index & Multi-Select**: Single search bar + wrappable filter/sort bar (deduplicating `.notes-bar-actions` and `Observatory` triggers—`Notes F4/F19`). Multi-select rows use `<label class="note-row selecting">` wrapping `<input type="checkbox">` (never nesting checkboxes inside `<button>`—`Notes F7`), announce selection count (`bulkCount`) and search result counts via `aria-live="polite"` (`Notes F17`), and provide bulk **Move**, **Export**, and **Prune/Archive** actions (`Notes F12`).
+
+### 4. Botanical Growth Pill & Tend Panel
+*Readover's unified botanical signature—four stages, zero note kinds.*
+- **Taxonomy (`ADR 0016` & `Writer F11`)**: Strictly `Seed → Sprout → Sapling → Tree`, plus `Done` (`status: done`, resting) and `Pruned` (archived). No other stage labels (`Budding`, `Evergreen`) or visible note kinds (`capture`, `literature`, `atomic`) exist anywhere in the UI.
+- **Growth Pill (`.grow`)**: `999px` pill (`padding: 4px 10px 4px 8px`, `min-height: 32px` inline / `44px` hit expansion), tinted with its status triplet (`--status-healthy-*`, `--status-thirsty-*`, `--status-wilting-*`, or neutral `--bg-surface`/`--border` when `Done`/`Pruned`), zero glow. Leading `16×16` botanical glyph + bold stage name + `tabular-nums` age (`3d`, `5w`, `14mo`). Clicking opens a compact popover/sheet showing the stage ladder with 1-line plain-English stage/health explanations (`Feed F7`), thought/graft counts, status toggle (`In progress` / `Done`), canonical URL, and **Prune** / **Replant**.
+
+### 5. Book Covers & Shelf Grid
+*Tactile `2:3` trade-paperback objects with clean metadata, drag-and-drop ingestion, and non-destructive storage controls.*
+- **Book Card**: `2:3` `.shelf-cover` (`--radius-spine: 3px 7px 7px 3px`, Level 1 book shadow, subtle hover lift + crisp `:focus-visible` outline [`Shelf F9`], `aria-hidden="true"` so cover titles aren't read twice [`Shelf F12`]), paired with a structured metadata footer: 2-line clamped Literata title, 1-line author (`--ink-muted`), `4px` semantic `<progress>` bar (`--action`), and a `44×44px` SVG overflow trigger (`More options`, carrying `data-key` for focus restoration and `aria-haspopup="menu"` on menu triggers—`Shelf F3/F13`) positioned cleanly in the metadata row rather than crowding `30×30px` over the cover. Cloud-only status uses a plain SVG cloud icon + text label in the metadata row (never a `☁` emoji overlay) and shows a clear loading state while fetching remote book binaries (`Shelf F5`).
+- **Ingestion, Book Details & Deletion**: `#shelf` accepts drag-and-drop EPUB/PDF ingestion with a non-overwriting inline progress & error summary for multi-file batches (`Shelf F5`). Book Details renders computed author, theme-aware status triplet badges (`EPUB`, `tabular-nums` size, single cache-state badge—no duplicate rows), an explicit **Open book** primary button, plain-language copy (*"Add an EPUB or PDF from this device"* instead of *"Ingest"*), and a **Re-upload / Replace** recovery action for 0-byte files (`Shelf F8`). Deleting a book opens `confirmSheet({ danger: true })` explicitly reassuring *"Your notes and highlights from this book will not be deleted"* and defers purge with a 10-second Undo toast (`Shelf F1`). Always revoke `URL.createObjectURL()` cover blobs on cleanup (`Shelf F6`).
+
+### 6. Readers, Floating Action Bar, Selection Bar & Appearance Popover
+*Warm archival reading rooms (`--bg-sheet`) with unified highlighting, full highlight management, and zero contrast traps.*
+- **Reader Bar**: `52px + safe-area-inset-top`, solid sheet-matched chrome + `1px solid var(--border)`. Visible while a book/PDF loads, then auto-hides after first page render (with a one-time `"Tap center to show or hide controls"` hint—`Reader F1`) and sets `readerBar.inert = true` while hidden (`Reader F9`). Houses Back (tap = pop 1 layer; hold = unwind to root; passes `opener` to `pushOverlay()` in EPUB/PDF viewers), title, `aria-live="polite"` progress status, TOC (for both EPUB and PDF outlines + PDF page-jump—`Reader F7`; TOC depth uses CSS classes/data-attributes rather than inline `style="padding-left:..."`, `Reader F17`), Favourite star (`aria-label="Favourite"`), and one `Aa` Appearance button (`aria-expanded`, removing redundant `A−`/`A+` bar buttons and extending `Aa` to Note Reader for cross-reader parity—`Reader F3/F16`).
+- **Floating Note Action Bar (`.reader-dock`)**: Compact `12px`-rounded Level 2 floating bar (`bottom: max(16px, env(safe-area-inset-bottom))`, `padding: 6px 8px`, translucent `--bg-surface` at `94%` + `blur(12px)`). Houses `44px`-tall `8px` buttons: **Water** (`--status-healthy-ink` / `--action`), **Graft** (never duplicated in the overflow menu—`Reader F10`), and **Edit** (opening `#writer-canvas` rather than a dead secondary inline editor—`Writer F11`)—keyed by class/`data-action` (never duplicate IDs across stacked readers—`Reader F15`).
+- **Unified Selection Bar & Highlight Management**: One shared `createSelectionBar()` across Note, EPUB, and PDF readers (`Reader F4`), `role="toolbar"`, `aria-label="Selection actions"`, inverted `--ink` / `--bg-shell` `12px` bar with `8px` `.btn-mark` (`--marker` / `--marker-ink`, `44px`), **Add a note** (`askNote` dialog with `aria-labelledby` and `Ctrl/⌘+Enter` save—`Reader F16`, `Writer F18`), and `44×44px` SVG Close button. Mutually exclusive with `.reader-dock`; snapshots selection before clearing ranges. EPUB and PDF viewers MUST allow listing, editing, and deleting existing highlights (never one-way highlighting—`Reader F5`).
+- **Appearance Popover (`.appearance-popover`)**: `300px` Level 2 dialog (`12px` radius, `16px` padding, inherits local reader theme tokens so Dark/Night stay ≥`6.6:1`—`Reader F12`). Contains 4 circular `28px` theme swatches (`Paper`, `Sepia`, `Dark`, `Night` in `44px` radio buttons), Typeface / Line Spacing or PDF Fit `8px` segmented controls (`44px`), and `A−` / `tabular-nums` `%` / `A+` steppers (`44px`). Focuses the active swatch on open and closes exclusively via `popover.dismiss()` to detach `window` listeners and restore focus to `Aa` (`Reader F9/F14`).
+- **Reader Errors & Bounded Citation Callout (`.citation-card`)**: `.reader-error` always pairs plain-language diagnostics with **Try again** and **Back to Shelf** buttons (`Reader F8`). `.citation-card` uses `12px` radius, `--bg-surface`, full `1px solid var(--border)` (no kicker above the quote), italic Literata quote, source title + author footer, and a `44px`-tall `--action-tint` jump link (`Open source →`).
+
+### 7. Authoring Canvas, Research Drawer & `[[` Autocomplete
+*A distraction-free `68ch` writing sheet on `--bg-sheet` framed cleanly by the active world, with ironclad local-first draft safety.*
+- **Frame vs. Column Contract (`mode-read.md`)**: `#writer-canvas` separates into two physically distinct zones so worlds can carry atmosphere and optional artwork without ever degrading legibility:
+  - **The Writing Sheet (`.writer-sheet` / `.writer-measure`, `68ch` max-width)**: Strictly protected calm surface (`--bg-sheet`, `#fbf9f5` light / `#1e1e1d` dark—`Writer F14`). Solid uniform ground, `10:1–16:1` ink contrast, zero background photography, zero busy noise textures, and zero animation behind `#writer-title` or `#writer-body`.
+  - **The Outer Frame (`.writer-frame`, visible on Medium/Expanded `≥768px`)**: Owned by the active world (`--writer-frame-bg` + optional non-interactive `<div class="writer-frame-art" aria-hidden="true">`). Prefers token-tinted inline/self-hosted **SVG line art** (`2–8 KB`, crisp on Retina, auto-adapting to Light & Dark via `currentColor` at `8–18%` opacity) such as botanical herbarium plates or margin colophons; optional raster vignettes must be self-hosted alpha-matted **WebP** (`≤80 KB`, separate Dark asset—never inverted or geometrically clipped). Collapses completely on Compact (`<640px`), auto-hides under `@media (prefers-contrast: more)` and `@media (forced-colors: active)`, and respects a user *"Plain writing frame"* setting.
+- **Header & Inputs**: Solid `--bg-surface` / `--bg-sheet` header containing Back, single `44px` non-clipping destination breadcrumb switcher (with chevron, consolidating duplicate Folder triggers and surfacing current status/tags—`Writer F7/F12`), `aria-live="polite"` `#writer-status` (*"Draft saved"* / *"Unsaved changes"*), and unified `.btn-primary` **Save** button (`44px`, `--radius-control`, `isSaving` re-entrancy lock, `title="Save note (Ctrl+Enter)"`—`Notes F11`, `Writer F2/F15`). Borderless `#writer-title` (`2rem` Literata) and `#writer-body` (`1.0625rem / 1.7` Literata, sized without per-keystroke layout thrash—`Writer F12`) carry explicit `aria-label`s (alongside `newFolderInput`) and subtle bottom-border focus indication instead of bare `outline: none` (`Notes F10`, `Writer F16/F17`). Remove dead hidden legacy buttons (`#compose-paste`, `#compose-include-citation`, `.compose-submit-bar`) and inline styles (`Writer F17`).
+- **Draft, Undo, Errors & Conflict Safety**: Autosaves debounced drafts to IndexedDB for **both new notes and existing-note edits** (flushed on `visibilitychange`/`pagehide`), clears draft on confirmed discard (never discarding without confirmation—`Reader F11`), routes Back/`Escape`/`popstate`/`closeAll()` through `canClose()`, checks `openBaseSha` against background sync (`Writer F1/F3/F6`), preserves browser native `Ctrl+Z` undo on programmatic insertions (`Writer F5`), surfaces plain-language user feedback with retry/local-fallback guidance on save or image-attachment failures (never silent `console.error` or raw `err.message`—`Notes F6`, `Writer F9`), and restores `.reader-dock` when cancelling an edit from Note Reader (`Writer F4`).
+- **Accessory Bar & Research Drawer**: Solid `--bg-surface` sticky bottom strip (`padding: 8px 16px max(8px, env(safe-area-inset-bottom, 8px))`—no `safe-area-inset-top` bug, `Writer F8`) with `44px` `--radius-control` buttons (`Cite` with `aria-expanded`, `Graft` / `Link note` [replacing opaque `[[ ]]`, `Reader F10`], `Image`, `Tag`, optional Markdown preview toggle using real SVG icons). `#research-drawer` (`54dvh` bottom drawer on `<1024px`, `420px` side panel on `≥1024px`) carries `inert` when closed (`Writer F13`) and renders non-nested `.insight-picker-card` items (`Notes F7`) with `--action-tint` intent badges (`Direct peer`, `Bridge via [[…]]`).
+- **Inline `[[` Autocomplete**: `8px`-rounded Level 2 listbox positioned near the active caret/viewport (never off-screen at the bottom of long notes—`Writer F12`), `44px` rows with `--font-mono` disambiguation paths, and full combobox ARIA (`role="listbox"`, `aria-activedescendant`).
+
+### 8. Knowledge Observatory & Settings Workbenches
+*Actionable botanical care and calm storage configuration—flattened out of modals and stripped of developer scaffolding.*
+- **Knowledge Observatory**: Renders as a full view (Compact) or wide side workspace (Medium/Expanded) rather than a cramped `<dialog>`. Uses hairline-divided sections with real heading elements (never `<b>` headings, no hero-metric SaaS grids or nested cards, no inline `style="width:...%"` attributes, `aria-hidden="true"` on decorative bars/`↔`, `Observatory F13`), preserves `id="observatory-title"` on error-state `<h2>` (`Observatory F2`), exposes an in-header **Refresh** button (`Observatory F3`), revokes cover object URLs and resets scroll position to `0` on tab switch (`Observatory F6`), and uses plain botanical language (*Garden Vitality*, *Unlinked Notes*, *Cross-Folder Bridges*, *Most-Cited Books* instead of *Network Density* / *Downstream Citation Yield*—`Observatory F5`):
+  - **Garden Vitality Summary**: Full-bordered status-tinted summary (using `--status-*-bg`/`--status-*-border` + leading botanical glyph—never a 4px left stripe—with neutral `.status-resting` styling when the garden is empty/resting, `Observatory F11`), proportional `10px` stacked health bar, `tabular-nums` legend, consistent `Total Grafts` stat without duplicated `Links / Note` (`Observatory F9`), clickable/expandable maturity summaries, and a direct `"Tend N thirsty notes"` CTA (`Observatory F4`).
+  - **Actionable Orphan, Bridge & Domain Rows**: Native `<button type="button">` rows (`Observatory F1`) supporting in-panel **Graft** without closing Observatory so users can batch-tend (`Observatory F3`), consistent interactivity in Domain Landscape without redundant `Open`/`Read Book` buttons (`Observatory F10`), and `"Showing 8 of 47"` + `"Show all"` progressive disclosure (`Observatory F7`).
+- **Settings**: Clean 4-tab view/drawer (`Sources`, `Garden`, `Reading`, `App`) with valid semantic `<section>` boundaries (`Settings F4`) and auto-expanding provider `<details>` whenever first-run `showForm()` focuses an inner field (`Settings F5`). Library rows wrap cleanly (`overflow-wrap: anywhere`), show per-row `aria-busy` state on `Refresh` (`Settings F9`), give repeated `Refresh`/`Edit`/`Remove` buttons library-specific `aria-label`s (`Settings F17`), and prevent Dropbox token entry from silently overwriting an existing Dropbox source (`Settings F12`). *Garden* pairs live path-preview hints with single-column stacking below `640px` (`Settings F17`); *Reading* replaces fake export test cards with real export actions (*Export all notes as .zip*, *Export highlights*—`Settings F3`) and consolidates Apple Shortcuts into one accurate `#clip` guide (`Settings F6`); *Edit Library* uses blank-on-edit masked credential inputs with *"Token saved"* state + inline `role="alert"` validation (`Settings F1`); *App* renders real `<button>` controls instead of clickable `<p id="storage-info">` (`Settings F8`), guards `#clear-books-btn` with a count/MB confirmation sheet (`Settings F2`), documents all keyboard shortcuts (`Feed F8`), and tucks System Diagnostics quietly under an *Advanced* disclosure (`Settings F14`).
+
+### 9. Forms, Confirmation Sheets & Feedback
+*High-trust validation, teaching empty states, and quiet peripheral sync status.*
+- **Inputs & Disclosures**: `44px` tall, `8px` radius, `1rem` text on `--bg-surface` with `1px solid var(--border)` → `--action` focus ring. Inline `role="alert"` errors appear directly beneath invalid fields; status hints carry `aria-live="polite"`.
+- **Confirmation Sheets (`confirmSheet()`)**: Centered `12px` `<dialog>` (`padding: 20px` top and sides, `aria-labelledby`, zero cramped top edge) used for every destructive or irreversible action—never `window.confirm()`.
+- **Empty States**: Calm, teaching guidance with one primary action and clear recovery (e.g., *"No notes match '…'"* with a one-tap **Clear filters** button—`Notes F9`), never bare *"Nothing here"*.
+- **Toasts & Sync Dot**: Inverted `8px` `.toast` (`2.6s` info, `5s` action, `10s` undo) using `--marker` action text. Background sync errors never spam toasts—they quietly set `#sync-dot` to `--status-danger-fill` (`DESIGN_NOTES.md §12`).
+
+---
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use only the role-based semantic CSS tokens (`--bg-shell`, `--bg-surface`, `--bg-sheet`, `--bg-sunken`, `--ink`, `--ink-muted`, `--ink-faint`, `--border`, `--action`, `--action-hover`, `--action-ink`, `--action-tint`, `--marker`, `--marker-ink`, `--status-*-{bg,ink,border}`, `--font-serif`, `--font-sans`, `--font-mono`), keeping every text/surface pair ≥`4.5:1` WCAG AA across Light, Dark, and all four Reader themes.
+- **Do** preserve the intentional two-layer paper split: cool Sage Paper (`#e8ebe3` / `#141816`) for Operate shells and Warm Archival Paper (`#fbf9f5` / `#1e1e1d`) for Reading and Authoring sheets, scoping local tokens onto `.reader[data-reader-theme]` so nested popovers never lose contrast.
+- **Do** use crisp editorial `8px` corners and `44px` minimum height across every button, input, and tab, reserving `999px` pills strictly for botanical growth tags and filter chips and `3px 7px 7px 3px` for `2:3` book covers.
+- **Do** apply the fixed 7-step `rem` scale (`0.75 / 0.875 / 1 / 1.125 / 1.25 / 1.5 / 2rem`) in `--font-sans` for Operate chrome and `Literata` (`62–68ch` measure) for authored reading/writing prose, with `tabular-nums` on every count, size, and percentage.
+- **Do** implement all 7 component states (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `error`), skeleton loaders instead of centered spinners, native semantic HTML (`<main>`, `<h1>`, `<button type="button">`, `<progress>`, WAI-ARIA Tabs), and `inert` on closed drawers and hidden reader chrome.
+- **Do** enforce zero-data-loss Operate ergonomics: autosave drafts for both new and existing notes, guard `Back`/`Escape`/`popstate` with `canClose()`, pop exactly one overlay layer per `Escape`, lock `Save` against re-entrancy, and replace every `window.confirm()` with `confirmSheet()` + Undo where reversible.
+- **Do** keep Readover's single four-stage botanical taxonomy (`Seed → Sprout → Sapling → Tree`, plus `Done` and `Pruned`) and plain botanical voice across every surface, with zero external CDN dependencies and full `URL.createObjectURL()` revocation.
+- **Do** build every new theme as a declarative Tier 2 World Pack (`src/themes/<id>/theme.css` + `src/themes/registry.js`), defining complete Light and Dark semantic palettes + bounded control-feel tokens (`--radius-control`, `--border-width`), caching optional SVG/WebP frame art lazily in `readover-themes-v1`, keeping all artwork strictly outside the `68ch` `.writer-sheet`, and gating merges with automated WCAG AA contrast tests in `npm test`.
+
+### Don't:
+- **Don't** place uppercase kickers or eyebrows above headings—this is an unconditional craft-floor ban; delete the label and let spacing and heading weight do the work.
+- **Don't** draw a colored stripe down one side of a rounded box, add zero-offset colored glows (`box-shadow: 0 0 14px ...`), nest cards inside cards, build hero-metric SaaS grids, or apply decorative `backdrop-filter: blur()` to static chrome.
+- **Don't** use Unicode symbols or emoji (`☁`, `▶`, `📋`, `···`, `✕`, `↔`, `“`, `#`) in place of the 24×24 SVG icon set, or ship mixed button shapes within a world (`999px` pill in one place, `8px` rectangle in another).
+- **Don't** let a theme alter layout, navigation, controls, copy/metaphors, or place photographs, busy textures, or animated artwork *behind* prose inside the `68ch` reading/writing column, and never precache unused themes into `SHELL` in `sw.js`.
+- **Don't** reference undefined legacy tokens (`--bg`, `--surface`, `--accent`, `--primary`, `--mark`, `--bg-hover`), hardcode light-mode hexes with `!important`, or place `#ffffff` text on green fills (`3.97:1` light / `2.20:1` dark).
+- **Don't** stuff multi-tab workbenches (Settings, Knowledge Observatory) into `<dialog>` modals, or rely on Reels-style icon-only floating rails where labeled standard controls belong.
+- **Don't** apply `padding-top: env(safe-area-inset-top)` to bottom-anchored toolbars, strip `:focus-visible` with bare `outline: none`, attach click handlers to `<h2>`/`<div>`/`<p>`, nest interactive controls inside other interactive controls, or use inline `style="..."` attributes (use CSS classes/data-attributes and `hidden` to eliminate CSP `'unsafe-inline'` reliance).
+- **Don't** wipe the Feed queue on accidental brand/tab taps, drop active filters on background sync, silently overwrite existing cloud sources, leave highlights one-way without edit/delete in EPUB/PDF viewers, surface raw `err.message` strings or silent `console.error` failures, interrupt reading with passive background-sync error toasts, or expose internal note kinds (`capture`, `literature`, `atomic`) or cold bibliometric jargon (*Network Density*, *Downstream Citation Yield*).
