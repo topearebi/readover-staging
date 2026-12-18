@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node -e \"console.log('Build complete')\"",
-    "test": "node lint-no-undef.js && node lint-css.js && node test-pwa-capabilities.js && node test-interactive-views.js && node test-cold-boot.js && node test-sw-update.js && node test-full-suite.js && node test-ro-96-csp.js && node test-ro-97-citation-escape.js && node test-ro-109-move-notes.js && node test-promote.js",
+    "test": "node lint-no-undef.js && node lint-css.js && node test-pwa-capabilities.js && node test-interactive-views.js && node test-cold-boot.js && node test-sw-update.js && node test-full-suite.js && node test-ro-96-csp.js && node test-ro-97-citation-escape.js && node test-ro-109-move-notes.js && node test-ro-118-github-images.js && node test-promote.js",
     "test:pwa": "node test-pwa-capabilities.js",
     "test:views": "node test-interactive-views.js",
     "test:ast": "node test-ast-linkage.js",
