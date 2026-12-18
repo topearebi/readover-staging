@@ -1098,37 +1098,12 @@ export async function handleIncomingNoteFile(file) {
     file,
     type: 'note',
     onCommit: async () => {
-      const home = insights.notesHome();
-      const base = insights.notesFolder?.() || '';
-      const hl = insights.highlightsFolder?.() || '';
-      const targetFolder = [base, hl].filter(Boolean).join('/');
-      const targetPath = targetFolder ? `${targetFolder}/${file.name}` : file.name;
-      const finalItem = {
-        key: store.keyOf(home.id, targetPath),
-        sourceId: home.id,
-        path: targetPath,
-        folder: targetFolder,
-        name: file.name,
-        kind: 'note',
-        addedAt: Date.now(),
-      };
-      await store.items.put(finalItem);
-      await store.content.put({ key: finalItem.key, sourceId: home.id, text });
+      const { item: finalItem } = await insights.commitIncomingNote(file, text);
       item.key = finalItem.key;
       item.sourceId = finalItem.sourceId;
       item.path = finalItem.path;
       item.folder = finalItem.folder;
       delete item.isExternalSession;
-
-      const src = store.getSource(home.id);
-      if (src && library.canWrite(src)) {
-        try {
-          await library.writeNote(finalItem, text);
-        } catch (e) {
-          console.warn('Could not write note to remote sync adapter:', e);
-        }
-      }
-      toast(`Saved “${title}” to notes`);
       window.dispatchEvent(new CustomEvent('readover:notes-changed'));
     },
     onDismiss: () => {
