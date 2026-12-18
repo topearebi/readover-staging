@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'" />
+  <title>Readover: your notes, coming back around</title>
+  <meta name="description" content="Readover turns the Markdown notes and highlights you already keep in GitHub into a shuffled, full-screen feed. Resurfacing built in, in your browser, free to start." />
+  <meta name="theme-color" content="#e8ebe3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="landing.css" />
+  <script src="landing.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Readover home">
+      <img src="../icons/icon.svg" alt="" width="28" height="28" />
+      <span>Readover</span>
+    </a>
+    <nav aria-label="Page">
+      <a href="#sits">Compare</a>
+      <a href="#repo">Your repo</a>
+      <a class="btn btn--small" href="../">Open the app</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">Your notes, <span class="marker">coming back around.</span></h1>
+        <p class="lede">Readover turns the Markdown you already keep in GitHub into a shuffled, full-screen feed. Old notes and highlights come round on their own. It runs in your browser, needs no plugins, and is free to start.</p>
+        <div class="actions">
+          <a class="btn btn--large" href="../">Open Readover</a>
+          <a class="textlink" href="#comes-round">How it works</a>
+        </div>
+        <p class="fine">No account. Notes stay in your browser until you connect GitHub.</p>
+      </div>
+
+      <div class="demo">
+        <div class="demo__bar">
+          <span class="demo__label">Sample notes</span>
+          <button class="btn btn--ghost" type="button" id="shuffle">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2.2 0 3.6 1 4.8 3l1.4 2.4c1.2 2 2.6 3 4.8 3H21"/><path d="M3 17h3.5c2.2 0 3.6-1 4.8-3"/><path d="M12.7 9.6c1.2-1.6 2.5-2.6 4.8-2.6H21"/><path d="m18.5 4.5 2.5 2.5-2.5 2.5"/><path d="m18.5 14.5 2.5 2.5-2.5 2.5"/></svg>
+            Shuffle
+          </button>
+        </div>
+        <div class="feed" id="feed" role="region" aria-label="Sample feed: scroll to see more cards" tabindex="0">
+          <article class="card card--highlight" data-kind="highlight">
+            <p class="card__quote">We suffer more often in <mark>imagination than in reality</mark>.</p>
+            <p class="card__source">Seneca, <cite>Moral Letters to Lucilius</cite></p>
+            <p class="card__meta"><span class="tag tag--healthy"><i aria-hidden="true"></i>Seed · 3d</span><span class="card__path">Highlights/Seneca.md</span></p>
+          </article>
+
+          <article class="card" data-kind="note">
+            <h3 class="card__title">Why I keep rereading old notes</h3>
+            <p class="card__body">Most of what I write down I never see again. A note is not finished when I write it. It is finished when it has met a second idea. So the job is not more capture. It is making the old pages come back while I am still curious about them.</p>
+            <p class="card__body card__body--fade">Three things to try this month: reread one note a day, link it to something new, and write one honest sentence under it about what I think now.</p>
+            <p class="card__meta"><span class="tag tag--thirsty"><i aria-hidden="true"></i>Sapling · 5mo</span><span class="card__path">Essays/rereading.md</span></p>
+          </article>
+
+          <article class="card card--memory" data-kind="memory">
+            <p class="card__lead">On this day in 2023</p>
+            <h3 class="card__title">Walk by the canal, no phone</h3>
+            <p class="card__body">Ten minutes in, the thing I had been stuck on for a week turned out to be two separate questions. Wrote them both on the back of a receipt.</p>
+            <p class="card__meta"><span class="tag tag--wilting"><i aria-hidden="true"></i>Seed · 3y</span><span class="card__path">Journal/2023/12-18.md</span></p>
+          </article>
+
+          <article class="card card--highlight" data-kind="highlight">
+            <p class="card__quote">The question is not <mark>what you look at</mark>, but what you see.</p>
+            <p class="card__source">Henry David Thoreau, <cite>Journal</cite>, 1851</p>
+            <p class="card__meta"><span class="tag tag--healthy"><i aria-hidden="true"></i>Sprout · 6d</span><span class="card__path">Highlights/Thoreau.md</span></p>
+          </article>
+
+          <article class="card card--connected" data-kind="connected">
+            <p class="card__lead">Connected</p>
+            <h3 class="card__title">Commonplace books</h3>
+            <p class="card__body">Copy the line, then say what it did to you.</p>
+            <p class="card__link" aria-hidden="true"><span>links to</span></p>
+            <h3 class="card__title">Spaced attention</h3>
+            <p class="card__body">Looking again is a different act from looking once.</p>
+            <p class="card__meta"><span class="tag tag--healthy"><i aria-hidden="true"></i>Tree · 2d</span><span class="card__path">Ideas/ · 2 notes</span></p>
+          </article>
+        </div>
+        <p class="sr-only" id="shuffle-status" role="status" aria-live="polite"></p>
+        <p class="demo__note">Invented sample cards. Your feed is made from your own notes, in a new order every time you open it.</p>
+      </div>
+    </section>
+
+    <section class="comes" id="comes-round" aria-labelledby="comes-title">
+      <div class="comes__head">
+        <h2 id="comes-title">Old notes come round on their own.</h2>
+        <p>Note apps are built for writing. Readover is built for re-reading. It points at the notes you already have and shows one thing at a time, with the ones you have not seen for a long time coming up more often.</p>
+      </div>
+      <dl class="rule-list">
+        <div>
+          <dt>Highlights</dt>
+          <dd>A quote from a note or a book appears alone, in large type. Tap it and you are back at that passage.</dd>
+        </div>
+        <div>
+          <dt>Memories</dt>
+          <dd>A note with a date returns as <em>On this day in 2023</em> or <em>From 5 years ago</em>.</dd>
+        </div>
+        <div>
+          <dt>Forgotten notes</dt>
+          <dd>The longer a note goes untouched, the more often it surfaces, up to twice as often. Nothing is overdue and nothing nags.</dd>
+        </div>
+        <div>
+          <dt>Connections</dt>
+          <dd>Two notes that link to each other turn up together.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="garden" aria-labelledby="garden-title">
+      <h2 id="garden-title">Every note shows how well tended it is.</h2>
+      <ul class="stages" aria-label="Growth stages">
+        <li><span class="tag tag--healthy"><i aria-hidden="true"></i>Seed</span><span>No thoughts or links yet.</span></li>
+        <li><span class="tag tag--healthy"><i aria-hidden="true"></i>Sprout</span><span>One thought or one link.</span></li>
+        <li><span class="tag tag--healthy"><i aria-hidden="true"></i>Sapling</span><span>Two or more of each.</span></li>
+        <li><span class="tag tag--healthy"><i aria-hidden="true"></i>Tree</span><span>Five or more links.</span></li>
+      </ul>
+      <p class="garden__text">The colour beside it says how long since you last touched the note: <span class="tag tag--healthy"><i aria-hidden="true"></i>healthy</span> <span class="tag tag--thirsty"><i aria-hidden="true"></i>thirsty</span> <span class="tag tag--wilting"><i aria-hidden="true"></i>wilting</span>, and the windows are longer for notes that are more developed. <strong>Water</strong> a note by writing a dated thought under it. <strong>Graft</strong> links it to another. <strong>Prune</strong> moves it to <code>Archive/</code> in one commit, and <strong>Replant</strong> puts it back.</p>
+    </section>
+
+    <section class="sits" id="sits" aria-labelledby="sits-title">
+      <div class="sits__inner">
+        <h2 id="sits-title">Where it sits.</h2>
+        <p class="sits__lede">Keep writing in Obsidian or Logseq. Readover is where you re-read.</p>
+        <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col">Obsidian with plugins</th>
+                <th scope="col">Readwise</th>
+                <th scope="col" class="us">Readover</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Resurfacing old notes</th>
+                <td data-label="Obsidian with plugins">Community plugins you choose and set up</td>
+                <td data-label="Readwise">Built in</td>
+                <td class="us" data-label="Readover">Built in</td>
+              </tr>
+              <tr>
+                <th scope="row">In a browser</th>
+                <td data-label="Obsidian with plugins">Desktop and mobile apps, no web app</td>
+                <td data-label="Readwise">Yes</td>
+                <td class="us" data-label="Readover">Yes, and it installs as an app</td>
+              </tr>
+              <tr>
+                <th scope="row">Where your notes live</th>
+                <td data-label="Obsidian with plugins">Markdown files on your device</td>
+                <td data-label="Readwise">Readwise's cloud</td>
+                <td class="us" data-label="Readover">Markdown in your GitHub repo or a folder</td>
+              </tr>
+              <tr>
+                <th scope="row">Price</th>
+                <td data-label="Obsidian with plugins">App free, Sync about $4 a month</td>
+                <td data-label="Readwise">About $10 a month, billed yearly</td>
+                <td class="us" data-label="Readover">Free to start</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sits__fine">Prices and features as reported by third-party sources in December 2026. Check each vendor for current terms. Readover is not affiliated with either.</p>
+      </div>
+    </section>
+
+    <section class="repo" id="repo" aria-labelledby="repo-title">
+      <div class="repo__text">
+        <h2 id="repo-title">Point it at the repo you already sync.</h2>
+        <p>If your notes are already on GitHub, there is nothing to convert. Readover reads plain Markdown, frontmatter and all, and writes favourites and highlights back to your repo as plain files.</p>
+        <ol class="steps">
+          <li><strong>Open Readover.</strong> Write a note, or go straight to Settings.</li>
+          <li><strong>Connect GitHub.</strong> Choose your notes repository and paste a token. Readover gives you a link with the token form already filled in; you only pick the repository.</li>
+          <li><strong>Read.</strong> Your notes join the feed and keep in sync across devices.</li>
+        </ol>
+        <p class="fine">Prefer no setup? Start writing now. Notes are kept in your browser until you are ready to move them to GitHub.</p>
+      </div>
+      <figure class="code">
+        <figcaption>A note Readover can read</figcaption>
+        <pre><code>---
+title: Why I keep rereading old notes
+date: 2026-12-30 10:57 +0000
+tags: [habits, writing]
+---
+
+Most of what I write down I never see again.
+
+&gt; The question is not what you look at,
+&gt; but what you see.
+&gt; — Thoreau
+
+## Thoughts
+
+- 2026-12-30: Link this to the note on
+  spaced attention.</code></pre>
+      </figure>
+    </section>
+
+    <section class="yours" aria-labelledby="yours-title">
+      <h2 id="yours-title">Your notes stay yours.</h2>
+      <div class="yours__cols">
+        <p>The app is a static site. Readover has no server or database of its own to hold your notes, and the files in your repo are the only copy that matters.</p>
+        <p>Saving is instant, even offline, and commits happen in the background. A note that was changed somewhere else is never overwritten or deleted.</p>
+        <p>What the feed learns about your taste stays on your device. You can read it in plain words in Settings, turn it off, or reset it.</p>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <h2 id="close-title">Open it and see what comes round.</h2>
+      <a class="btn btn--large btn--inverse" href="../">Open Readover</a>
+      <p class="fine">Free to start. No account.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand" href="./" aria-label="Readover home">
+      <img src="../icons/icon.svg" alt="" width="24" height="24" />
+      <span>Readover</span>
+    </a>
+    <p>Your notes, highlights and books as a feed you can re-read.</p>
+  </footer>
+</body>
+</html>
