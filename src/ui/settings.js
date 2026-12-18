@@ -11,7 +11,7 @@ import { openSheet, el, toast } from './overlay.js';
 import * as dataSync from '../sync.js';
 import * as outbox from '../outbox.js';
 import * as learn from '../learn.js';
-import { newNotesHome, notesHome, notesFolder, booksHome, booksFolder, highlightsFolder, attachmentsFolder } from '../insights.js';
+import { newNotesHome, notesHome, notesFolder, booksHome, booksFolder, highlightsFolder, attachmentsFolder, canStoreBooks } from '../insights.js';
 import { libraryTypes } from './types.js';
 import { bookmarkletCode } from '../clip.js';
 import { TOKEN_URL } from './setup.js';
@@ -907,7 +907,7 @@ export function initSettings(app) {
       for (const s of s3Sources) {
         bookOptions.push(el('option', { value: s.id }, `Object Vault: ${displayName(s)}`));
       }
-      const otherWritable = sources.filter((s) => s.type !== 's3' && s.type !== 'r2' && s.type !== 'device' && canWriteSrc(s));
+      const otherWritable = sources.filter((s) => s.type !== 's3' && s.type !== 'r2' && s.type !== 'device' && canStoreBooks(s));
       for (const s of otherWritable) {
         bookOptions.push(el('option', { value: s.id }, `${displayName(s)} (${s.type})`));
       }
