@@ -163,6 +163,8 @@ export async function applyFileList(src, files, onProgress = () => {}) {
     // Preserve locally-added books on GitHub sources (e.g. added in v4.0.0 before RO-119)
     const old = existing.get(k);
     if (src.type === 'github' && isBook(old) && String(old?.sha || '').startsWith('vault:')) return false;
+    // Preserve unsent shared/opened notes and legacy v4.0.0 notes without a remote sha (RO-141)
+    if (old?.kind === 'note' && (!old.sha || String(old.sha).startsWith('local-unsent:'))) return false;
     return true;
   });
   // Files that appear after the first listing are new: they get a review schedule.

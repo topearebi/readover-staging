@@ -235,6 +235,73 @@ export async function saveBookToVault({ blob, file, filename, title = '', author
   return item;
 }
 
+/**
+ * Commits a shared or opened Markdown note file to the user's chosen notes library.
+ * On GitHub, queues in outbox (kept and sent later if offline).
+ * On write failure, keeps locally with a `local-unsent:` sha and informs the user.
+ */
+export async function commitIncomingNote(file, text) {
+  const title = file.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ');
+  const home = notesHome();
+  const base = notesFolder();
+  const hl = highlightsFolder();
+  const targetFolder = [base, hl].filter(Boolean).join('/');
+  const targetPath = targetFolder ? `${targetFolder}/${file.name}` : file.name;
+  const itemKey = store.keyOf(home.id, targetPath);
+  const src = store.getSource(home.id) || home;
+  const canToast = typeof document !== 'undefined' && typeof document.getElementById === 'function' && Boolean(document.getElementById('toast'));
+
+  if (src && library.canWrite(src)) {
+    try {
+      const saved = await library.writeNote(src, targetPath, text);
+      const item = (saved && saved.key ? saved : await store.items.get(itemKey)) || {
+        key: itemKey,
+        sourceId: src.id,
+        path: targetPath,
+        folder: targetFolder,
+        name: file.name,
+        kind: 'note',
+        addedAt: Date.now(),
+      };
+      if (canToast) toast(`Saved “${title}” to notes`);
+      return { item, synced: true, error: null };
+    } catch (err) {
+      console.warn('Could not write note to remote sync adapter:', err);
+      const localSha = `local-unsent:${Date.now()}`;
+      const localItem = {
+        key: itemKey,
+        sourceId: src.id,
+        path: targetPath,
+        folder: targetFolder,
+        name: file.name,
+        kind: 'note',
+        sha: localSha,
+        addedAt: Date.now(),
+      };
+      await store.items.put(localItem);
+      await store.content.put({ key: itemKey, sourceId: src.id, sha: localSha, text });
+      if (canToast) toast(`Saved “${title}” on this device only (${err?.message || 'upload failed'})`);
+      return { item: localItem, synced: false, error: err };
+    }
+  }
+
+  const localSha = `local-unsent:${Date.now()}`;
+  const localItem = {
+    key: itemKey,
+    sourceId: home.id,
+    path: targetPath,
+    folder: targetFolder,
+    name: file.name,
+    kind: 'note',
+    sha: localSha,
+    addedAt: Date.now(),
+  };
+  await store.items.put(localItem);
+  await store.content.put({ key: itemKey, sourceId: home.id, sha: localSha, text });
+  if (canToast) toast(`Saved “${title}” on this device only`);
+  return { item: localItem, synced: false, error: null };
+}
+
 /* ---------- Making an insight ---------- */
 
 /** "The best ideas arrive when you revisit…": the first words of a quote. */
