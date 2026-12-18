@@ -16,6 +16,7 @@ import { initSettings } from './ui/settings.js';
 import { initCompose } from './ui/compose.js';
 import { openSheet, toast, haptic, el, hasOverlay, closeTop, closeAll } from './ui/overlay.js';
 import { VERSION } from './version.js';
+import { applyThemePrefs } from './theme.js';
 import { initSwUpdate } from './sw-update.js';
 import * as dataSync from './sync.js';
 import * as outbox from './outbox.js';
@@ -53,15 +54,7 @@ let actions, settings, compose, setup, captureApp;
 /* ---------------- Theme ---------------- */
 
 function applyTheme() {
-  const { theme } = store.getPrefs();
-  if (theme === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
-  const paper = (typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement)?.getPropertyValue('--paper')?.trim() : '') || '#e8ebe3';
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-    const media = m.getAttribute?.('media') || m.media || '';
-    if (theme === 'system') m.setAttribute('content', media.includes('dark') ? '#141816' : '#e8ebe3');
-    else m.setAttribute('content', paper || '#e8ebe3');
-  });
+  applyThemePrefs(store.getPrefs());
 }
 window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', applyTheme);
 

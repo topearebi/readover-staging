@@ -26,28 +26,29 @@
 
 :root {
   --tabbar: calc(54px + env(safe-area-inset-bottom));
-  --paper: #e8ebe3;
-  --card: #f7f8f3;
-  --ink: #1d2320;
-  --text: var(--ink);
-  --text-muted: var(--muted);
-  --muted: #4b5650;
-  --faint: #5f6a62; /* text on paper and cards: 4.5:1 or more */
-  --line: #d3d8cf;
-  --action: #2e5b4f;
-  --action-ink: #f7f8f3;
-  --marker: #f3d54a;
-  --marker-ink: #1d2320;
-  --star: #c9971b;
-  --danger: #a33a2c;
-  --overlay: rgba(20, 24, 22, 0.42);
-  --healthy: #3f8f5a;
-  --thirsty: #b87a12;
-  --wilting: #8b7b68;
-  --wilting-ink: #665a4c;
-
   --serif: 'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-reading: var(--serif);
+
+  --paper: var(--bg-app, #e8ebe3);
+  --card: var(--bg-card, #f7f8f3);
+  --ink: var(--text-main, #1d2320);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --muted: var(--text-sub, #4b5650);
+  --faint: var(--text-faint, #5f6a62); /* text on paper and cards: 4.5:1 or more */
+  --line: var(--border-light, #d3d8cf);
+  --action: var(--accent-primary, #2e5b4f);
+  --action-ink: var(--on-accent, #f7f8f3);
+  --marker: var(--marker-bg, #f3d54a);
+  --marker-ink: var(--marker-ink, #1d2320);
+  --star: #c9971b;
+  --danger: var(--accent-danger-text, #a33a2c);
+  --overlay: var(--bg-scrim, rgba(20, 24, 22, 0.42));
+  --healthy: var(--accent-success-text, #1e5c35);
+  --thirsty: var(--accent-warning-text, #7d5108);
+  --wilting: var(--accent-danger-text, #8f2d20);
+  --wilting-ink: var(--text-sub, #665a4c);
 
   --measure: 34rem;
   --top: calc(52px + env(safe-area-inset-top));
@@ -56,7 +57,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-mode='light']) {
     --paper: #141816;
     --card: #1c221f;
     --ink: #e3e7df;
@@ -79,7 +80,7 @@
     color-scheme: dark;
   }
 }
-:root[data-theme='dark'] {
+:root[data-mode='dark'] {
   --paper: #141816;
   --card: #1c221f;
   --ink: #e3e7df;
@@ -1304,11 +1305,11 @@ details.field[open] summary {
 
 /* Reader action pill dark theme (system dark and explicit dark); light theme keeps #fcfbf9 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .reader-dock {
+  :root:not([data-mode='light']) .reader-dock {
     background: color-mix(in srgb, var(--card) 94%, transparent) !important;
   }
 }
-:root[data-theme='dark'] .reader-dock {
+:root[data-mode='dark'] .reader-dock {
   background: color-mix(in srgb, var(--card) 94%, transparent) !important;
 }
 
@@ -1585,31 +1586,31 @@ body.has-writer {
 
 /* Writer dark theme (system dark and explicit dark); light theme keeps #fbf9f5 / #fcfbf9 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) #writer-canvas,
-  :root:not([data-theme='light']) .writer-canvas {
+  :root:not([data-mode='light']) #writer-canvas,
+  :root:not([data-mode='light']) .writer-canvas {
     background: var(--paper);
   }
-  :root:not([data-theme='light']) .writer-header {
+  :root:not([data-mode='light']) .writer-header {
     background: color-mix(in srgb, var(--paper) 96%, transparent);
   }
-  :root:not([data-theme='light']) .writer-done-btn {
+  :root:not([data-mode='light']) .writer-done-btn {
     color: var(--action-ink) !important;
   }
-  :root:not([data-theme='light']) .writer-accessory-bar {
+  :root:not([data-mode='light']) .writer-accessory-bar {
     background: color-mix(in srgb, var(--card) 95%, transparent);
   }
 }
-:root[data-theme='dark'] #writer-canvas,
-:root[data-theme='dark'] .writer-canvas {
+:root[data-mode='dark'] #writer-canvas,
+:root[data-mode='dark'] .writer-canvas {
   background: var(--paper);
 }
-:root[data-theme='dark'] .writer-header {
+:root[data-mode='dark'] .writer-header {
   background: color-mix(in srgb, var(--paper) 96%, transparent);
 }
-:root[data-theme='dark'] .writer-done-btn {
+:root[data-mode='dark'] .writer-done-btn {
   color: var(--action-ink) !important;
 }
-:root[data-theme='dark'] .writer-accessory-bar {
+:root[data-mode='dark'] .writer-accessory-bar {
   background: color-mix(in srgb, var(--card) 95%, transparent);
 }
 
@@ -4831,12 +4832,12 @@ details > summary {
   font-weight: 600;
 }
 .source-type-pill.writeable {
-  background: color-mix(in srgb, #16a34a 12%, transparent);
-  color: #15803d;
+  background: color-mix(in srgb, var(--accent-success-text) 12%, transparent);
+  color: var(--accent-success-text);
 }
 .source-type-pill.readonly {
-  background: color-mix(in srgb, #ca8a04 15%, transparent);
-  color: #a16207;
+  background: color-mix(in srgb, var(--accent-warning-text) 14%, transparent);
+  color: var(--accent-warning-text);
 }
 
 /* Export & Publishing Section */
@@ -6153,3 +6154,68 @@ textarea.drag-active {
   }
 }
 
+
+/* ==================================================================== */
+/* D1 One-Handed Thumb Row (ui-themes semantic tokens)                  */
+/* ==================================================================== */
+.thumb-row {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--tabbar);
+  z-index: 25;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+}
+.thumb-pair {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.thumb-btn,
+.thumb-pair .scope-chip {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--border-control, var(--line));
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 0;
+}
+.thumb-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thumb-note-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--action);
+  background: var(--action);
+  color: var(--action-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}

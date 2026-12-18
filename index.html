@@ -21,6 +21,7 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="preload" href="./vendor/literata-5.2.5/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./vendor/themes/themes.css" />
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
@@ -80,16 +81,6 @@
     <button id="brand" class="brand" title="Shuffle again (R)" aria-label="Readover, shuffle feed (R)">Readover</button>
     <div class="topbar-actions">
       <button id="sync-dot" class="sync-dot" hidden data-state="idle" aria-label="Sync status" title="Sync status"><span></span></button>
-      <button id="scope-btn" class="scope-chip scope-btn" aria-haspopup="dialog" aria-label="Filter reading feed">
-        <span id="scope-label">Everything</span>
-        <svg class="i i-sm" aria-hidden="true"><use href="#i-down"/></svg>
-      </button>
-      <button id="search-btn" class="icon-btn" title="Search notes (/)" aria-label="Search all notes (/)">
-        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search</span>
-      </button>
-      <button id="write-btn" class="icon-btn" title="New note (+ or N)" aria-label="Write a new note (+ or N)">
-        <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span class="sr">New note</span>
-      </button>
       <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Open settings">
         <svg class="i" aria-hidden="true"><use href="#i-gear"/></svg><span class="sr">Settings</span>
       </button>
@@ -100,6 +91,21 @@
   <main id="feed" class="feed" tabindex="-1" aria-label="Reading feed"></main>
   <section id="shelf" class="shelf" aria-label="Shelf" hidden></section>
   <section id="notes" class="notes" aria-label="Notes" hidden></section>
+
+  <div class="thumb-row" role="toolbar" aria-label="Quick actions">
+    <div class="thumb-pair">
+      <button id="scope-btn" class="scope-chip scope-btn" aria-haspopup="dialog" aria-label="Filter reading feed">
+        <span id="scope-label">Everything</span>
+        <svg class="i i-sm" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+      <button id="search-btn" class="thumb-btn" title="Search notes (/)" aria-label="Search all notes (/)">
+        <svg class="i i-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span>
+      </button>
+    </div>
+    <button id="write-btn" class="thumb-note-btn" title="New note (+ or N)" aria-label="Write a new note (+ or N)">
+      <svg class="i i-sm" aria-hidden="true"><use href="#i-plus"/></svg><span>Note</span>
+    </button>
+  </div>
 
   <nav class="tabbar" aria-label="Views">
     <button id="tab-feed" class="tab" aria-current="page"><svg class="i"><use href="#i-cards"/></svg><span>Feed</span></button>
@@ -515,7 +521,7 @@
 
         <section class="settings-group">
           <h3>Export &amp; Sharing</h3>
-          <p class="hint">Three avenues to publish, share, and preserve your thoughts beyond Readover.</p>
+          <p class="hint">Ways to publish, share, and preserve your thoughts beyond Readover.</p>
           <div class="export-card-grid">
             <div class="export-action-card">
               <h4>Local Data Backup <button type="button" id="export-local-data-btn" class="btn" style="padding:4px 8px;font-size:0.75rem;">Export local data</button></h4>
@@ -589,11 +595,13 @@
         </section>
 
         <section class="settings-group" id="diagnostics-group">
-          <h3>Diagnostics &amp; System Health</h3>
-          <p class="hint">Run live verification of storage integrity, OPDS feeds, touch accessibility, multi-tab sync, and runtime stress.</p>
-          <div class="row-actions">
-            <button id="run-diagnostics-btn" type="button" class="btn btn-primary">Run System Diagnostics</button>
-          </div>
+          <details class="how">
+            <summary>Advanced: Diagnostics &amp; System Health</summary>
+            <p class="hint">Run live verification of storage integrity, OPDS feeds, touch accessibility, multi-tab sync, and runtime stress.</p>
+            <div class="row-actions">
+              <button id="run-diagnostics-btn" type="button" class="btn btn-primary">Run System Diagnostics</button>
+            </div>
+          </details>
         </section>
 
         <section class="settings-group keys">

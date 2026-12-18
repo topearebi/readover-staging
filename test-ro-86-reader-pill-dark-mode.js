@@ -49,8 +49,8 @@ function runTest(name, fn) {
 }
 
 function hasDarkDockRule(expectedPropPattern) {
-  const sysDarkRe = new RegExp(`@media\\s*\\(prefers-color-scheme:\\s*dark\\)[\\s\\S]*?:root:not\\(\\[data-theme=['"]light['"]\\]\\)\\s*\\.reader-dock[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
-  const chosenDarkRe = new RegExp(`:root\\[data-theme=['"]dark['"]\\]\\s*\\.reader-dock[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
+  const sysDarkRe = new RegExp(`@media\\s*\\(prefers-color-scheme:\\s*dark\\)[\\s\\S]*?:root:not\\(\\[data-mode=['"]light['"]\\]\\)\\s*\\.reader-dock[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
+  const chosenDarkRe = new RegExp(`:root\\[data-mode=['"]dark['"]\\]\\s*\\.reader-dock[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
   return { sys: sysDarkRe.test(css), chosen: chosenDarkRe.test(css) };
 }
 

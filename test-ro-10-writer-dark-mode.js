@@ -55,8 +55,8 @@ function runTest(name, fn) {
 
 // Helper to check if a selector has a dark-mode override for both system dark and chosen dark
 function hasDarkRule(selectorPattern, expectedPropPattern) {
-  const sysDarkRe = new RegExp(`@media\\s*\\(prefers-color-scheme:\\s*dark\\)[\\s\\S]*?:root:not\\(\\[data-theme=['"]light['"]\\]\\)\\s*${selectorPattern}[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
-  const chosenDarkRe = new RegExp(`:root\\[data-theme=['"]dark['"]\\]\\s*${selectorPattern}[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
+  const sysDarkRe = new RegExp(`@media\\s*\\(prefers-color-scheme:\\s*dark\\)[\\s\\S]*?:root:not\\(\\[data-mode=['"]light['"]\\]\\)\\s*${selectorPattern}[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
+  const chosenDarkRe = new RegExp(`:root\\[data-mode=['"]dark['"]\\]\\s*${selectorPattern}[^{]*\\{[^}]*${expectedPropPattern}`, 'm');
   return { sys: sysDarkRe.test(css), chosen: chosenDarkRe.test(css) };
 }
 
