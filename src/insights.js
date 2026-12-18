@@ -235,6 +235,24 @@ export async function saveBookToVault({ blob, file, filename, title = '', author
   return item;
 }
 
+/** Pick a non-colliding path in `targetFolder` so a shared/opened note never replaces an existing one. */
+async function uniqueIncomingNotePath(sourceId, targetFolder, filename) {
+  const pending = new Set((await store.outbox.all().catch(() => [])).map((p) => store.keyOf(p.sourceId, p.path)));
+  const dot = filename.lastIndexOf('.');
+  const stem = dot > 0 ? filename.slice(0, dot) : filename;
+  const ext = dot > 0 ? filename.slice(dot) : '';
+
+  let suffix = 1;
+  while (true) {
+    const candidateName = suffix === 1 ? filename : `${stem}-${suffix}${ext}`;
+    const candidatePath = targetFolder ? `${targetFolder}/${candidateName}` : candidateName;
+    const candidateKey = store.keyOf(sourceId, candidatePath);
+    const exists = (await store.items.get(candidateKey)) || pending.has(candidateKey);
+    if (!exists) return { path: candidatePath, name: candidateName, key: candidateKey };
+    suffix++;
+  }
+}
+
 /**
  * Commits a shared or opened Markdown note file to the user's chosen notes library.
  * On GitHub, queues in outbox (kept and sent later if offline).
@@ -246,8 +264,7 @@ export async function commitIncomingNote(file, text) {
   const base = notesFolder();
   const hl = highlightsFolder();
   const targetFolder = [base, hl].filter(Boolean).join('/');
-  const targetPath = targetFolder ? `${targetFolder}/${file.name}` : file.name;
-  const itemKey = store.keyOf(home.id, targetPath);
+  const { path: targetPath, name: finalName, key: itemKey } = await uniqueIncomingNotePath(home.id, targetFolder, file.name);
   const src = store.getSource(home.id) || home;
   const canToast = typeof document !== 'undefined' && typeof document.getElementById === 'function' && Boolean(document.getElementById('toast'));
 
@@ -259,7 +276,7 @@ export async function commitIncomingNote(file, text) {
         sourceId: src.id,
         path: targetPath,
         folder: targetFolder,
-        name: file.name,
+        name: finalName,
         kind: 'note',
         addedAt: Date.now(),
       };
@@ -273,7 +290,7 @@ export async function commitIncomingNote(file, text) {
         sourceId: src.id,
         path: targetPath,
         folder: targetFolder,
-        name: file.name,
+        name: finalName,
         kind: 'note',
         sha: localSha,
         addedAt: Date.now(),
@@ -291,7 +308,7 @@ export async function commitIncomingNote(file, text) {
     sourceId: home.id,
     path: targetPath,
     folder: targetFolder,
-    name: file.name,
+    name: finalName,
     kind: 'note',
     sha: localSha,
     addedAt: Date.now(),

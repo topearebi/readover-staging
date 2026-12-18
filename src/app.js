@@ -1081,7 +1081,7 @@ export async function handleIncomingNoteFile(file) {
   if (!file) return;
   const title = file.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ');
   const text = await file.text();
-  const tempKey = `session:note|${file.name}`;
+  const tempKey = `session:note|${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}|${file.name}`;
   const item = {
     key: tempKey,
     sourceId: library.DEVICE_ID,
