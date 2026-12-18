@@ -147,7 +147,8 @@ self.addEventListener('fetch', (event) => {
                 .replace(/[^a-z0-9_-]+/g, '-')
                 .replace(/^-+|-+$/g, '')
                 .slice(0, 30) || 'shared-note';
-              filename = `${baseName}.md`;
+              const stamp = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+              filename = `${baseName}-${stamp}.md`;
               blob = new Blob([noteContent], { type: 'text/markdown' });
             }
           }
