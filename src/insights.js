@@ -25,6 +25,7 @@ import { ANCHOR_RE, extractHighlights } from './markdown.js';
 import { parseImport } from './imports.js';
 import * as dataSync from './sync.js';
 import { validateBinaryPayload, cloneBlob } from './utils/binary.js';
+import { toast } from './ui/overlay.js';
 
 export { formatGardenNoteBody, extractInsightComponents, addToSection, addRelatedLink };
 
@@ -55,19 +56,34 @@ export function notesHome() {
 export const newNotesHome = notesHome;
 
 /** The archive where acquired EPUBs, PDFs, and books are stored. */
+/** Whether a source can store binary book files (GitHub is excluded per decision 0002). */
+export function canStoreBooks(src) {
+  if (!src) return false;
+  if (src.type === 'device') return true;
+  if (src.type === 'github') return false;
+  if (src.type === 'local') return src.mode === 'handle';
+  return (src.type === 's3' || src.type === 'r2' || src.type === 'dropbox' || src.type === 'webdav') && library.canWrite(src);
+}
+
+/**
+ * The library where acquired/ingested books (EPUBs/PDFs) are stored.
+ * Defaults to S3/R2, then another book-capable library, else This device. Never GitHub.
+ */
 export function booksHome() {
   const prefs = store.getPrefs();
   const sources = store.getSources();
   const pick = (id) => {
     if (!id) return null;
     if (id === library.DEVICE_ID) return library.deviceSource(false) || { id: library.DEVICE_ID, type: 'device', name: 'This device', virtual: true };
-    return sources.find((s) => s.id === id && library.canWrite(s));
+    const found = sources.find((s) => s.id === id);
+    return canStoreBooks(found) ? found : null;
   };
   return (
     pick(prefs.booksHome) ||
     pick(prefs.acquiredBooksHome) ||
     sources.find((s) => (s.type === 's3' || s.type === 'r2') && library.canWrite(s)) ||
-    notesHome()
+    sources.find((s) => s.type !== 'device' && canStoreBooks(s)) ||
+    library.deviceSource(true)
   );
 }
 
@@ -131,7 +147,14 @@ export async function saveBookToVault({ blob, file, filename, title = '', author
   const { body: validatedPayload, size: payloadSize } = await validateBinaryPayload(rawPayload);
 
   const actualFilename = filename || file?.name || '';
-  const targetSource = sourceId ? (store.getSource(sourceId) || booksHome()) : booksHome();
+  const requestedSource = sourceId ? store.getSource(sourceId) : null;
+  let targetSource = requestedSource || booksHome();
+  if (!canStoreBooks(targetSource)) {
+    targetSource = library.deviceSource(true);
+  }
+  if (targetSource.type === 'device') {
+    targetSource = library.deviceSource(true);
+  }
   const ext = format === 'pdf' ? 'pdf' : (format === 'epub' ? 'epub' : (actualFilename?.split('.').pop()?.toLowerCase() || 'epub'));
   const safeFilename = actualFilename || (title ? `${String(title).replace(/[^a-zA-Z0-9_\-]/g, '_')}.${ext}` : `book-${Date.now()}.${ext}`);
   const destFolder = folder != null ? String(folder).replace(/^\/+|\/+$/g, '') : booksFolder();
@@ -205,6 +228,10 @@ export async function saveBookToVault({ blob, file, filename, title = '', author
   } catch {}
 
   window.dispatchEvent(new CustomEvent('readover:shelf-refresh'));
+  if (targetSource.type === 'device' && typeof document !== 'undefined' && typeof document.getElementById === 'function' && document.getElementById('toast')) {
+    toast(`Saved "${title || safeFilename}" on This device`);
+  }
+
   return item;
 }
 

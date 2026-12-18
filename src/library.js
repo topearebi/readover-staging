@@ -158,7 +158,13 @@ export async function applyFileList(src, files, onProgress = () => {}) {
   // Notes with unsent edits keep their local version until the save queue sends them.
   const pending = await outbox.pendingKeys();
   const changed = wanted.filter((i) => existing.get(i.key)?.sha !== i.sha && !pending.has(i.key));
-  const removed = [...existing.keys()].filter((k) => !wantedKeys.has(k) && !pending.has(k));
+  const removed = [...existing.keys()].filter((k) => {
+    if (wantedKeys.has(k) || pending.has(k)) return false;
+    // Preserve locally-added books on GitHub sources (e.g. added in v4.0.0 before RO-119)
+    const old = existing.get(k);
+    if (src.type === 'github' && isBook(old) && String(old?.sha || '').startsWith('vault:')) return false;
+    return true;
+  });
   // Files that appear after the first listing are new: they get a review schedule.
   const listedBefore = existing.size > 0 || Boolean(localStorage.getItem(`readover.lastSync.${src.id}`));
   const now = Date.now();
