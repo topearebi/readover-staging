@@ -656,11 +656,11 @@ the tests. The whole-page bookmarklet inside `ui/clip.js` is **not** the one in 
 | `test-cold-boot.js` | hand-written DOM + IndexedDB mock: boots `app.js`, then runs **10 numbered exercise passes** (feed, shelf, notes, reader/edit, error trap, …) and fails on any unhandled error |
 | `test-full-suite.js` | **11 tests**: scoping, prose hierarchy, reciprocal links, hostile paths, book vault, outbox serialisation, DOM/ARIA, CSS/dvh, SW shell (58 assets) & eviction, manifest & module linkage, **AST linkage (57 modules, 454 static + 40 dynamic imports)** |
 
-Not part of `npm test` (run individually): `npm run test:ast` (`test-ast-linkage.js`, passes),
-`test-make-note-flow.js` (passes), `test-observatory.js` (passes),
-`test-observatory-refinement.py` and `test-pwa-file-handling.py` (static text/structure
-checks, pass), and `test-notes-refinement.py`, which **did not finish within 60 s** when run
-during this review.
+`npm test` also runs `test-make-note-flow.js`, `test-observatory.js` and three Python
+static text/structure checks (`test-notes-refinement.py`, `test-observatory-refinement.py`,
+`test-pwa-file-handling.py`); all pass. `test-notes-refinement.py` used to hang because it
+launched the VS Code binary instead of `node` for its syntax check; that is fixed.
+`npm run test:ast` (`test-ast-linkage.js`) can still be run on its own.
 
 No real-browser or end-to-end tests exist. The DOM mocks verify control flow and wiring, not
 CSS layout, touch gestures, iframes (EPUB rendering) or real IndexedDB/Service Worker

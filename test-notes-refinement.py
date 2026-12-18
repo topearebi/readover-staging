@@ -128,7 +128,8 @@ def test_ast_and_syntax():
     print("\n--- 4. Checking JS syntax via Acorn AST parser ---")
     import subprocess
     cmd = [
-        "/usr/share/code/code",
+        "node",
+        "--input-type=module",
         "-e",
         """
 import fs from 'node:fs';
