@@ -180,6 +180,7 @@ export async function saveAttachment(sourceOrId, relPath, blob) {
     key: itemKey,
     sourceId: dest.id,
     sha,
+    localOnly: !uploaded,
     blob: cloneBlob(validatedBlob),
   });
 

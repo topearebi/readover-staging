@@ -1002,6 +1002,28 @@ export function initSettings(app) {
   $('break-select').onchange = (e) => store.setPrefs({ breakAfter: Number(e.target.value) });
 
   /* ---- Reading Tab: Export Suite ---- */
+  const exportLocalBtn = $('export-local-data-btn');
+  if (exportLocalBtn) {
+    exportLocalBtn.onclick = async () => {
+      exportLocalBtn.disabled = true;
+      let url = '';
+      try {
+        const { blob, count, warnings } = await library.exportLocalDataZip();
+        url = URL.createObjectURL(blob);
+        const date = new Date().toISOString().slice(0, 10);
+        const a = el('a', { href: url, download: `readover-local-backup-${date}.zip` });
+        a.click();
+        const warnText = warnings.length ? ` (${warnings.length} skipped — see manifest.json)` : '';
+        toast(count ? `Exported ${count} local file${count === 1 ? '' : 's'}${warnText}` : 'Downloaded empty local backup (no local-only files)');
+      } catch (err) {
+        toast(`Export failed: ${err?.message || 'unknown error'}`);
+      } finally {
+        exportLocalBtn.disabled = false;
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    };
+  }
+
   $('export-share-test-btn').onclick = async () => {
     if (navigator.share) {
       try {
