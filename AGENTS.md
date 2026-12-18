@@ -9,7 +9,7 @@ overwriting their text is the worst failure.
 Read this file, then the card (copied into your spec), then the records and documents it links, then the rest of the
 spec. Decision records a card cites are in `docs/decisions/`.
 
-- Pick up: build the one spec you are given, `specs/ro-nn-<slug>.md`, in the worktree and branch you were opened in.
+- Pick up: build the one spec you are given, `specs/<nn>-<slug>.md` (`<nn>` is the issue number; older specs are named `ro-nn-...`), in the worktree and branch you were opened in.
 - Finish: see "Finishing". Then stop. Review, pushing, pull requests and the task board are handled elsewhere.
 
 ## Commands
@@ -22,6 +22,12 @@ spec. Decision records a card cites are in `docs/decisions/`.
 ## Areas
 writer, reader, feed, capture, sync, storage, settings, ui, build.
 High risk, so say when your change touches one: data loss, sign-in and tokens, money, data migration.
+
+## Shared Theme System (`ui-themes`)
+Visual themes are shared across Readover, Hub, and future projects in `../ui-themes/` (the private repo `topearebi/ui-themes`, cloned next to this one).
+- **Before any UI/CSS work, design review, or new component:** Read `../ui-themes/INDEX.md`, `../ui-themes/AGENTS.md`, and the active theme's `PRINCIPLES.md`. Consume semantic CSS tokens (`--bg-app`, `--bg-card`, `--text-main`, `--accent-primary`, etc.) instead of hardcoding hex/rgb colors.
+- **When creating or updating a shared theme (palette, contrast, radii, principles):** Edit `../ui-themes/` first, run `npm run check` there, then sync `dist/` (`node scripts/sync.mjs <target-vendor-dir>`). Never hand-edit vendored `themes.css` here.
+- **Boundary:** `ui-themes` owns the portable skin layer (`data-theme` × `data-mode`); Readover owns its layout, component anatomy, and independent book-reader comfort modes (`paper`/`sepia`/`dark`/`night`).
 
 ## Never
 - Never push. Never touch the `production` remote: a push there goes live to users.
@@ -45,7 +51,7 @@ High risk, so say when your change touches one: data loss, sign-in and tokens, m
 
 ## Finishing
 1. `npm test` passes.
-2. Commit with a message starting `[RO-nn]`.
+2. Commit with a message starting `[#nn]`, the GitHub issue number. (`RO-nn` numbers on older work are from Todoist and are not used for new work.)
 3. Report one line per criterion: the test that proves it, or "not proven". Include the test command's last lines.
 
 Order of work: `docs/product/roadmap.md`. Where

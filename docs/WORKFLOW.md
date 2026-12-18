@@ -8,10 +8,12 @@ This document defines how features, bug fixes, and architectural changes in Read
 
 | Layer | Home | Purpose |
 |---|---|---|
-| **Control Board** | Todoist project **`Readover`** (`[RO-XX]`) | Human-facing Kanban status, priorities, blocking decisions, and per-ticket **Audit Log**. |
+| **Control Board** | GitHub Project **`Readover`** (issues, referenced as `#nn`) | Human-facing Kanban status, priorities, blocking decisions, and per-issue **Audit Log** (issue comments). |
 | **Technical Truth** | In-repo Markdown (`spec.md`, `docs/architecture-spec.md`, `docs/writer-workspace-spec.md`) | Detailed design contracts, Acceptance Criteria (ACs), and architectural constraints read natively by coding agents. |
 
-Every branch, commit, and spec update should reference its Todoist ticket ID (e.g. `[RO-09]`).
+Every branch, commit, and spec update should reference its GitHub issue number (e.g. `#10`).
+
+The `RO-nn` numbers on older issues, specs, tests and decision records come from when the board was on Todoist. They are no longer used for new work. Issue titles still carry them, so searching the issues for `RO-nn` finds the matching `#nn`.
 
 ---
 
@@ -31,7 +33,7 @@ A ticket is **not** ready for certification until all of the following pass:
 2. **Real-browser verification:** Once the dev-only Playwright smoke suite is added, relevant browser scenarios pass (undo, IME, layout, touch, iframes). Until then, UI/browser-specific fixes require a real-browser check.
 3. **Structural guards:** Any new runtime asset is added to `sw.js` `SHELL`, passes AST linkage, and introduces no new undeclared identifiers or dead code.
 4. **Independent review:** A different model/agent (never the implementing agent) reviews the `git diff` against the ticket's ACs and checks for regressions.
-5. **Traceability:** Commit message references `[RO-XX]`, affected spec docs are updated if behaviour changed, and the Todoist card's **Audit Log** records the commit SHA and verification summary.
+5. **Traceability:** Commit message references `#nn`, affected spec docs are updated if behaviour changed, and a comment on the issue (its **Audit Log**) records the commit SHA and verification summary.
 
 ---
 
@@ -39,7 +41,7 @@ A ticket is **not** ready for certification until all of the following pass:
 
 1. **`Ready (Next Up)` → `In Progress`**
    - Confirm the ticket's ACs are clear and no blocking decision (`Needs Decision`) applies.
-   - Create an isolated worktree branch: `git worktree add -b <tool>/ro-XX-<slug> ../readover-ro-XX HEAD`.
+   - Create an isolated worktree branch: `git worktree add -b <tool>/<nn>-<slug> ../readover-<nn> HEAD`, where `<nn>` is the issue number.
 2. **`In Progress` → `Verify / Dogfood`**
    - Implement the minimal change to satisfy the ACs and add corresponding tests.
    - Run `npm test` and any targeted checks; confirm everything is green.
@@ -47,4 +49,4 @@ A ticket is **not** ready for certification until all of the following pass:
    - **Rule:** An agent may move a ticket to `Verify / Dogfood`, **never** directly to `Done`.
 3. **`Verify / Dogfood` → `Done`**
    - Owner reviews the diff / real-device behaviour (or accepts the automated evidence).
-   - Merge to `main`, remove the worktree, append the commit SHA + verification note to the Todoist card's **Audit Log**, and close the card.
+   - Merge to `main`, remove the worktree, comment the commit SHA + verification note on the issue, and close it.
