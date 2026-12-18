@@ -596,10 +596,6 @@ export async function openNote(item, opts = {}) {
           titleEl.textContent = note.title;
           root.setAttribute('aria-label', note.title);
           prose = renderArticle();
-          try {
-            const conn = await connections(item);
-            showConnections(conn);
-          } catch {}
           opts.onSaved?.(item, text);
           showDock();
         },
