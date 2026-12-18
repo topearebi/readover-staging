@@ -1573,6 +1573,36 @@ body.has-writer {
   border-color: var(--action);
 }
 
+/* Writer dark theme (system dark and explicit dark); light theme keeps #fbf9f5 / #fcfbf9 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) #writer-canvas,
+  :root:not([data-theme='light']) .writer-canvas {
+    background: var(--paper);
+  }
+  :root:not([data-theme='light']) .writer-header {
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+  }
+  :root:not([data-theme='light']) .writer-done-btn {
+    color: var(--action-ink) !important;
+  }
+  :root:not([data-theme='light']) .writer-accessory-bar {
+    background: color-mix(in srgb, var(--card) 95%, transparent);
+  }
+}
+:root[data-theme='dark'] #writer-canvas,
+:root[data-theme='dark'] .writer-canvas {
+  background: var(--paper);
+}
+:root[data-theme='dark'] .writer-header {
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+}
+:root[data-theme='dark'] .writer-done-btn {
+  color: var(--action-ink) !important;
+}
+:root[data-theme='dark'] .writer-accessory-bar {
+  background: color-mix(in srgb, var(--card) 95%, transparent);
+}
+
 .writer-bar-btn:active {
   transform: scale(0.97);
 }
