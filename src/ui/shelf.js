@@ -474,6 +474,7 @@ export function initShelf(app) {
     try {
       const meta = await getCover(btn._item);
       const cover = btn.querySelector('.shelf-cover');
+      if (!cover || !cover.isConnected) return; // the shelf re-rendered while the cover loaded
       if (meta.blob) {
         revokeBlobImages(cover);
         cover.replaceChildren(blobImage(meta.blob));

@@ -390,6 +390,7 @@ async function renderBook(card, item) {
 
   try {
     const meta = await getCover(item);
+    if (!coverBtn.isConnected) return; // the card was removed while the cover loaded
     if (meta.title) titleEl.textContent = meta.title;
     if (meta.author) authorEl.textContent = meta.author;
     card._bookTitle = meta.title || fallbackTitle;
@@ -455,6 +456,7 @@ export function resolveImages(container, item) {
     img.removeAttribute('src');
     try {
       const blob = await readRelative(item, src.split('#')[0].split('?')[0]);
+      if (!img.isConnected) return; // the card or reader was torn down while loading
       const objUrl = URL.createObjectURL(blob);
       img._objUrl = objUrl;
       img.src = objUrl;

@@ -80,6 +80,7 @@ export async function openObservatory(app) {
       renderObservatory(dialog, metrics, app, { refresh: loadAndRender, close });
     } catch (err) {
       if (closing || !dialog.open) return;
+      revokeBlobImages(dialog);
       dialog.querySelector('.observatory-inner')?.replaceChildren(
         el(
           'div',

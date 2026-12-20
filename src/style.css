@@ -2293,7 +2293,7 @@ body.has-writer {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 .btn-staging-commit:hover {
-  background: color-mix(in srgb, var(--accent) 85%, black);
+  background: var(--accent-hover);
 }
 .btn-staging-commit:active {
   transform: scale(0.98);
@@ -3253,7 +3253,7 @@ body:has(.reader) .banner {
   justify-content: center;
   margin-bottom: 16px;
 }
-.notes-empty-state h3 {
+.notes-empty-state h2 {
   margin: 0 0 8px 0;
   font-family: var(--serif);
   font-size: 1.25rem;

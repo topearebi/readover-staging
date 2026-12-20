@@ -416,9 +416,11 @@ h1 {
   color: var(--action);
 }
 .card__title {
+  font-weight: 600;
   font-size: 1.3rem;
   line-height: 1.25;
   letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 .card__body {
   font-size: 1rem;

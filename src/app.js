@@ -1577,7 +1577,10 @@ $('tab-notes').onclick = () => showView('notes');
 // A note deleted or moved: drop stale cards from the feed.
 window.addEventListener('readover:notes-changed', async () => {
   for (const card of [...feedEl.querySelectorAll('.card[data-key]')]) {
-    if (!(await store.items.get(card.dataset.key))) card.remove();
+    if (!(await store.items.get(card.dataset.key))) {
+      revokeBlobImages(card);
+      card.remove();
+    }
   }
 });
 let shelfTimer;
