@@ -1564,6 +1564,8 @@ function showView(name) {
     if (v === name) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
+  const viewHeading = document.getElementById('view-heading');
+  if (viewHeading) viewHeading.textContent = { feed: 'Feed', shelf: 'Shelf', notes: 'Notes' }[name] || 'Feed';
   if (name === 'shelf') shelf.render();
   if (name === 'notes') notesView.render();
 }

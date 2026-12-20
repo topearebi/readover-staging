@@ -389,7 +389,7 @@ export function initNotes(app) {
       'div',
       { class: 'notes-empty-state' },
       el('div', { class: 'empty-icon-wrap' }, icon('seed', 'i i-lg')),
-      el('h3', {}, 'Your garden is ready to grow'),
+      el('h2', {}, 'Your garden is ready to grow'),
       el(
         'p',
         { class: 'hint' },
