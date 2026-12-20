@@ -54,7 +54,7 @@ Visual themes and tokens are shared with Hub, Rally, Reflex and future projects,
 1. `npm test` passes.
 2. Commit with a message starting `[#nn]`, the GitHub issue number. (`RO-nn` numbers on older work are from Todoist and are not used for new work.)
 3. Get an independent review from a different model family (ops hub `wiki/procedures/development-workflow.md`) and fix what it finds.
-4. Merge into `main`, `git push origin main` (this updates staging only), and delete the merged branch and worktree. No pull request. For a high-risk area, or if Tope asked to see it first, do not merge: ask.
+4. `git merge --no-ff` into `main`, `git push origin main` (this updates staging only), and delete the merged branch and worktree. No pull request. For a high-risk area, or if Tope asked to see it first, do not merge: ask.
 5. Report one line per criterion: the test that proves it, or "not proven". Include the test command's last lines. If anything is not merged and pushed, name the branch and why.
 
 Order of work: `docs/product/roadmap.md`. Where
