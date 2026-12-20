@@ -5,7 +5,7 @@ import { parseNote, escapeHtml, renderMarkdown } from '../markdown.js';
 import { getCover } from '../covers.js';
 import { learnDate, memoryLine } from '../dates.js';
 import { progress, getSource } from '../store.js';
-import { el, icon } from './overlay.js';
+import { el, icon, blobImage, revokeBlobImages } from './overlay.js';
 import { isInbox, seedsOf } from '../insights.js';
 import { growthOf } from '../garden.js';
 import { growthTag, glyph } from './growth.js';
@@ -394,8 +394,8 @@ async function renderBook(card, item) {
     if (meta.author) authorEl.textContent = meta.author;
     card._bookTitle = meta.title || fallbackTitle;
     if (meta.blob) {
-      const img = el('img', { alt: '', src: URL.createObjectURL(meta.blob) });
-      coverBtn.replaceChildren(img);
+      revokeBlobImages(coverBtn);
+      coverBtn.replaceChildren(blobImage(meta.blob));
     } else {
       coverBtn.replaceChildren(plainCover(meta.title || fallbackTitle, meta.author));
     }
@@ -437,9 +437,11 @@ function renderError(card, item, err) {
   );
 }
 
-/** Notes often embed images with relative paths or attachments/; load them from local/cloud storage. */
+/** Notes embed images with relative paths or attachment URLs; load each from
+ *  local/cloud storage into a blob URL. The URL is remembered on the element, so
+ *  the caller releases it with revokeBlobImages(container) when the container is
+ *  torn down. */
 export function resolveImages(container, item) {
-  const objectUrls = [];
   container.querySelectorAll('img').forEach(async (img) => {
     const src = img.getAttribute('src') || '';
     if (/^(https?:|\/\/)/i.test(src)) {
@@ -454,20 +456,12 @@ export function resolveImages(container, item) {
     try {
       const blob = await readRelative(item, src.split('#')[0].split('?')[0]);
       const objUrl = URL.createObjectURL(blob);
-      objectUrls.push(objUrl);
+      img._objUrl = objUrl;
       img.src = objUrl;
     } catch {
       img.alt = img.alt || src;
     }
   });
-
-  return () => {
-    for (const u of objectUrls) {
-      try {
-        URL.revokeObjectURL(u);
-      } catch {}
-    }
-  };
 }
 
 export { escapeHtml, rail };

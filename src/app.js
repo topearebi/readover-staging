@@ -14,7 +14,7 @@ import { entries as noteEntries } from './notes-index.js';
 import { sheet as buildSheet, menu } from './ui/sheet.js';
 import { initSettings } from './ui/settings.js';
 import { initCompose } from './ui/compose.js';
-import { openSheet, toast, haptic, el, hasOverlay, closeTop, closeAll } from './ui/overlay.js';
+import { openSheet, toast, haptic, el, hasOverlay, closeTop, closeAll, revokeBlobImages } from './ui/overlay.js';
 import { VERSION } from './version.js';
 import { applyThemePrefs, initTheme } from './theme.js';
 import { initSwUpdate } from './sw-update.js';
@@ -359,6 +359,7 @@ async function reload() {
   clearTimeout(dwell);
   hydrateObserver.disconnect();
   viewObserver.disconnect();
+  revokeBlobImages(feedEl);
   feedEl.replaceChildren();
   feedEl.scrollTop = 0;
   if (!queue.length) {
