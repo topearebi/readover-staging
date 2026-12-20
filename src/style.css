@@ -1394,8 +1394,6 @@ body.has-writer {
 }
 
 .writer-done-btn {
-  background: var(--healthy, #2d5a3f) !important;
-  color: #ffffff !important;
   border: none !important;
   border-radius: 9999px !important;
   padding: 6px 16px !important;
@@ -1405,10 +1403,6 @@ body.has-writer {
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: background-color 0.15s ease, transform 0.1s ease;
-}
-
-.writer-done-btn:hover {
-  background: color-mix(in srgb, var(--healthy, #2d5a3f) 85%, #000) !important;
 }
 
 .writer-done-btn:active {
@@ -2296,8 +2290,8 @@ body.has-writer {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--healthy);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-ink);
   border: none;
   border-radius: 8px;
   padding: 7px 14px;
@@ -2309,7 +2303,7 @@ body.has-writer {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 .btn-staging-commit:hover {
-  background: color-mix(in srgb, var(--healthy) 85%, #000);
+  background: color-mix(in srgb, var(--accent) 85%, black);
 }
 .btn-staging-commit:active {
   transform: scale(0.98);
@@ -3442,9 +3436,9 @@ body:has(.reader) .banner {
   color: var(--ink);
 }
 .btn-danger {
-  background: var(--danger);
-  border-color: var(--danger);
-  color: #fff;
+  background: var(--status-err);
+  border-color: var(--status-err);
+  color: var(--status-err-ink);
 }
 
 /* Linked from */
@@ -5114,16 +5108,16 @@ textarea.drag-active {
   flex-shrink: 0;
 }
 .diag-status-pass .diag-badge {
-  background: #10b981;
-  color: #ffffff;
+  background: var(--status-ok);
+  color: var(--status-ok-ink);
 }
 .diag-status-warn .diag-badge {
-  background: #f59e0b;
-  color: #ffffff;
+  background: var(--status-warn);
+  color: var(--status-warn-ink);
 }
 .diag-status-fail .diag-badge {
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--status-err);
+  color: var(--status-err-ink);
 }
 .diag-card-title {
   display: flex;
@@ -5223,8 +5217,8 @@ textarea.drag-active {
 .sw-update-btn {
   flex-shrink: 0;
   white-space: nowrap;
-  background: var(--action, #2b6b55);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-ink);
   border: none;
   border-radius: 999px;
   padding: 4px 12px;
