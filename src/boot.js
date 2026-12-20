@@ -16,24 +16,6 @@
     document.head.append(meta);
   }
 
-  // Apply the saved theme before first paint to avoid a flash.
-  try {
-    // data-theme is the visual preset; data-mode is the resolved light/dark.
-    // applyTheme() in app.js sets the same two attributes after boot.
-    const prefs = JSON.parse(localStorage.getItem('readover.prefs') || '{}');
-    const theme = prefs.theme || 'system';
-    const mode =
-      theme === 'light' || theme === 'dark'
-        ? theme
-        : window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
-          ? 'dark'
-          : 'light';
-    document.documentElement.dataset.theme = prefs.visualTheme || 'reading-lamp';
-    document.documentElement.dataset.mode = mode;
-  } catch {
-    // Private mode or malformed preferences: keep the default theme.
-  }
-
   // RO-96: keep a simple log so a browser check can assert that startup
   // produced no Content-Security-Policy violations.
   window.__readoverCspViolations = [];

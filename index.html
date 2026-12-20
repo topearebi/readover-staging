@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <!-- RO-96: tokens live in localStorage, so scripts must only ever come from Readover's own files. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' blob: data: https:; font-src 'self' blob: data:; media-src 'self' blob: data:; frame-src 'self' blob:; worker-src 'self' blob:; connect-src *" />
+  <script src="./vendor/ui-themes/js/theme-init.js" data-app-default="earthy-forest"></script>
   <script src="./src/boot.js"></script>
   <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -11,8 +12,7 @@
   <meta name="description" content="Your notes, highlights and books as a full-screen reading feed." />
   <meta property="og:title" content="Readover" />
   <meta property="og:description" content="Your notes, highlights and books as a full-screen reading feed." />
-  <meta name="theme-color" id="theme-color-meta" content="#e8ebe3" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" id="theme-color-meta" content="#f3f2e9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -21,7 +21,7 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="preload" href="./vendor/literata-5.2.5/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./vendor/themes/themes.css" />
+  <link rel="stylesheet" href="./vendor/ui-themes/themes/all.css" />
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
@@ -497,11 +497,13 @@
         <section class="settings-group settings-first">
           <h3>Appearance &amp; Habits</h3>
           <label class="field">Theme
-            <select id="theme-select">
-              <option value="system">Match device</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
+            <select id="visual-theme-select"></select>
+          </label>
+          <label class="field">Day or night
+            <select id="theme-select"></select>
+          </label>
+          <label class="field">Night theme
+            <select id="night-theme-select"></select>
           </label>
           <label class="field">Notes with highlights
             <select id="mix-select">

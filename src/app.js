@@ -16,7 +16,7 @@ import { initSettings } from './ui/settings.js';
 import { initCompose } from './ui/compose.js';
 import { openSheet, toast, haptic, el, hasOverlay, closeTop, closeAll } from './ui/overlay.js';
 import { VERSION } from './version.js';
-import { applyThemePrefs } from './theme.js';
+import { applyThemePrefs, initTheme } from './theme.js';
 import { initSwUpdate } from './sw-update.js';
 import * as dataSync from './sync.js';
 import * as outbox from './outbox.js';
@@ -54,9 +54,8 @@ let actions, settings, compose, setup, captureApp;
 /* ---------------- Theme ---------------- */
 
 function applyTheme() {
-  applyThemePrefs(store.getPrefs());
+  void applyThemePrefs(store.getPrefs()).catch(() => {});
 }
-window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', applyTheme);
 
 /* ---------------- Scope ---------------- */
 
@@ -1664,7 +1663,7 @@ if (typeof window !== 'undefined') {
 initBootErrorTrap();
 
 async function boot() {
-  applyTheme();
+  void initTheme({ getPrefs: store.getPrefs, setPrefs: store.setPrefs }).catch(() => {});
   await store.migrateLegacy();
   initStatus({ openSettings: () => settings.open() });
   // Opened to save a clip (share sheet, bookmarklet, Shortcut)? Tidy the address and

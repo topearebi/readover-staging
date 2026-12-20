@@ -994,10 +994,6 @@ export function initSettings(app) {
   }
 
   /* ---- Reading Tab: Appearance & Habits ---- */
-  $('theme-select').onchange = (e) => {
-    store.setPrefs({ theme: e.target.value });
-    app.applyTheme();
-  };
   $('mix-select').onchange = (e) => store.setPrefs({ highlightMix: Number(e.target.value) });
   $('break-select').onchange = (e) => store.setPrefs({ breakAfter: Number(e.target.value) });
 
@@ -1166,7 +1162,6 @@ export function initSettings(app) {
       const prefs = store.getPrefs();
       tokenInput.value = store.getToken();
       renderToken();
-      $('theme-select').value = prefs.theme;
       $('mix-select').value = String(prefs.highlightMix >= 0.7 ? 0.8 : prefs.highlightMix > 0 ? 0.5 : 0);
       form.hidden = true;
       renderSources();

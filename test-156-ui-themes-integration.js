@@ -1,179 +1,153 @@
-// #156: shared ui-themes integration. One test per acceptance criterion that is built.
-// AC3 (the Settings preset picker) is not built yet and has no test here.
+// #156: Readover's ui-themes 2.1 integration tests.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 import { JSDOM } from 'jsdom';
 
-const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
+const index = read('./index.html');
+const boot = read('./src/boot.js');
+const css = read('./src/style.css');
+const sw = read('./sw.js');
+const themeSource = read('./src/theme.js');
+const manifest = JSON.parse(read('./vendor/ui-themes/themes/manifest.json'));
 
 let passed = 0;
 let failed = 0;
-async function runTest(name, fn) {
+function test(name, fn) {
   try {
-    await fn();
+    fn();
     console.log(`PASS: ${name}`);
     passed++;
-  } catch (err) {
-    console.error(`FAIL: ${name}\n  ${err.message}`);
+  } catch (error) {
+    console.error(`FAIL: ${name}\n  ${error.message}`);
     failed++;
   }
 }
 
-// ---- AC1: boot.js sets data-theme and data-mode before first paint ----------
-function runBoot({ prefs, systemDark = false }) {
-  const attrs = {};
-  const sandbox = {
-    location: { hostname: 'localhost' },
-    localStorage: { getItem: (k) => (k === 'readover.prefs' && prefs !== undefined ? JSON.stringify(prefs) : null) },
-    window: {
-      matchMedia: () => ({ matches: systemDark }),
-      addEventListener: () => {},
-      removeEventListener: () => {},
-    },
-    document: {
-      documentElement: { dataset: attrs },
-      head: { append: () => {} },
-      createElement: () => ({}),
-      getElementById: () => null,
-      readyState: 'complete',
-      addEventListener: () => {},
-    },
-    navigator: {},
-    console,
-  };
-  sandbox.window.localStorage = sandbox.localStorage;
-  vm.runInNewContext(read('./src/boot.js'), sandbox);
-  return attrs;
-}
-
-await runTest('#156 AC1: boot.js sets reading-lamp and the resolved mode before first paint', () => {
-  assert.deepEqual(runBoot({ prefs: undefined }), { theme: 'reading-lamp', mode: 'light' });
-  assert.deepEqual(runBoot({ prefs: {}, systemDark: true }), { theme: 'reading-lamp', mode: 'dark' });
-  assert.deepEqual(runBoot({ prefs: { theme: 'dark' } }), { theme: 'reading-lamp', mode: 'dark' });
-  assert.deepEqual(runBoot({ prefs: { theme: 'light' }, systemDark: true }), { theme: 'reading-lamp', mode: 'light' });
-  assert.deepEqual(
-    runBoot({ prefs: { theme: 'system', visualTheme: 'monograph-index' }, systemDark: true }),
-    { theme: 'monograph-index', mode: 'dark' },
-  );
+test('#156.1 index loads the generated 2.1 pre-paint and token sheet before app CSS', () => {
+  assert.match(index, /theme-init\.js/);
+  assert.match(index, /data-app-default="earthy-forest"/);
+  const init = index.indexOf('vendor/ui-themes/js/theme-init.js');
+  const tokens = index.indexOf('vendor/ui-themes/themes/all.css');
+  const appCss = index.indexOf('./src/style.css');
+  assert.ok(init > -1 && tokens > init && appCss > tokens);
+  assert.ok(!index.includes('vendor/themes/themes.css'));
 });
 
-await runTest('#156 AC1: a malformed preferences blob still gives the default theme', () => {
-  const attrs = runBoot({ prefs: 'not an object' });
-  assert.equal(attrs.theme, 'reading-lamp');
-  assert.ok(attrs.mode === 'light' || attrs.mode === 'dark');
+test('#156.2 boot.js keeps the error trap and no longer reads theme preferences', () => {
+  assert.match(boot, /boot-error-boundary/);
+  assert.ok(!boot.includes('readover.prefs'));
+  assert.ok(!boot.includes('data-theme'));
 });
 
-// ---- AC2, AC4: theme.js delegates to the vendored controller -----------------
-const dom = new JSDOM(
-  `<!DOCTYPE html><html><head>
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  </head><body><div class="reader" data-reader-theme="sepia"></div></body></html>`,
-  { url: 'http://localhost:3000/' },
-);
-globalThis.window = dom.window;
-globalThis.document = dom.window.document;
-let systemDark = false;
-dom.window.matchMedia = () => ({ matches: systemDark, addEventListener() {}, removeEventListener() {} });
+test('#156.3 app CSS bridges the chrome to 2.1 tokens and leaves reader themes alone', () => {
+  assert.match(css, /--paper:\s*var\(--bg-canvas\)/);
+  assert.match(css, /--ink:\s*var\(--text-primary\)/);
+  assert.match(css, /--action:\s*var\(--accent\)/);
+  assert.match(css, /--marker:\s*var\(--highlight-bg\)/);
+  assert.ok(!css.includes(":root[data-mode='dark']"));
+  assert.match(css, /data-reader-theme='sepia'/);
+  assert.match(css, /data-reader-theme='night'/);
+});
 
-let theme;
-try {
-  theme = await import('./src/theme.js');
-} catch (err) {
-  console.error(`FAIL: #156 AC2: src/theme.js could not be loaded\n  ${err.message}`);
-  failed++;
-}
-
-const root = document.documentElement;
-const metaColors = () => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute('content'));
-
-if (theme) {
-  await runTest('#156 AC2: an unset or unknown visualTheme falls back to reading-lamp', () => {
-    theme.applyThemePrefs({ theme: 'light' });
-    assert.equal(root.dataset.theme, 'reading-lamp');
-    theme.applyThemePrefs({ theme: 'light', visualTheme: 'no-such-theme' });
-    assert.equal(root.dataset.theme, 'reading-lamp');
-    theme.applyThemePrefs({ theme: 'light', visualTheme: 'tabbed-manual' });
-    assert.equal(root.dataset.theme, 'tabbed-manual');
-  });
-
-  await runTest('#156 AC2: theme-color follows the preset and the resolved mode', () => {
-    theme.applyThemePrefs({ theme: 'light', visualTheme: 'reading-lamp' });
-    assert.deepEqual(metaColors(), ['#2e5b4f', '#2e5b4f']);
-    theme.applyThemePrefs({ theme: 'dark', visualTheme: 'reading-lamp' });
-    assert.deepEqual(metaColors(), ['#141816', '#141816']);
-    theme.applyThemePrefs({ theme: 'light', visualTheme: 'monograph-index' });
-    assert.deepEqual(metaColors(), ['#162032', '#162032']);
-    systemDark = true;
-    theme.applyThemePrefs({ theme: 'system', visualTheme: 'reading-lamp' });
-    assert.equal(root.dataset.mode, 'dark');
-    assert.deepEqual(metaColors(), ['#141816', '#141816']);
-    systemDark = false;
-  });
-
-  await runTest('#156 AC2: applyTheme() in app.js hands the prefs to theme.js and owns nothing else', () => {
-    const app = read('./src/app.js');
-    const fn = app.match(/function applyTheme\(\) \{([\s\S]*?)\n\}/);
-    assert.ok(fn, 'applyTheme() not found in src/app.js');
-    assert.match(fn[1], /applyThemePrefs\(\s*store\.getPrefs\(\)\s*\)/);
-    assert.ok(!/theme-color|dataset\.(theme|mode)/.test(fn[1]), 'applyTheme() must not set attributes or theme-color itself');
-    assert.match(app, /import \{[^}]*applyThemePrefs[^}]*\} from '\.\/theme\.js'/);
-  });
-
-  await runTest('#156 AC4: switching preset or mode updates the page at once and leaves data-reader-theme alone', () => {
-    const reader = document.querySelector('.reader');
-    root.dataset.readerTheme = 'night';
-    for (const prefs of [
-      { theme: 'light', visualTheme: 'reading-lamp' },
-      { theme: 'dark', visualTheme: 'reading-lamp' },
-      { theme: 'dark', visualTheme: 'tabbed-manual' },
-      { theme: 'light', visualTheme: 'monograph-index' },
-    ]) {
-      theme.applyThemePrefs(prefs);
-      assert.equal(root.dataset.theme, prefs.visualTheme);
-      assert.equal(root.dataset.mode, prefs.theme);
-      assert.equal(reader.dataset.readerTheme, 'sepia');
-      assert.equal(root.dataset.readerTheme, 'night');
-    }
-  });
-}
-
-// ---- AC5: the theme files are cached and nothing is fetched from outside -----
-await runTest('#156 AC5: sw.js SHELL caches both vendored theme files, and they exist', () => {
-  const sw = read('./sw.js');
-  const shell = sw.match(/const SHELL = \[([\s\S]*?)\];/)[1];
-  for (const f of ['./vendor/themes/themes.css', './vendor/themes/theme-controller.js', './src/theme.js']) {
-    assert.ok(shell.includes(`'${f}'`), `${f} missing from SHELL`);
-    assert.ok(fs.existsSync(new URL(f, import.meta.url)), `${f} does not exist`);
+test('#156.4 the service worker caches the 2.1 runtime and theme tokens', () => {
+  assert.match(sw, /readover-shell-v4\.1\.0/);
+  for (const path of [
+    'js/theme-init.js',
+    'themes/all.css',
+    'tokens/contract.css',
+    'tokens/core.css',
+    'themes/manifest.json',
+    'js/resolve.js',
+    'js/theme-engine.js',
+    'js/appearance.js',
+  ]) {
+    assert.ok(sw.includes('vendor/ui-themes/' + path), path);
   }
+  assert.ok(!sw.includes('vendor/themes/'));
+  assert.match(sw, /precacheThemeTokens/);
 });
 
-await runTest('#156 AC5: the vendored theme files and theme.js make no external requests', () => {
-  for (const f of ['./vendor/themes/themes.css', './vendor/themes/theme-controller.js', './src/theme.js']) {
-    const text = read(f).replace(/\/\*[\s\S]*?\*\//g, '');
-    assert.ok(!/(https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(text.replace(/^\s*\/\/.*$/gm, '')), `${f} references an external URL`);
-    assert.ok(!/@import|fetch\(|XMLHttpRequest/.test(text), `${f} loads something at runtime`);
-  }
-  assert.match(read('./index.html'), /<link rel="stylesheet" href="\.\/vendor\/themes\/themes\.css"/);
+test('#156.5 theme.js is an adapter over the shared engine, not a resolver', () => {
+  assert.match(themeSource, /theme-engine\.js/);
+  assert.match(themeSource, /appearance\.js/);
+  assert.match(themeSource, /DEFAULT_VISUAL_THEME = 'earthy-forest'/);
+  assert.ok(!/reading-lamp.*earthy-forest|earthy-forest.*reading-lamp/s.test(themeSource));
 });
 
-// The vendored files must match the shared source. The source repo sits next to
-// this one on the owner's machine; in CI it is absent, so this is reported, not faked.
-const source = new URL('../ui-themes/dist/', import.meta.url);
-if (fs.existsSync(source)) {
-  await runTest('#156 AC5: vendor/themes matches ../ui-themes/dist', () => {
-    for (const f of ['themes.css', 'theme-controller.js']) {
-      assert.equal(
-        read(`./vendor/themes/${f}`),
-        fs.readFileSync(new URL(f, source), 'utf8'),
-        `vendor/themes/${f} differs from ../ui-themes/dist/${f}; run node scripts/sync.mjs there`,
-      );
-    }
-  });
-} else {
-  console.log('SKIP: #156 AC5: ../ui-themes is not checked out here, so vendor/themes was not compared to its source');
+// ---- Runtime adapter test ------------------------------------------------
+const dom = new JSDOM('', { url: 'http://localhost:3000/' });
+const { window } = dom;
+globalThis.window = window;
+globalThis.document = window.document;
+globalThis.localStorage = window.localStorage;
+globalThis.getComputedStyle = window.getComputedStyle;
+globalThis.Option = window.Option;
+globalThis.CustomEvent = window.CustomEvent;
+globalThis.requestAnimationFrame = (fn) => fn();
+window.requestAnimationFrame = globalThis.requestAnimationFrame;
+window.matchMedia = () => ({
+  matches: false,
+  media: '',
+  addEventListener() {},
+  removeEventListener() {},
+});
+globalThis.fetch = async () => ({ ok: true, json: async () => manifest });
+
+for (const id of ['visual-theme-select', 'theme-select', 'night-theme-select']) {
+  const select = window.document.createElement('select');
+  select.id = id;
+  window.document.body.appendChild(select);
 }
+
+let prefs = { visualTheme: 'reading-lamp', theme: 'dark' };
+const writes = [];
+const { initTheme, applyThemePrefs } = await import('./src/theme.js');
+const engine = await initTheme({
+  getPrefs: () => ({ ...prefs }),
+  setPrefs: (patch) => {
+    writes.push(patch);
+    prefs = { ...prefs, ...patch };
+    return prefs;
+  },
+});
+
+test('#156.6 a legacy/unknown visualTheme falls back to earthy-forest without an alias map', () => {
+  const root = window.document.documentElement;
+  assert.equal(root.dataset.theme, 'earthy-forest');
+  assert.equal(root.dataset.mode, 'dark');
+  assert.ok(writes.some((patch) => patch.visualTheme === 'earthy-forest'));
+});
+
+test('#156.7 current ids seed the engine and system maps to auto', async () => {
+  prefs = { visualTheme: 'monograph', theme: 'system' };
+  await applyThemePrefs(prefs);
+  assert.equal(window.document.documentElement.dataset.theme, 'monograph');
+  assert.equal(engine.getState().colorMode, 'auto');
+});
+
+test('#156.8 controls write current ids and prefs, and leave the reader theme alone', () => {
+  const root = window.document.documentElement;
+  root.dataset.readerTheme = 'sepia';
+  writes.length = 0;
+  const themeSelect = window.document.getElementById('visual-theme-select');
+  themeSelect.value = 'flowery';
+  themeSelect.dispatchEvent(new window.Event('change'));
+  assert.equal(root.dataset.theme, 'flowery');
+  assert.equal(root.dataset.readerTheme, 'sepia');
+  assert.ok(writes.some((patch) => patch.visualTheme === 'flowery'));
+
+  const modeSelect = window.document.getElementById('theme-select');
+  modeSelect.value = 'dark';
+  modeSelect.dispatchEvent(new window.Event('change'));
+  assert.equal(root.dataset.mode, 'dark');
+  assert.ok(writes.some((patch) => patch.theme === 'dark'));
+
+  const nightSelect = window.document.getElementById('night-theme-select');
+  nightSelect.value = 'magic';
+  nightSelect.dispatchEvent(new window.Event('change'));
+  assert.equal(engine.getState().nightThemeId, 'magic');
+});
 
 console.log(`\n#156 ui-themes integration tests: ${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

@@ -452,7 +452,6 @@ await test('RO-96 AC4: no eval-like sinks anywhere in runtime code', () => {
 await test('RO-96 AC4: boot.js owns the moved inline code and sw.js precaches it', () => {
   for (const needle of [
     'github.io',
-    'readover.prefs',
     'ResizeObserver loop',
     '__readoverDetachBootError',
     '__readoverCspViolations',
@@ -462,6 +461,10 @@ await test('RO-96 AC4: boot.js owns the moved inline code and sw.js precaches it
     assert.ok(bootJs.includes(needle), `boot.js must preserve ${needle}`);
   }
   assert.ok(!/onclick=/i.test(bootJs), 'boot.js must not re-introduce inline handlers');
+  assert.ok(
+    indexHtml.includes('vendor/ui-themes/js/theme-init.js'),
+    'index.html must load the generated pre-paint theme script'
+  );
   assert.ok(swJs.includes("'./src/boot.js'"), 'sw.js SHELL must precache ./src/boot.js');
   assert.ok(
     swJs.includes("'./src/viewers/book-security.js'"),

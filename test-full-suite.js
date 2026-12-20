@@ -539,7 +539,7 @@ const mockExistingCaches = [
 const toDelete = mockExistingCaches.filter((k) => k.startsWith('readover-') && !keep.has(k));
 assert.deepStrictEqual(
   toDelete,
-  ['readover-shell-v6', 'readover-shell-v7', 'readover-shell-v9'],
+  ['readover-shell-v6', 'readover-shell-v7', 'readover-shell-v9', 'readover-shell-v4.0.0'],
   'Activate handler must selectively delete all legacy readover shells and preserve current shell and vendor caches'
 );
 
