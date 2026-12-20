@@ -26,6 +26,15 @@
 
 :root {
   --tabbar: calc(54px + env(safe-area-inset-bottom));
+  /* The one-handed quick-action row above the tab bar: a 44px control, 8px
+     padding top and bottom, and its 1px top border. `.thumb-row` is pinned to
+     this height, so they cannot drift. */
+  --thumbbar: 61px;
+  /* Everything Readover pins to the bottom of the viewport, as one figure.
+     Anything that must sit clear of the bottom chrome reserves this. */
+  --bottom-chrome: calc(var(--tabbar) + var(--thumbbar));
+  /* One round button on the card action rail. */
+  --rail-button: 46px;
   --serif: 'Literata', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: var(--font-ui);
   --font-reading: var(--serif);
@@ -657,14 +666,15 @@ a {
 .rail {
   position: absolute;
   right: max(10px, env(safe-area-inset-right));
-  bottom: calc(28px + var(--bottom));
+  /* Sits clear of the bottom chrome: the tab bar and the quick-action row. */
+  bottom: calc(24px + var(--bottom-chrome));
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 .rail button {
-  width: 46px;
-  height: 46px;
+  width: var(--rail-button);
+  height: var(--rail-button);
   border-radius: 50%;
   border: 0;
   display: grid;
@@ -2736,15 +2746,12 @@ body:has(.reader) .banner {
 .tab[aria-current='page'] .i {
   stroke-width: 2;
 }
-/* Leave room for the tab bar */
+/* Leave room for the bottom chrome (tab bar + quick-action row) */
 .card {
-  padding-bottom: calc(24px + var(--tabbar));
-}
-.rail {
-  bottom: calc(24px + var(--tabbar));
+  padding-bottom: calc(24px + var(--bottom-chrome));
 }
 .toast {
-  bottom: calc(14px + var(--tabbar));
+  bottom: calc(14px + var(--bottom-chrome));
 }
 
 /* ---------- Shelf ---------- */
@@ -2752,7 +2759,7 @@ body:has(.reader) .banner {
   position: fixed;
   inset: 0;
   overflow-y: auto;
-  padding: var(--top) 0 var(--tabbar);
+  padding: var(--top) 0 var(--bottom-chrome);
 }
 .shelf-inner {
   max-width: 960px;
@@ -3034,13 +3041,28 @@ body:has(.reader) .banner {
     bottom: 50%;
   }
 }
+/* Short viewport: a phone in landscape, or a squashed window. A stacked rail of
+   four 46px buttons cannot fit between the 52px top bar and the 115px of bottom
+   chrome, so lay the actions along the bottom instead and let the card reserve
+   their height. Sits after the width rules above so it wins at 900px and up. */
+@media (max-height: 440px) {
+  .rail {
+    flex-direction: row;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(24px + var(--bottom-chrome));
+    transform: none;
+  }
+  .card {
+    padding-bottom: calc(30px + var(--rail-button) + var(--bottom-chrome));
+  }
+}
 
 /* ---------- Notes view ---------- */
 .notes {
   position: fixed;
   inset: 0;
   overflow-y: auto;
-  padding: var(--top) 0 var(--tabbar);
+  padding: var(--top) 0 var(--bottom-chrome);
 }
 .notes-inner {
   max-width: 44rem;
@@ -6053,6 +6075,7 @@ textarea.drag-active {
   left: 0;
   right: 0;
   bottom: var(--tabbar);
+  height: var(--thumbbar);
   z-index: 25;
   padding: 8px 14px;
   display: flex;
