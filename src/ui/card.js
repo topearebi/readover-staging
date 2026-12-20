@@ -5,7 +5,7 @@ import { parseNote, escapeHtml, renderMarkdown } from '../markdown.js';
 import { getCover } from '../covers.js';
 import { learnDate, memoryLine } from '../dates.js';
 import { progress, getSource } from '../store.js';
-import { el, icon } from './overlay.js';
+import { el, icon, blobImage, revokeBlobImages } from './overlay.js';
 import { isInbox, seedsOf } from '../insights.js';
 import { growthOf } from '../garden.js';
 import { growthTag, glyph } from './growth.js';
@@ -394,8 +394,8 @@ async function renderBook(card, item) {
     if (meta.author) authorEl.textContent = meta.author;
     card._bookTitle = meta.title || fallbackTitle;
     if (meta.blob) {
-      const img = el('img', { alt: '', src: URL.createObjectURL(meta.blob) });
-      coverBtn.replaceChildren(img);
+      revokeBlobImages(coverBtn);
+      coverBtn.replaceChildren(blobImage(meta.blob));
     } else {
       coverBtn.replaceChildren(plainCover(meta.title || fallbackTitle, meta.author));
     }
