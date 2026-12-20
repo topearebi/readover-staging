@@ -4,7 +4,7 @@ import { readText, writeNote, canWrite, renameNote, deleteNote, notePath, displa
 import { parseNote } from '../markdown.js';
 import { getSource, items as itemStore } from '../store.js';
 import { connections, backlinks, findByLink, search, entries, related, excerptOf, resolve, downloadAll } from '../notes-index.js';
-import { pushOverlay, closeAll, el, icon, toast } from './overlay.js';
+import { pushOverlay, closeAll, el, icon, toast, revokeBlobImages } from './overlay.js';
 import { resolveImages } from './card.js';
 import { sheet, menu } from './sheet.js';
 import { wikiLink, updateFrontmatter } from '../notefile.js';
@@ -254,6 +254,7 @@ export async function openNote(item, opts = {}) {
       linked,
       el('p', { class: 'reader-foot' }, item.path)
     );
+    revokeBlobImages(scroll);
     scroll.replaceChildren(article);
     titleEl.textContent = note.title;
     showConnections(linked);
@@ -479,6 +480,7 @@ export async function openNote(item, opts = {}) {
     setReaderMounted(false).catch?.(() => {});
     document.removeEventListener('selectionchange', onSelection);
     dropBar();
+    revokeBlobImages(root);
     root.remove();
     if (!document.querySelector('.reader')) {
       document.body.classList.remove('has-reader', 'has-book-reader');
@@ -607,6 +609,7 @@ export async function openNote(item, opts = {}) {
       textarea = el('textarea', { spellcheck: 'true', 'aria-label': 'Note source' });
       textarea.value = text;
       setupImageAttachments(textarea, { getSource: () => src, folder: item.folder });
+      revokeBlobImages(scroll);
       scroll.replaceChildren(el('div', { class: 'editor' }, textarea));
 
       textarea.addEventListener('input', () => fitEditor(textarea, scroll));

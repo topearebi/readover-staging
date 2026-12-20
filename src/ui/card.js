@@ -437,9 +437,11 @@ function renderError(card, item, err) {
   );
 }
 
-/** Notes often embed images with relative paths or attachments/; load them from local/cloud storage. */
+/** Notes embed images with relative paths or attachment URLs; load each from
+ *  local/cloud storage into a blob URL. The URL is remembered on the element, so
+ *  the caller releases it with revokeBlobImages(container) when the container is
+ *  torn down. */
 export function resolveImages(container, item) {
-  const objectUrls = [];
   container.querySelectorAll('img').forEach(async (img) => {
     const src = img.getAttribute('src') || '';
     if (/^(https?:|\/\/)/i.test(src)) {
@@ -454,20 +456,12 @@ export function resolveImages(container, item) {
     try {
       const blob = await readRelative(item, src.split('#')[0].split('?')[0]);
       const objUrl = URL.createObjectURL(blob);
-      objectUrls.push(objUrl);
+      img._objUrl = objUrl;
       img.src = objUrl;
     } catch {
       img.alt = img.alt || src;
     }
   });
-
-  return () => {
-    for (const u of objectUrls) {
-      try {
-        URL.revokeObjectURL(u);
-      } catch {}
-    }
-  };
 }
 
 export { escapeHtml, rail };

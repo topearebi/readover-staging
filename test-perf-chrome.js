@@ -51,10 +51,11 @@ runTest('transition: all is not used', () => {
   assert.ok(!/transition:\s*all\b/.test(css), 'name the animated properties instead of transition: all');
 });
 
-runTest('blob cover images are revoked on teardown', () => {
-  for (const f of ['./src/ui/shelf.js', './src/ui/observatory.js', './src/ui/card.js', './src/app.js']) {
-    assert.ok(/revokeBlobImages/.test(read(f)), `${f} must release cover object URLs`);
+runTest('blob images are revoked on teardown', () => {
+  for (const f of ['./src/ui/shelf.js', './src/ui/observatory.js', './src/ui/card.js', './src/ui/reader.js', './src/app.js']) {
+    assert.ok(/revokeBlobImages/.test(read(f)), `${f} must release blob object URLs`);
   }
+  assert.ok(/img\._objUrl\s*=/.test(read('./src/ui/card.js')), 'resolveImages must mark each image object URL');
   for (const f of ['./src/ui/shelf.js', './src/ui/observatory.js']) {
     assert.ok(
       !/URL\.createObjectURL\(/.test(read(f)),
