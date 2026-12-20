@@ -10,7 +10,7 @@ Read this file, then the card (copied into your spec), then the records and docu
 spec. Decision records a card cites are in `docs/decisions/`.
 
 - Pick up: build the one spec you are given, `specs/<nn>-<slug>.md` (`<nn>` is the issue number; older specs are named `ro-nn-...`), in the worktree and branch you were opened in.
-- Finish: see "Finishing". Then stop. Review, pushing, pull requests and the task board are handled elsewhere.
+- Finish: see "Finishing". The task board is handled elsewhere.
 
 ## Commands
 - Install: `npm ci`
@@ -31,7 +31,7 @@ Visual themes and tokens are shared with Hub, Rally, Reflex and future projects,
 - **Runtime duties:** the `ThemeEngine` adapter in `src/theme.js` is the only switchboard (it owns `ui-theme`/`ui-theme-night`/`ui-color-mode`, writes `data-theme`/`data-mode`, and mirrors the choice into `readover.prefs`); mount the standard controls with `mountAppearance`; set `data-motion-profile="readover"` on `<body>`; never hardcode theme ids (build lists from the engine) or write your own startup script.
 
 ## Never
-- Never push. Never touch the `production` remote: a push there goes live to users.
+- Never force-push. Never touch the `production` remote: a push there goes live to users.
 - Never change the acceptance criteria, or weaken or delete a test to make it pass. If the spec is wrong or unclear,
   stop and say so.
 - Never add a dependency or load anything from a CDN. Libraries live in `vendor/<name>-<version>/`; an update is a new
@@ -53,7 +53,9 @@ Visual themes and tokens are shared with Hub, Rally, Reflex and future projects,
 ## Finishing
 1. `npm test` passes.
 2. Commit with a message starting `[#nn]`, the GitHub issue number. (`RO-nn` numbers on older work are from Todoist and are not used for new work.)
-3. Report one line per criterion: the test that proves it, or "not proven". Include the test command's last lines.
+3. Get an independent review from a different model family (ops hub `wiki/procedures/development-workflow.md`) and fix what it finds.
+4. `git merge --no-ff` into `main`, `git push origin main` (this updates staging only), and delete the merged branch and worktree. No pull request. For a high-risk area, or if Tope asked to see it first, do not merge: ask.
+5. Report one line per criterion: the test that proves it, or "not proven". Include the test command's last lines. If anything is not merged and pushed, name the branch and why.
 
 Order of work: `docs/product/roadmap.md`. Where
 `docs/WORKFLOW.md` disagrees with this file, this file wins.
