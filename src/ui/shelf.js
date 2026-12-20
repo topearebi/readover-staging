@@ -410,7 +410,7 @@ export function initShelf(app) {
 
     const shelfBar = el('div', { class: 'shelf-bar' },
       el('div', { class: 'shelf-bar-left' },
-        el('h1', { class: 'shelf-heading-main' }, 'Your Books')
+        el('p', { class: 'shelf-heading-main' }, 'Your Books')
       ),
       el('div', { class: 'shelf-bar-actions' }, addBookBtn, observatoryBtn, actionsBtn)
     );
