@@ -313,6 +313,7 @@ export function initCompose(app) {
     await store.items.delete(item.key).catch(() => {});
     await store.content.delete(item.key).catch(() => {});
     currentExistingItem = null;
+    openBaseSha = null;
     lastSavedText = null;
     if (statusEl) statusEl.textContent = '';
     window.dispatchEvent(new CustomEvent('readover:notes-changed'));
