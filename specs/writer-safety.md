@@ -1,6 +1,7 @@
-# Feature Brief: Writer Safety (v4.1.0)
+# Feature Brief: Writer Safety (v4.2.0)
 
-**Epic:** `RO-09` (`#10`) · **Brief card:** `RO-104` (`#90`) · **Target release:** `v4.1.0`  
+**Epic:** `RO-09` (`#10`) · **Brief card:** `RO-104` (`#90`) · **Target release:** `v4.2.0`  
+**Re-based 2026-12-21:** the target moved from `v4.1.0`, which already shipped the ui-themes 2.1 integration and `RO-73`.
 **Status:** Approved (Tope, 2026-12-18; reviewed by Claude)  
 **Decisions:** [`0005-notes-autosave.md`](../docs/decisions/0005-notes-autosave.md), [`0003-merge-keeps-both-on-a-clash.md`](../docs/decisions/0003-merge-keeps-both-on-a-clash.md)  
 **Supersedes:** [`docs/writer-workspace-spec.md`](../docs/writer-workspace-spec.md) §2.1, §2.3, §2.4, §2.6, §4.2, §4.4, and §8 decisions 3 & 6 (specifically: **no IndexedDB v3 `drafts` store** — `store.js` stays at `DB_VERSION = 2`).  
@@ -17,7 +18,7 @@ A user never loses writing and never has to remember to save. Every note — new
 ### Out of Scope
 - Markdown authoring shortcuts, list continuation, and in-canvas preview (`RO-23`).
 - Writing beside a source / split companion workspace (`RO-138`).
-- Three-way text merge (`RO-18`). *Note on Decision 0003:* v4.1.0 delivers conflict copies on any `sha`/revision mismatch; merging non-clashing changes within a file is deferred to `RO-18` (and `docs/architecture-spec.md` §7.2–7.4 remains to be updated there).
+- Three-way text merge (`RO-18`). *Note on Decision 0003:* v4.2.0 delivers conflict copies on any `sha`/revision mismatch; merging non-clashing changes within a file is deferred to `RO-18` (and `docs/architecture-spec.md` §7.2–7.4 remains to be updated there).
 - Unrelated writer UI/a11y items from the Impeccable critique: `F4` (`.reader-dock` cancel restore), `F7` (duplicate folder trigger), `F8` (bottom bar safe-area/touch targets), `F9` (silent image-attach `console.error`), `F11` (status taxonomy), `F12` (`[[` popup positioning & `autoResize`), `F13` (`#research-drawer` `inert`/Escape layering), `F15` (`.writer-done-btn` contrast), `F16` (unlabelled inputs/combobox ARIA — except `#writer-status` `aria-live="polite"`, which is in `RO-78`), `F17`, `F18`. (`F14` dark mode was fixed in `RO-10`.)
 - **Actual code removal in scope:** Delete `confirm('Discard your changes?')` and the `isDirty()` prompt on `#writer-back` (`src/ui/compose.js:175`). *(The Save/Discard sheet and Overwrite choice were unimplemented proposals in `writer-workspace-spec.md` §2.1/§2.4 and are dropped per Decision 0005.)*
 
@@ -54,7 +55,7 @@ Every note in the writer moves through these states without requiring a manual S
 - **Legacy `localStorage['readover.draft']`:** Migrated once on upgrade into a real note, then deleted (`RO-75`).
 
 ### At Each Source
-| Source Type | Current Behaviour (`src/library.js` & `src/outbox.js`) | Target Behaviour (v4.1.0) |
+| Source Type | Current Behaviour (`src/library.js` & `src/outbox.js`) | Target Behaviour (v4.2.0) |
 |---|---|---|
 | **This device (`device`)** | `upsertText()` writes directly to IndexedDB (`dev:<ts>`). | Unchanged for writes; protected from cache clear (`RO-74`) and exportable (`RO-73`). |
 | **GitHub (`github`)** | `outbox.js` calls `github.*` directly; `baseSha` captured at save time. | `outbox.js` uses explicit `openBaseSha`; conflict copy written beside remote file on mismatch (`RO-81`). |
@@ -89,7 +90,7 @@ Every note in the writer moves through these states without requiring a manual S
 In v4.0.x, an unfinished new note is stored in `localStorage['readover.draft']` as JSON:
 `{ title, body, tags, sourceId, folder, status }`.
 
-On first boot (or first writer open) after upgrading to v4.1.0 (`RO-75`):
+On first boot (or first writer open) after upgrading to v4.2.0 (`RO-75`):
 1. Read `localStorage.getItem('readover.draft')`. If malformed JSON or empty (`!title.trim() && !body.trim()`), remove it safely without throwing.
 2. Resolve the target source from `sourceId`; if that source is missing **or read-only** (`!canWrite(src)`), fall back to `device` (`deviceSource(true)`).
 3. Make migration idempotent (e.g. check for an already-migrated marker/path before creating) so a crash between writing the note and removing `readover.draft` cannot create a duplicate on the next boot.
@@ -101,17 +102,17 @@ On first boot (or first writer open) after upgrading to v4.1.0 (`RO-75`):
 
 ## 6. Build Order
 
-### Wave 1a — Core Storage, Autosave & Outbox (13 cards, ship together in `v4.1.0`)
+### Wave 1a — Core Storage, Autosave & Outbox (13 cards, ship together in `v4.2.0`)
 1. **Local safety foundation:** `RO-73` (device export), `RO-74` (safe cache clear / source removal).
 2. **Core autosave & migration:** `RO-57` (autosave existing notes), `RO-76` (new note from first character), `RO-75` (migrate v4.0 `readover.draft`).
 3. **Leaving & concurrency:** `RO-56` (no overlapping saves/duplicates), `RO-55` (Back saves without loss), `RO-72` (all in-app exits save first), `RO-58` (two-tab safety via `readover-sync`).
 4. **Universal outbox & conflict safety:** `RO-84` (outbox provider adapter for Dropbox/WebDAV/S3/R2/folder), `RO-80` (read source before write), `RO-81` (conflict copy on clash), `RO-83` (sync timing while autosaving).
 
-### Wave 1b — Complete `v4.1.0` Autosave Experience (5 cards, ship in `v4.1.0` before tagging)
+### Wave 1b — Complete `v4.2.0` Autosave Experience (5 cards, ship in `v4.2.0` before tagging)
 5. **Status, conflict notice & revert:** `RO-78` (show where text is safe, `aria-live="polite"`), `RO-82` (quiet conflict copy notice), `RO-71` (revert changes since opening).
 6. **Remaining autosave flows:** `RO-77` (quote/source note autosave), `RO-79` (folder change conflict safety).
 
-### Wave 2 — Undo Polish (2 P2 cards, `v4.1.0` or `v4.1.1`)
+### Wave 2 — Undo Polish (2 P2 cards, `v4.2.0` or `v4.2.1`)
 7. **Undo:** `RO-59` (`Ctrl+Z` undoes programmatic inserts), `RO-85` (tap to undo insert).
 
 ---
@@ -141,6 +142,6 @@ Writer safety touches shared modules (`src/ui/compose.js`, `src/ui/overlay.js`, 
 - **Epic:** `#10` `[RO-09]` Writer safety patch
 - **Brief:** `#90` `[RO-104]` Write the writer-safety feature brief
 - **Wave 1a (Core):** `#48` `[RO-55]`, `#49` `[RO-56]`, `#50` `[RO-57]`, `#51` `[RO-58]`, `#62` `[RO-72]`, `#63` `[RO-73]`, `#64` `[RO-74]`, `#65` `[RO-75]`, `#66` `[RO-76]`, `#70` `[RO-80]`, `#71` `[RO-81]`, `#73` `[RO-83]`, `#74` `[RO-84]`
-- **Wave 1b (Complete `v4.1.0`):** `#61` `[RO-71]`, `#67` `[RO-77]`, `#68` `[RO-78]`, `#69` `[RO-79]`, `#72` `[RO-82]`
+- **Wave 1b (Complete `v4.2.0`):** `#61` `[RO-71]`, `#67` `[RO-77]`, `#68` `[RO-78]`, `#69` `[RO-79]`, `#72` `[RO-82]`
 - **Wave 2 (P2 Undo):** `#52` `[RO-59]`, `#75` `[RO-85]`
 - **Superseded / waiting to close:** `#36` `[RO-37]`
