@@ -350,8 +350,9 @@ await run('RO-76 AC8: a new note emptied after its first sync is kept', async ()
   assert.ok(!cached.text.includes('kept text'), 'the empty text replaced the old text');
 });
 
-// Follow-up: a title alone is typed text, so it creates a note named for it.
-await run('RO-76 follow-up: typing only a title creates the note', async () => {
+// Follow-up: a title alone is typed text, so it creates a note named for it;
+// clearing it before any sync removes the note.
+await run('RO-76 follow-up: typing only a title creates the note, and clearing it removes it', async () => {
   const day = notefile.isoDay();
   reset();
   await compose.open();
@@ -360,6 +361,11 @@ await run('RO-76 follow-up: typing only a title creates the note', async () => {
   const created = await firstDeviceNote();
   assert.ok(created, 'a note is created from the title alone');
   assert.equal(created.path, `${day}-title-only-note.md`, 'named from the title');
+
+  titleInput.value = '   ';
+  fireTitle();
+  await wait(1200);
+  assert.ok(!(await store.items.get(created.key)), 'a never-synced title-only note is removed when cleared');
 });
 
 // Follow-up: typing on updates the same note; no duplicate is made.

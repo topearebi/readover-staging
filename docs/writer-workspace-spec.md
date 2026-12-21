@@ -102,6 +102,9 @@ below are cited as `file:line` against that code.
 
 ### 2.1 Close guard on the overlay stack (fixes D1)
 
+> **Superseded by decision 0005 and RO-55/RO-72:** the writer no longer asks to
+> discard; leaving saves the text (see the §2 banner).
+
 Extend `pushOverlay(close, { element, opener, canClose })` with an optional
 `canClose(): boolean | Promise<boolean>`.
 
@@ -127,6 +130,10 @@ An `isSaving` flag in `handleDoneSave` (early-return if set; cleared in `finally
 
 ### 2.3 Drafts for every note (fixes D3)
 
+> **Superseded by RO-76:** there is no `drafts` store; a new note is written on
+> this device from the first typed character, and `readover.draft` is no longer
+> written (see the §2 banner).
+
 **Drafts are not autosave-to-the-note.** The draft is a private recovery copy in IndexedDB; the note file itself (and
 its GitHub commit / cloud upload) changes only on **Save/Done**, so the user never has to save "at intervals" to
 avoid losing work, and a half-finished essay never reaches the repo. Add a visible state next to the title:
@@ -151,6 +158,9 @@ to synced devices.
 * Clear any pending debounce timer on save/discard so a stale callback cannot recreate a draft.
 
 ### 2.4 Open-baseline conflict check (fixes D4)
+
+> **Superseded by decision 0005 and RO-81:** a conflict keeps both versions as a
+> copy and never interrupts (see the §2 banner).
 
 * On `open({existingItem})` record `baseSha` (the item's `sha` when opened, ignoring
   `local:` shas as `outbox` does).
