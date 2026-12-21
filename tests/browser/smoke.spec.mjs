@@ -10,39 +10,54 @@ test.describe("@build browser smoke", () => {
     errors = [];
     page.on("pageerror", (err) => errors.push(err.message || String(err)));
     await page.goto("/");
+    await settle(page);
   });
 
-  test.afterEach(() => {
+  // Wait for pending microtasks and two animation frames so a render callback
+  // that throws is recorded before the error list is checked (RO-17 review).
+  async function settle(page) {
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+  }
+
+  test.afterEach(async ({ page }) => {
+    await settle(page);
     expect(errors, `uncaught errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("@build the feed loads with no uncaught error", async ({ page }) => {
-    await expect(page.locator("#feed")).toBeVisible();
-    // The feed always renders a card (a message card on an empty install).
-    await expect(page.locator("#feed .card").first()).toBeVisible();
+  test("the feed loads with no uncaught error", async ({ page }) => {
+    // A card only renders once the library load and feed build finish.
+    await expect(page.locator("#feed .card")).toBeVisible();
+    await expect(page.locator("#feed .card .card-body")).toBeVisible();
   });
 
-  test("@build the notes screen loads with no uncaught error", async ({ page }) => {
+  test("the notes screen loads with no uncaught error", async ({ page }) => {
     await page.locator("#tab-notes").click();
     await expect(page.locator("#notes")).toBeVisible();
+    // The toolbar renders after the notes list is built.
+    await expect(page.locator("#notes .notes-bar")).toBeVisible();
   });
 
-  test("@build the shelf loads with no uncaught error", async ({ page }) => {
+  test("the shelf loads with no uncaught error", async ({ page }) => {
     await page.locator("#tab-shelf").click();
     await expect(page.locator("#shelf")).toBeVisible();
+    await expect(page.locator("#shelf .shelf-bar")).toBeVisible();
   });
 
-  test("@build the writer opens with no uncaught error", async ({ page }) => {
+  test("the writer opens with no uncaught error", async ({ page }) => {
     await page.locator("#write-btn").click();
     await expect(page.locator("#writer-canvas")).toBeVisible();
+    await expect(page.locator("#writer-body")).toBeVisible();
   });
 
-  test("@build Settings opens with no uncaught error", async ({ page }) => {
+  test("Settings opens with no uncaught error", async ({ page }) => {
     await page.locator("#settings-btn").click();
     await expect(page.locator("#settings-sheet")).toBeVisible();
+    await expect(page.locator("#tab-sources")).toBeVisible();
   });
 
-  test("@build a note opens in the reader with no uncaught error", async ({ page }) => {
+  test("a note opens in the reader with no uncaught error", async ({ page }) => {
     // Write a note on this device, then open it from Notes.
     await page.locator("#write-btn").click();
     await expect(page.locator("#writer-canvas")).toBeVisible();
@@ -56,5 +71,6 @@ test.describe("@build browser smoke", () => {
     await expect(row).toBeVisible();
     await row.click();
     await expect(page.locator(".reader")).toBeVisible();
+    await expect(page.locator(".reader .reader-bar")).toBeVisible();
   });
 });

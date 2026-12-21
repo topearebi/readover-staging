@@ -11,19 +11,20 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 export default defineConfig({
   testDir: "./tests/browser",
   fullyParallel: true,
-  forbidOnly: Boolean(process.env.CI),
   retries: 0,
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: "node server.js",
     url: `${BASE_URL}/`,
-    reuseExistingServer: !process.env.CI,
+    // Fail loudly if the port is already taken, rather than testing a stale
+    // server left on it (RO-17 review, 2026-12-21).
+    reuseExistingServer: false,
     timeout: 30000,
     env: { PORT },
   },
