@@ -5,15 +5,15 @@ Why: `docs/decisions/0019-purpose.md`. Status and priority live on the board. Th
 ## Now
 In this order.
 1. v4.0.1, stop the damage (shipped): RO-39, RO-90, RO-96, RO-97 and RO-109 (no cards on the board), then #103, #104, #107, #108, #125, #126, #11, #76.
-2. v4.1, nothing typed is lost: writer safety (#10).
-3. v4.2, correct as built: remaining bugs and tests, then the spec rewrite (#91 to #93).
+2. v4.1 (shipped): the ui-themes 2.1 design system (#145-#156, #156 closed as superseded) and RO-73.
+3. Move to Cloudflare (#129): the app into `public/` and staging on Workers (#148, #149), production at the new address (#150), then move devices (#152, #133). This precedes promoting v4.2.0 so devices move once (record 0025).
+4. v4.2.0, nothing typed is lost: writer safety (#10), then correct as built (the spec rewrite, #91 to #93).
 
 ## Next
 - Citations and links that hold: #60, #114, #117, #120.
 - Capture (#24), note lineage (#21), authoring (#22), writing beside a source (#122).
 - Rereading highlights and notes (#20).
 - Measurement: #14, #121, and the spikes (#15).
-- Move to Cloudflare, after v4.1.0 (#129).
 - Landing page and email sign-up (#138).
 
 ## Later
