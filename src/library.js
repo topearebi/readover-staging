@@ -157,7 +157,13 @@ export async function applyFileList(src, files, onProgress = () => {}) {
 
   // Notes with unsent edits keep their local version until the save queue sends them.
   const pending = await outbox.pendingKeys();
-  const changed = wanted.filter((i) => existing.get(i.key)?.sha !== i.sha && !pending.has(i.key));
+  const changed = wanted.filter((i) => {
+    const prev = existing.get(i.key);
+    // An unqueued autosave (RO-57) is not yet in the outbox; a refresh must not
+    // overwrite it with the older remote version.
+    if (prev && String(prev.sha || '').startsWith('local-unsent:')) return false;
+    return prev?.sha !== i.sha && !pending.has(i.key);
+  });
   const removed = [...existing.keys()].filter((k) => {
     if (wantedKeys.has(k) || pending.has(k)) return false;
     // Preserve locally-added books on GitHub sources (e.g. added in v4.0.0 before RO-119)

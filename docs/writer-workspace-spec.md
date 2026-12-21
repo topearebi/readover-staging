@@ -87,6 +87,14 @@ below are cited as `file:line` against that code.
 
 ## 2. Phase 0 — Writer safety (prerequisite, independent of the rest)
 
+> **Superseded (2026-12-21).** This section predates decision
+> [`0005-notes-autosave.md`](decisions/0005-notes-autosave.md) and the approved
+> [`specs/writer-safety.md`](../specs/writer-safety.md), which replace §2.1, §2.3
+> and §2.4 below. Notes autosave to this device (no Save/Discard prompt, no
+> `drafts` store, no `DB_VERSION` bump); leaving never loses text; and a source
+> change keeps both versions as a conflict copy rather than offering an
+> Overwrite choice. Read the brief, not this section.
+
 ### 2.1 Close guard on the overlay stack (fixes D1)
 
 Extend `pushOverlay(close, { element, opener, canClose })` with an optional
