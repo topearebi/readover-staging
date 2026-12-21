@@ -260,6 +260,24 @@ await run('RO-57 AC6: an emptied note is saved, not deleted', async () => {
   assert.ok(!cached.text.includes('Original body text.'), 'the old text is replaced by the empty note');
 });
 
+// A second edit in the same session updates the saved text.
+await run('RO-57 follow-up: a second edit in the same session updates the saved text', async () => {
+  const key = await seedExistingNote();
+  await openNote(await store.items.get(key));
+
+  bodyInput.value = 'First edit.';
+  fireInput();
+  await wait(1200);
+  assert.ok((await store.content.get(key)).text.includes('First edit.'), 'the first edit is saved');
+
+  bodyInput.value = 'Second edit.';
+  fireInput();
+  await wait(1200);
+  const saved = await store.content.get(key);
+  assert.ok(saved.text.includes('Second edit.'), 'the newer text is saved');
+  assert.ok(!saved.text.includes('First edit.'), 'the older text is replaced');
+});
+
 // Refresh-wipe protection: a library refresh must not overwrite an unqueued autosave.
 await run('RO-57 refresh: applyFileList leaves an unqueued autosave alone', async () => {
   idbData.clear();

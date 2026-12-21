@@ -245,8 +245,8 @@ export function initCompose(app) {
     if (!item) return null;
     if (item.committedSha) return item.committedSha;
     const sha = String(item.sha || '');
+    if (sha.startsWith('local-unsent:')) return null; // unqueued autosave: no known base
     if (!sha.startsWith('local:')) return item.sha || null;
-    if (sha.startsWith('local-unsent:')) return null;
     let id = sha.slice('local:'.length);
     const seen = new Set();
     while (id && !seen.has(id)) {
