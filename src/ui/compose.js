@@ -185,8 +185,17 @@ export function initCompose(app) {
   // Autosave: an existing note's edits are written to this device's IndexedDB
   // (items + content) after a typing pause, and flushed when the app is hidden
   // or the page is going away. Nothing is written unless the note changed.
+  // RO-76: a new note is written the same way as soon as there is a real
+  // character to save, so it becomes a real note from the first typed character.
   let autoSaveTimer = null;
   const AUTOSAVE_DELAY = 1000;
+  const NEW_NOTE_DELAY = 400;
+
+  const hasTypedSomething = () =>
+    Boolean((titleInput?.value || '').trim() || (bodyInput?.value || '').trim());
+
+  // RO-76: when a new note has no title, its first line names it.
+  const firstLineOf = (text) => String(text || '').split(/\r?\n/).find((l) => l.trim()) || '';
 
   function triggerAutoSave() {
     if (currentExistingItem) {
@@ -196,28 +205,11 @@ export function initCompose(app) {
       }, AUTOSAVE_DELAY);
       return;
     }
-    if (activeSourceItem) return;
+    if (activeSourceItem) return; // a note started from a quote/source is RO-77
     clearTimeout(autoSaveTimer);
     autoSaveTimer = setTimeout(() => {
-      try {
-        localStorage.setItem(
-          'readover.draft',
-          JSON.stringify({
-            title: titleInput.value,
-            body: bodyInput.value,
-            tags: currentTags,
-            sourceId: currentSourceId,
-            folder: currentFolder,
-            status: currentStatus,
-          })
-        );
-        if (statusEl) {
-          const now = new Date();
-          const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          statusEl.textContent = `Draft saved ${timeStr}`;
-        }
-      } catch {}
-    }, 400);
+      autosaveNewNote().catch(() => {});
+    }, NEW_NOTE_DELAY);
   }
 
   // Compose the note's file text from what the writer holds now, the same way the
@@ -259,22 +251,98 @@ export function initCompose(app) {
     return null;
   }
 
+  // RO-76: create the new note on this device from the first typed character.
+  // It gets a stable `date-title` path (the first line names it when there is no
+  // title) in the default folder and a `local-unsent:<id>` sha, so a background
+  // refresh leaves it alone until it is sent. Later edits go through
+  // autosaveExistingNote; the writer treats the note as open from now on.
+  async function autosaveNewNote() {
+    if (currentExistingItem) return; // an existing note took over
+    if (!hasTypedSomething()) return; // blank or space-only: create nothing
+    const src = currentSourceId && currentSourceId !== DEVICE_ID
+      ? (store.getSource(currentSourceId) || deviceSource(true))
+      : deviceSource(true);
+    const title = titleInput ? titleInput.value.trim() : '';
+    const body = bodyInput ? bodyInput.value.trim() : '';
+    const folder = clean(currentFolder);
+    const name = title || titleFromText(firstLineOf(body)).replace(/…$/, '');
+    const path = await newNotePath(folder, name, async (p) => Boolean(await store.items.get(store.keyOf(src.id, p))));
+    if (currentExistingItem) return; // something else opened while we awaited
+
+    const sha = `local-unsent:${Date.now()}`;
+    const key = store.keyOf(src.id, path);
+    const item = {
+      key,
+      sourceId: src.id,
+      path,
+      folder,
+      name: basename(path),
+      kind: 'note',
+      sha,
+      committedSha: null,
+      addedAt: Date.now(),
+      written: true,
+    };
+    const text = newNoteText({ title, body, status: currentStatus, tags: currentTags });
+    await store.items.put(item);
+    await store.content.put({ key, sourceId: src.id, sha, text });
+
+    currentExistingItem = item;
+    lastSavedText = text;
+    openBaseSha = null;
+    // The note it just wrote becomes the writer's baseline, so emptying it counts
+    // as a change (and, before a sync, removes it).
+    initialState = {
+      title: titleInput ? titleInput.value : '',
+      body: bodyInput ? bodyInput.value : '',
+      sourceId: currentSourceId,
+      folder: currentFolder,
+      status: currentStatus,
+      tags: currentTags,
+    };
+    if (statusEl) {
+      const now = new Date();
+      statusEl.textContent = `Saved on this device ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    }
+    window.dispatchEvent(new CustomEvent('readover:notes-changed'));
+  }
+
+  // RO-76: a new note emptied before it was ever sent has nothing to keep; drop
+  // its local record so the writer is back to a fresh, blank new note.
+  async function removeLocalNote(item) {
+    await store.items.delete(item.key).catch(() => {});
+    await store.content.delete(item.key).catch(() => {});
+    currentExistingItem = null;
+    lastSavedText = null;
+    if (statusEl) statusEl.textContent = '';
+    window.dispatchEvent(new CustomEvent('readover:notes-changed'));
+  }
+
   // Write the open existing note to this device, without sending anything. The
   // item's sha is 'local-unsent:<id>' so a background library refresh leaves it
   // alone, and openBaseSha is kept as committedSha for a later queued send.
   async function autosaveExistingNote() {
     if (!currentExistingItem) return;
-    if (!isDirty()) return; // nothing changed since the note was opened
     const item = currentExistingItem;
+    const prev = await store.items.get(item.key);
+    const stored = prev || item;
+    const empty = !((titleInput?.value || '').trim()) && !((bodyInput?.value || '').trim());
+    // A note that never reached its source (never even queued) and is now empty
+    // is removed, not kept. (An empty *synced* note is saved, as in RO-57.)
+    const neverSynced = String(stored.sha || '').startsWith('local-unsent:') && !stored.committedSha;
+    if (empty && neverSynced && (stored.kind == null || stored.kind === 'note')) {
+      await removeLocalNote(stored);
+      return;
+    }
+    if (!isDirty()) return; // nothing changed since the note was opened
     const rawOld = await readText(item).catch(() => '');
     const text = composeExistingText(rawOld);
     if (text === lastSavedText) return; // already saved this exact text
 
     const src = (!item.sourceId || item.sourceId === DEVICE_ID) ? deviceSource(true) : (store.getSource(item.sourceId) || deviceSource(true));
     const sha = `local-unsent:${Date.now()}`;
-    const prev = await store.items.get(item.key);
     const localItem = {
-      ...(prev || item),
+      ...stored,
       key: item.key,
       sourceId: src.id,
       path: item.path,
@@ -282,7 +350,7 @@ export function initCompose(app) {
       name: item.name || basename(item.path),
       kind: 'note',
       sha,
-      committedSha: openBaseSha ?? prev?.committedSha ?? null,
+      committedSha: openBaseSha ?? stored?.committedSha ?? null,
     };
     await store.items.put(localItem);
     await store.content.put({ key: item.key, sourceId: src.id, sha, text });
@@ -298,15 +366,15 @@ export function initCompose(app) {
   bodyInput?.addEventListener('input', triggerAutoSave);
 
   // Flush the open note when the app is hidden or the page is going away.
-  const flushExistingAutosave = () => {
-    if (!currentExistingItem) return;
+  const flushAutosave = () => {
     clearTimeout(autoSaveTimer);
-    autosaveExistingNote().catch(() => {});
+    if (currentExistingItem) autosaveExistingNote().catch(() => {});
+    else if (hasTypedSomething()) autosaveNewNote().catch(() => {});
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushExistingAutosave();
+    if (document.visibilityState === 'hidden') flushAutosave();
   });
-  window.addEventListener('pagehide', flushExistingAutosave);
+  window.addEventListener('pagehide', flushAutosave);
 
   // Metadata / Folder / Status Sheet
   async function openMetadataSheet() {
@@ -1021,7 +1089,7 @@ export function initCompose(app) {
           } catch {}
         }
         const src = chosenSourceId === DEVICE_ID ? deviceSource(true) : store.getSource(chosenSourceId);
-        const name = title || titleFromText(body).replace(/…$/, '');
+        const name = title || titleFromText(firstLineOf(body)).replace(/…$/, '');
         const path = await newNotePath(folder, name, async (p) => Boolean(await store.items.get(store.keyOf(src.id, p))));
         const text = newNoteText({ title, body, status, tags: currentTags });
         const item = await writeNote(src, path, text, { message: `Readover: add ${path}` });
@@ -1160,23 +1228,10 @@ export function initCompose(app) {
             });
           }
         } else {
-          try {
-            const draft = JSON.parse(localStorage.getItem('readover.draft') || 'null');
-            if (draft) {
-              if (titleInput) titleInput.value = draft.title || '';
-              if (bodyInput) bodyInput.value = draft.body || '';
-              currentTags = draft.tags || '';
-              if (draft.folder != null) currentFolder = draft.folder;
-              if (draft.status != null) currentStatus = draft.status;
-              if (draft.sourceId && validIds.has(draft.sourceId)) currentSourceId = draft.sourceId;
-            } else {
-              if (titleInput) titleInput.value = '';
-              if (bodyInput) bodyInput.value = '';
-            }
-          } catch {
-            if (titleInput) titleInput.value = '';
-            if (bodyInput) bodyInput.value = '';
-          }
+          // RO-76: a plain new note opens blank. Its text is a real note now,
+          // not a `readover.draft` (which RO-75 migrates).
+          if (titleInput) titleInput.value = '';
+          if (bodyInput) bodyInput.value = '';
         }
       }
 

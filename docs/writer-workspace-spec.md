@@ -94,6 +94,11 @@ below are cited as `file:line` against that code.
 > `drafts` store, no `DB_VERSION` bump); leaving never loses text; and a source
 > change keeps both versions as a conflict copy rather than offering an
 > Overwrite choice. Read the brief, not this section.
+>
+> **RO-76 (2026-12-21):** a new note is a real note from the first typed
+> character, with a stable `date-title` path in the default folder (the first
+> line names it when there is no title); the writer opens blank for the next new
+> note and no longer writes `readover.draft` (RO-75 migrates a legacy value).
 
 ### 2.1 Close guard on the overlay stack (fixes D1)
 

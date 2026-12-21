@@ -140,7 +140,7 @@ Database `readover`, **version 2**, one DB for every source. Records are keyed
 | `readover.sync.dirty`, `readover.sync.remote`, `readover.lastSync.*`, `readover.crossTabPing` | Sync bookkeeping |
 | `readover.learn` | Device-local feed-learning scores |
 | `readover.today` | Cards seen today (break suggestions) |
-| `readover.draft` | Auto-saved draft of a **new** note (§8.3) |
+| `readover.draft` | Legacy auto-saved draft of a **new** note. Since RO-76 the writer creates a real note from the first typed character and no longer writes this; RO-75 migrates an old value |
 | `readover.lastNoteSource`, `readover.statusByFolder`, `readover.dataHomeChosen`, `readover.nudge.safe`, `readover.bookFont`, `readover.migrated` | Misc UX state |
 
 **Preferences** (`DEFAULT_PREFS`): `theme` (`system|light|dark`), `scope`, `folder`,
@@ -421,9 +421,14 @@ onSaved })`, reached from the reader's Edit button, the feed card ⋯ menu "Edit
 * **Destination crumbs** (library · folder) with remembered status per folder.
 * **Save** with **Done** or `Ctrl/⌘+Enter`; reciprocal backlinks written for grafts/citations.
   Back with unsaved changes asks to discard.
-* **Draft recovery** only for **new** notes (`triggerAutoSave` returns early for
-  `existingItem` and `sourceItem`): title/body/tags/destination/status are saved to
-  `readover.draft` (debounced) and cleared after save.
+* **New notes exist from the first typed character** (RO-76): the first non-space
+  character writes a real note (`local-unsent:<id>`) to this device, with a stable
+  `date-title` path in the default folder (the first line names it when there is no
+  title), so a background library refresh leaves it alone. A later title change does
+  not rename the file. Later edits autosave like an existing note (RO-57); an empty
+  note is removed before it has ever been sent, and kept once it has. The writer opens
+  blank for the next new note — the old `readover.draft` is no longer written (RO-75
+  migrates a legacy value).
 
 > 🗑️ `#compose-paste` ("Paste a quote") and `#compose-include-citation` exist in the DOM but
 > are hidden and unreachable; the latter is wired to toggle the drawer only if it were visible.
