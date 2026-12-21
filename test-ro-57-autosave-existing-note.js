@@ -278,6 +278,20 @@ await run('RO-57 follow-up: a second edit in the same session updates the saved 
   assert.ok(!saved.text.includes('First edit.'), 'the older text is replaced');
 });
 
+// A note already carrying an unqueued autosave reopens with no false base.
+await run('RO-57 follow-up: reopening an unqueued autosave keeps no false openBaseSha', async () => {
+  const key = await seedExistingNote('local-unsent:1');
+  await openNote(await store.items.get(key));
+
+  bodyInput.value = 'Continued after reload.';
+  fireInput();
+  await wait(1200);
+
+  const saved = await store.items.get(key);
+  assert.match(saved.sha, /^local-unsent:/, 'still a local-unsent note');
+  assert.equal(saved.committedSha ?? null, null, 'a local-unsent note with no committedSha keeps no base');
+});
+
 // Refresh-wipe protection: a library refresh must not overwrite an unqueued autosave.
 await run('RO-57 refresh: applyFileList leaves an unqueued autosave alone', async () => {
   idbData.clear();
