@@ -14,6 +14,7 @@
     "test:boot": "node test-cold-boot.js",
     "test:ro96": "node test-ro-96-csp.js",
     "test:ro97": "node test-ro-97-citation-escape.js",
+    "test:browser": "playwright test",
     "lint": "node lint-no-undef.js && node lint-css.js",
     "lint:css": "node lint-css.js"
   },
@@ -21,6 +22,7 @@
     "express": "^4.21.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "acorn": "^8.19.0",
     "jsdom": "^30.1.3"
   }
