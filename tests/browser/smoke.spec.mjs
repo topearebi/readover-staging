@@ -107,4 +107,27 @@ test.describe("@build browser smoke", () => {
     await expect(page.locator("#writer-canvas")).toBeVisible();
     await expect(page.locator("#writer-body")).toHaveValue("Edited text that must survive a reload.");
   });
+
+  // RO-76: a new note becomes a real note from the first typed character, and
+  // the writer opens blank for the next one.
+  test("@writer a new note exists from the first typed character", async ({ page }) => {
+    await page.locator("#write-btn").click();
+    await expect(page.locator("#writer-canvas")).toBeVisible();
+
+    // Type the first character; the note is written on this device, no Done.
+    await page.locator("#writer-body").fill("RO-76 note from the first character.");
+    await page.waitForTimeout(1500);
+
+    // Close without Done and check it is already a real note in Notes.
+    await page.locator("#writer-back").click();
+    await expect(page.locator("#writer-canvas")).toBeHidden();
+    await page.locator("#tab-notes").click();
+    await expect(page.locator("#notes .note-row").first()).toBeVisible();
+
+    // The writer opens blank for the next new note.
+    await page.locator("#write-btn").click();
+    await expect(page.locator("#writer-canvas")).toBeVisible();
+    await expect(page.locator("#writer-body")).toHaveValue("");
+    await expect(page.locator("#writer-title")).toHaveValue("");
+  });
 });
