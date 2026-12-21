@@ -98,6 +98,12 @@ export function initCompose(app) {
   let currentExistingItem = null;
   let onSavedCallback = null;
   const citedInsights = new Set();
+  // RO-57: the note's version at open (committedSha, or the after chain when it
+  // is already local:*), kept as committedSha on the local autosave so a later
+  // queued send starts from the right base.
+  let openBaseSha = null;
+  // The last text written to this device, so an autosave that changes nothing is skipped.
+  let lastSavedText = null;
 
   let currentSourceId = DEVICE_ID;
   let currentFolder = '';
@@ -176,10 +182,21 @@ export function initCompose(app) {
     closeCanvas();
   });
 
-  // Auto-save draft for new notes
+  // Autosave: an existing note's edits are written to this device's IndexedDB
+  // (items + content) after a typing pause, and flushed when the app is hidden
+  // or the page is going away. Nothing is written unless the note changed.
   let autoSaveTimer = null;
+  const AUTOSAVE_DELAY = 1000;
+
   function triggerAutoSave() {
-    if (currentExistingItem || activeSourceItem) return;
+    if (currentExistingItem) {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        autosaveExistingNote().catch(() => {});
+      }, AUTOSAVE_DELAY);
+      return;
+    }
+    if (activeSourceItem) return;
     clearTimeout(autoSaveTimer);
     autoSaveTimer = setTimeout(() => {
       try {
@@ -202,8 +219,94 @@ export function initCompose(app) {
       } catch {}
     }, 400);
   }
+
+  // Compose the note's file text from what the writer holds now, the same way the
+  // Done handler does, so an autosave and a Done write the same file.
+  function composeExistingText(rawOld) {
+    const title = titleInput ? titleInput.value.trim() : '';
+    const body = bodyInput ? bodyInput.value.trim() : '';
+    const { meta: oldMeta } = parseFrontmatter(rawOld);
+    const tagArr = currentTags
+      .split(/[,#\s]+/)
+      .map((t) => t.trim().replace(/^#/, ''))
+      .filter(Boolean);
+    const patch = {
+      ...oldMeta,
+      title: title || null,
+      status: currentStatus || null,
+      tags: tagArr.length ? tagArr : null,
+    };
+    return `${buildFrontmatter(patch)}\n${body}\n`;
+  }
+
+  // The note's version when it was opened: committedSha, or the base reached by
+  // following the outbox `after` chain when the note is already local:*.
+  async function captureOpenBaseSha(item) {
+    if (!item) return null;
+    if (item.committedSha) return item.committedSha;
+    const sha = String(item.sha || '');
+    if (sha.startsWith('local-unsent:')) return null; // unqueued autosave: no known base
+    if (!sha.startsWith('local:')) return item.sha || null;
+    let id = sha.slice('local:'.length);
+    const seen = new Set();
+    while (id && !seen.has(id)) {
+      seen.add(id);
+      const entry = await store.outbox.get(id).catch(() => null);
+      if (!entry) break;
+      if (entry.baseSha) return entry.baseSha;
+      id = entry.after || null;
+    }
+    return null;
+  }
+
+  // Write the open existing note to this device, without sending anything. The
+  // item's sha is 'local-unsent:<id>' so a background library refresh leaves it
+  // alone, and openBaseSha is kept as committedSha for a later queued send.
+  async function autosaveExistingNote() {
+    if (!currentExistingItem) return;
+    if (!isDirty()) return; // nothing changed since the note was opened
+    const item = currentExistingItem;
+    const rawOld = await readText(item).catch(() => '');
+    const text = composeExistingText(rawOld);
+    if (text === lastSavedText) return; // already saved this exact text
+
+    const src = (!item.sourceId || item.sourceId === DEVICE_ID) ? deviceSource(true) : (store.getSource(item.sourceId) || deviceSource(true));
+    const sha = `local-unsent:${Date.now()}`;
+    const prev = await store.items.get(item.key);
+    const localItem = {
+      ...(prev || item),
+      key: item.key,
+      sourceId: src.id,
+      path: item.path,
+      folder: item.folder != null ? item.folder : (item.path?.includes('/') ? item.path.slice(0, item.path.lastIndexOf('/')) : ''),
+      name: item.name || basename(item.path),
+      kind: 'note',
+      sha,
+      committedSha: openBaseSha ?? prev?.committedSha ?? null,
+    };
+    await store.items.put(localItem);
+    await store.content.put({ key: item.key, sourceId: src.id, sha, text });
+    lastSavedText = text;
+    currentExistingItem = localItem;
+    if (statusEl) {
+      const now = new Date();
+      statusEl.textContent = `Saved on this device ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    }
+  }
+
   titleInput?.addEventListener('input', triggerAutoSave);
   bodyInput?.addEventListener('input', triggerAutoSave);
+
+  // Flush the open note when the app is hidden or the page is going away.
+  const flushExistingAutosave = () => {
+    if (!currentExistingItem) return;
+    clearTimeout(autoSaveTimer);
+    autosaveExistingNote().catch(() => {});
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushExistingAutosave();
+  });
+  window.addEventListener('pagehide', flushExistingAutosave);
 
   // Metadata / Folder / Status Sheet
   async function openMetadataSheet() {
@@ -982,6 +1085,9 @@ export function initCompose(app) {
       onSavedCallback = presets.onSaved || null;
       citedInsights.clear();
       cachedCitations = null;
+
+      openBaseSha = await captureOpenBaseSha(currentExistingItem);
+      lastSavedText = null;
 
       allItems = await store.items.all();
 

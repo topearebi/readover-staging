@@ -73,4 +73,38 @@ test.describe("@build browser smoke", () => {
     await expect(page.locator(".reader")).toBeVisible();
     await expect(page.locator(".reader .reader-bar")).toBeVisible();
   });
+
+  // RO-57: an edit to an existing note autosaves on this device and is there
+  // after a reload.
+  test("@writer an edit to an existing note autosaves and survives a reload", async ({ page }) => {
+    await page.locator("#write-btn").click();
+    await expect(page.locator("#writer-canvas")).toBeVisible();
+    await page.locator("#writer-title").fill("RO-57 autosave note");
+    await page.locator("#writer-body").fill("Original text.");
+    await page.locator("#writer-done").click();
+    await expect(page.locator("#writer-canvas")).toBeHidden();
+
+    // Open it and edit it in the writer.
+    await page.locator("#tab-notes").click();
+    const row = page.locator("#notes .note-row").first();
+    await expect(row).toBeVisible();
+    await row.click();
+    await expect(page.locator(".reader")).toBeVisible();
+    await page.locator("#reader-dock-edit").click();
+    await expect(page.locator("#writer-canvas")).toBeVisible();
+
+    await page.locator("#writer-body").fill("Edited text that must survive a reload.");
+    // The autosave fires after a ~1s typing pause.
+    await page.waitForTimeout(1500);
+
+    await page.reload();
+    await page.locator("#tab-notes").click();
+    const rowAfter = page.locator("#notes .note-row").first();
+    await expect(rowAfter).toBeVisible();
+    await rowAfter.click();
+    await expect(page.locator(".reader")).toBeVisible();
+    await page.locator("#reader-dock-edit").click();
+    await expect(page.locator("#writer-canvas")).toBeVisible();
+    await expect(page.locator("#writer-body")).toHaveValue("Edited text that must survive a reload.");
+  });
 });
