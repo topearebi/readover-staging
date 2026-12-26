@@ -195,7 +195,9 @@ self.addEventListener('fetch', (event) => {
 
   if (req.method !== 'GET') return;
 
-  if (url.pathname.includes('/vendor/')) {
+  // vendor/ui-themes has no version in its path and changes on every sync, so it
+  // is fetched like an app file. Versioned libraries stay cache-first.
+  if (url.pathname.includes('/vendor/') && !url.pathname.includes('/vendor/ui-themes/')) {
     event.respondWith(cacheFirst(req));
     return;
   }
