@@ -51,7 +51,7 @@ test('#156.3 app CSS bridges the chrome to 2.1 tokens and leaves reader themes a
 });
 
 test('#156.4 the service worker caches the 2.1 runtime and theme tokens', () => {
-  assert.match(sw, /readover-shell-v4\.1\.0/);
+  assert.match(sw, /readover-shell-v4\.1\.1/);
   for (const path of [
     'js/theme-init.js',
     'themes/all.css',
